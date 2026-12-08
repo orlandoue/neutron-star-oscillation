@@ -1,0 +1,171 @@
+% Translation of the Chabanov & Rezzolla prescriptions and profile of the PRD causality cap.
+% Fragment \input into main.tex (appendix).  Numbers: results/sims_audit_limiter.csv, results/sims_audit_limiter_summary.json
+% (src/via1/sims/limiter_profile.py, src/via1/sims/limiter_micro.py).
+\section{Translation of the Chabanov--Rezzolla prescriptions}\label{sec:Slimiter}
+
+\paragraph{What the sources state.} All items below were checked against the arXiv versions of
+Refs.~\cite{Chabanov:2023blf,Chabanov:2023abq}.
+\begin{itemize}
+\item \emph{Dynamics EoS (both papers).} A cold, $\beta$-equilibrated slice of TNTYST plus a thermal
+part, $p=p_{\rm cold}(\rho)+\rho\epsilon_{\rm th}(\Gamma_{\rm th}-1)$ with $\Gamma_{\rm th}=1.7$ (PRD
+Sec.~III.3.1; PRL Methods). Here $\rho$ is the rest-mass density and $\epsilon$ the specific internal
+energy. Only the equilibrium pressure enters the dynamics.
+\item \emph{PRD characteristic speed}, Eq.~(30):
+$c_s'^2=(\zeta/\tau_\Pi)/(\rho h')+(\partial p/\partial e)_\rho+(1/h')(\partial p/\partial\rho)_e$, with
+$h=(e+p)/\rho$, $h'=h+\Pi/\rho$ [Eq.~(23)] and $e$ the total energy density.
+\item \emph{PRD limiter}, Eq.~(31): if $c_s'^2>c_{\max}^2$, then
+$\tau_\Pi=\zeta/(\rho h')\,[c_{\max}^2-(\partial p/\partial e)_\rho-(1/h')(\partial p/\partial\rho)_e]^{-1}$.
+The PRD states only that $c_{\max}$ is a free parameter with $0\le c_{\max}^2<1$; it gives no value.
+The PRL states that "the full nonlinear characteristic velocity is set to 0.99". We adopt
+$c_{\max}=0.99$ for both and give $c_{\max}=0.95$ for sensitivity.
+\item \emph{PRD density profile} (Sec.~II.3). The bulk viscosity takes the low-density value $\zeta_l$ for densities
+$\rho\le\rho_l$ and the high-density value $\zeta_h$ for densities $\rho\ge\rho_h$. In between, $\zeta$ is the cubic of Eqs.~(48)--(51), which has zero slope at both ends,
+i.e.\ $\zeta=\zeta_l+(\zeta_h-\zeta_l)(3s^2-2s^3)$ with $s=(\rho-\rho_l)/(\rho_h-\rho_l)$.
+$\tau_\Pi$ is linear in $\rho$ between $\tau_l$ and $\tau_h$. Further, $\zeta_l=0$, $\tau_h\sim1.1\Delta t_{\min}$
+and $\tau_l\sim1.1\Delta t_{\max}$.
+\item \emph{PRD merger runs} (Sec.~III.3.1). $\zeta_h\in\{\zeta_0,\zeta_0/2,\zeta_0/5,0\}$ with
+$\zeta_0=10^{30}$~g\,cm$^{-1}$\,s$^{-1}$, $\tau_h\simeq2.7\times10^{-4}$~ms, $\rho_h\simeq4.52\times10^{14}$ and
+$\rho_l\simeq1.13\times10^{12}$~g\,cm$^{-3}$. The value of $\tau_l$ (equivalently $\Delta t_{\max}$) is not
+given.
+\item \emph{PRL transport} (End Matter). $\zeta/\tau=\rho^3(\partial Y_e^{\rm eq}/\partial\rho)^2
+(\partial^2\epsilon/\partial Y_e^2)=2k_e\rho^3(dY_e^{\rm eq}/d\rho)^2$, with $k_e=0.6c^2$. $Y_e^{\rm eq}$ is linear
+from $Y_e^{\rm sat}=0.04625$ at $\rho_{\rm sat}$ to $Y_e^{\rm end}=\{7Y_e^{\rm sat},0.5,0.75\}$ (low, medium,
+high) at $\rho_{\rm end}=7\rho_{\rm sat}$. Below saturation $Y_e^{\rm eq}=Y_e^{\rm sat}\rho/\rho_{\rm sat}$, and
+$n_{\rm sat}\simeq0.15$~fm$^{-3}$.
+\end{itemize}
+We convert with $\rho=m_bn$ and take $m_b$ to be the atomic mass unit, since neither paper gives $m_b$
+(the neutron mass would change $n$ by 0.9\%). This places $\rho_h$ at $n_h=1.81\,n_{\rm sat}$ and $\rho_l$ at
+$4.5\times10^{-3}n_{\rm sat}$.
+
+\paragraph{Sound speed of the hybrid EoS.} Write $e_{\rm th}\equiv\rho\epsilon_{\rm th}$ and
+$\epsilon=\epsilon_c(\rho)+\epsilon_{\rm th}$, with $d\epsilon_c/d\rho=p_c/\rho^2$ on the cold slice. Then
+$(\partial p/\partial\epsilon)_\rho=(\Gamma_{\rm th}-1)\rho$ and
+$(\partial p/\partial\rho)_\epsilon=p_c'-(\Gamma_{\rm th}-1)p_c/\rho+(\Gamma_{\rm th}-1)\epsilon_{\rm th}$. Moreover,
+$(\partial p/\partial e)_\rho+h^{-1}(\partial p/\partial\rho)_e=h^{-1}[(\partial p/\partial\rho)_\epsilon+
+(p/\rho^2)(\partial p/\partial\epsilon)_\rho]$. Together these give
+\begin{equation}
+\begin{split}
+(e+p)\,c_s^2&=n\frac{dp_c}{dn}+\Gamma_{\rm th}(\Gamma_{\rm th}-1)\,e_{\rm th}\\
+&= M_R^{\rm cold}+\Gamma_{\rm th}(\Gamma_{\rm th}-1)\,e_{\rm th},
+\end{split}
+\label{eq:cs2hyb}
+\end{equation}
+where $e+p=e_c+p_c+\Gamma_{\rm th}e_{\rm th}$. The derivative of the cold $\beta$-equilibrium slice is the
+\emph{equilibrium} modulus, so $c_s$ in Eq.~(31) is an equilibrium sound speed. A finite-difference
+evaluation of Eq.~(30) agrees with Eq.~\eqref{eq:cs2hyb} to $7\times10^{-11}$. To linear order in $\Pi$ ($\rho h'\to e+p$), the cap is
+\begin{equation}
+\begin{split}
+\left(\frac{\zeta}{\tau_\Pi}\right)_{\rm cap}&=(e+p)(c_{\max}^2-c_s^2)\\
+&=c_{\max}^2(e_c+p_c)-M_R^{\rm cold}\\
+&\quad+\Gamma_{\rm th}\left(c_{\max}^2-\Gamma_{\rm th}+1\right)e_{\rm th}.
+\end{split}
+\label{eq:cap}
+\end{equation}
+Since $c_{\max}^2>\Gamma_{\rm th}-1=0.7$, the cap grows with thermal content, at a rate of $0.48$ per unit
+$e_{\rm th}$ for $c_{\max}=0.99$. The code applies the cap, i.e.\ sets $\zeta/\tau_\Pi=\min[\zeta/\tau_\Pi,\
+(\zeta/\tau_\Pi)_{\rm cap}]$. In linear response this quantity plays the role of $\Delta M$ in
+Eq.~\eqref{eq:admiss}.
+
+\paragraph{Cold slices used.} We build the hybrid EoS of Eq.~\eqref{eq:cs2hyb} with the cold $\beta$-equilibrium
+slice of TNTYST itself, taken from its composition-resolved CompOSE table~\cite{Togashi:2017mjp}. With it the cap is
+137--313~MeV\,fm$^{-3}$ for $n/n_{\rm sat}\in[1,3]$, and it is exceeded by the uncapped $\zeta/\tau_h$ by a factor
+$\ge1.48$ everywhere above $\rho_h$. To measure the sensitivity to the cold slice, we repeat the calculation with the
+$npe\mu$ slices of our own EoSs: all 13 admissible EoSs at $T=0$, and the five analytic EoSs SLy4, SLy4$_{L106}$, DD2,
+FSU2 and NL3 at finite temperature. These are the curves in Fig.~\ref{fig:limiter}. The thermal content at temperature $T$ is
+$e_{\rm th}(n,T)=\varepsilon(n,T)-\varepsilon(n,0)$, evaluated in transparent $\beta$ equilibrium at the same
+baryon density. The spread over cold parts measures the sensitivity of the cap to the cold part of the hybrid EoS. The
+microphysical $\Delta M$ is taken cold at $T=0$, transparent at $T=10$~MeV and trapped
+($Y_L=0.2$, $\nu_e$ only) at $T=30$~MeV. The transparent value at 30~MeV is also recorded as an upper
+reference.
+
+\paragraph{Uncapped ratio.} With the PRD profile, the uncapped ratio $\zeta/\tau_\Pi$ equals
+$\zeta_h/\tau_h=462$, $1156$ and $2312$~MeV\,fm$^{-3}$ for $\zeta_h=\zeta_0/5$, $\zeta_0/2$ and $\zeta_0$ at
+$n\ge1.81\,n_{\rm sat}$, independently of $T$. In the transition zone it depends on the unstated $\tau_l$. We
+bracket it with two cases: $\tau_l=\tau_h$ (no time refinement) and $\tau_l=32\tau_h$ (factor-2 Berger--Oliger
+subcycling from level 1 to the finest, sixth, level; an assumption).
+
+\paragraph{Where the cap is active} (Fig.~\ref{fig:limiter}; $c_{\max}=0.99$, ranges over cold parts).
+\begin{itemize}
+\item \emph{Cap value.} The cap is $131$--$137$, $180$--$256$ and $182$--$350$~MeV\,fm$^{-3}$ at $n/n_{\rm sat}=1$, 2 and 3
+($T=0$, 13 EoSs). Thermal content raises it by at most 5\% at $T=30$~MeV ($188$--$259$ at $2n_{\rm sat}$), because
+$e_{\rm th}\simeq6$--$7$~MeV\,fm$^{-3}\ll e+p$ in degenerate matter. With $c_{\max}=0.95$ the value at $2n_{\rm sat}$ is
+$153$--$231$~MeV\,fm$^{-3}$.
+\item \emph{$n\ge n_h=1.81\,n_{\rm sat}$.} The cap is active for every viscous BNS run, every cold part and
+$T=0$--$30$~MeV. The uncapped ratio exceeds it by factors $1.8$--$2.6$ ($\zeta_0/5$), $4.5$--$6.4$ ($\zeta_0/2$) and
+$9.0$--$12.9$ ($\zeta_0$) at $2n_{\rm sat}$, and by $1.3$--$12.7$ at $3n_{\rm sat}$.
+\item \emph{$n_{\rm sat}\le n<n_h$, $\tau_l=\tau_h$.} The cap is active down to $n_{\rm sat}$, where the uncapped
+ratio is $1.9$--$10.2$ times the cap.
+\item \emph{$n_{\rm sat}\le n<n_h$, $\tau_l=32\tau_h$.} The cap is active only above
+$n/n_{\rm sat}=1.74$--$1.76$ ($\zeta_0/5$), $1.52$--$1.58$ ($\zeta_0/2$) and $1.22$--$1.28$ ($\zeta_0$). Below these
+densities $\zeta/\tau_\Pi$ is set by the interpolation, i.e.\ by the grid.
+\item \emph{Comparison with microphysics.} Wherever the cap is active, the capped $\zeta/\tau_\Pi$ exceeds the
+microphysical $\Delta M$ of the same cold part by factors $\ge26$ (cold and transparent, $T\le10$~MeV) and $\ge390$ (trapped at
+$T=30$~MeV).
+\item \emph{PRL prescription.} The PRL ratio, $2.87$, $7.67$ and $18.45$~MeV\,fm$^{-3}$ at $2n_{\rm sat}$, stays below
+$0.34$ times the cap over $n_{\rm sat}$--$3n_{\rm sat}$ and $T=0$--$30$~MeV. The PRL causality adjustment is therefore
+inactive in linear response. Applied to these values, the resonant-peak translation $\Delta M=2\omega\hat\zeta$ gives
+$3.1$, $7.8$ and $18.8$~MeV\,fm$^{-3}$; this is consistent to $\le8\%$, the difference coming from the one-digit
+$\hat\zeta$ and the choice of $m_b$. For lower bounds on ratios we use the smaller of the two numerators
+(\path{src/via1/eos/rev5_table2.py}).
+\end{itemize}
+These statements hold in linear response ($\Pi\ll e+p$) and for $c_{\max}\ge0.95$. They depend on the cold part of
+the hybrid EoS only within the spread shown: the cap varies by less than a factor 2 across TNTYST and our 13 cold EoSs.
+
+\paragraph{Relaxation strength of TNTYST with muons.} The $T=0$ CompOSE table of TNTYST~\cite{Togashi:2017mjp}
+contains electrons but no muons. We first recover its baryon-only EoS, then add leptons ourselves.
+\begin{itemize}
+\item \emph{Electron subtraction.} At every node with $0.12\le n_B\le0.6$~fm$^{-3}$, the tabulated
+$\mu_e=\mu_l-\mu_q$ equals that of an ideal $T=0$ relativistic electron gas at $n_e=Y_qn_B$, up to a constant
+relative offset $1.53\times10^{-5}$. This offset is exactly the ratio of $\hbar c=197.33$~MeV\,fm, which the table
+evidently uses, to the CODATA value; with that $\hbar c$ the residual is $<10^{-11}$. The Euler relation closes to
+$\le1.4\times10^{-4}$~MeV\,fm$^{-3}$. At $T=0$ there are no positrons or photons, so subtracting $P_e$ and $e_e$ at
+the same $(n_B,Y_q)$ gives the hadronic EoS exactly, with $\mu_n=\mu_b$ and $\mu_p=\mu_b+\mu_q$. Matter is uniform
+(no nucleus in the composition file) for $n_B\ge0.095$~fm$^{-3}$.
+\item \emph{$npe\mu$ matter.} We add ideal relativistic electrons and muons with $Y_p=Y_e+Y_\mu$ and
+neutrino-transparent $\beta$ equilibrium $\mu_n-\mu_p=\mu_e=\mu_\mu$. $M_U$ keeps both $Y_e$ and $Y_\mu$ (hence
+$x_p$ and $x_\mu$) fixed; $M_R$ lets both Urca channels equilibrate. Then $\Delta M=a^{\sf T}G^{-1}a$ (Schur
+complement), as in Proposition~\ref{prop:mixture}. It agrees with $\bm{\mathcal A}^{\sf T}|\mathcal B|^{-1}\bm{\mathcal A}$
+to $\le2.5\%$ and with differentiation along the solved equilibrium path to $10^{-5}$.
+\item \emph{Check.} With muons switched off, the same route gives $Y_e^{\rm eq}=0.0407$ and
+$\Delta M=0.9\times10^{-3}$~MeV\,fm$^{-3}$ at $0.30$~fm$^{-3}$, consistent with the direct $npe$ value
+($1.1\times10^{-3}$).
+\item \emph{Result.} At $n/n_{\rm sat}=1$, 1.5, 2, 2.5 and 3 ($n_{\rm sat}=0.15$~fm$^{-3}$), $Y_\mu=0.0012$, 0.0067,
+0.0101, 0.0128 and 0.0156, and $\Delta M=0.086$, 0.076, 0.088, 0.15 and 0.35~MeV\,fm$^{-3}$. This gives
+$\Delta M/M_R=0.020$, $4.5\times10^{-3}$, $1.9\times10^{-3}$, $1.6\times10^{-3}$ and $2.0\times10^{-3}$, and
+$Q_{\rm loc}=101$, 447, $1.0\times10^3$, $1.2\times10^3$ and $1.0\times10^3$. The muon channel dominates (0.078 of 0.088 at
+$2n_{\rm sat}$): $Y_\mu$ grows from threshold near $n_{\rm sat}$, so $Y_p^{\rm eq}$ rises with density even though
+$Y_e^{\rm eq}$ is almost flat. Muons therefore raise TNTYST's $\Delta M(2n_{\rm sat})$ by a factor $\simeq100$ over $npe$,
+but it remains small. With $n_{\rm sat}=0.16$~fm$^{-3}$, $\Delta M(2n_{\rm sat})=0.097$~MeV\,fm$^{-3}$.
+\item \emph{Conservative bound.} The table grid is coarse ($d\ln n=0.23$, $\Delta Y_q=0.01$), so we repeat the
+calculation with nine interpolants: cubic and quintic B-splines in $(\ln n,Y_q)$; a cubic tensor spline; the cubic
+spline restricted to uniform-matter nodes; every second $Y_q$ node (two phases); and every second $n_B$ node (two
+phases, $d\ln n=0.46$). We also vary the finite-difference step from $0.2\%$ to $10\%$ of $n$. The bound is the maximum of
+$|\Delta M|$ over all variants and both estimators. At $2n_{\rm sat}$ it is $\Delta M<0.14$~MeV\,fm$^{-3}$ (0.137). The
+maximum comes from the density-subsampled grids, whose interpolants give unphysical moduli ($M_R$ off by $70\%$ at
+$2n_{\rm sat}$ and negative at some densities); excluding them
+(all other variants reproduce $M_R$ within $5\%$) the spread is $0.079$--$0.089$ and the bound is $0.089$.
+The earlier $npe$ bound, $<0.09$~MeV\,fm$^{-3}$, was set by the noise of a path derivative on the raw grid; the $npe$
+spread of the present variants is $\le0.014$~MeV\,fm$^{-3}$.
+\item \emph{Ratios} (Table~\ref{tab:adm}). Against the conservative bound $0.137$~MeV\,fm$^{-3}$, the C\&R PRL low,
+medium and high values (smaller numerators, $2.87$, $7.67$ and $18.45$~MeV\,fm$^{-3}$) exceed TNTYST's
+$\Delta M(2n_{\rm sat})$ by factors $\ge20$, $\ge56$ and $\ge134$, and the PRD cap (252~MeV\,fm$^{-3}$ at $2n_{\rm sat}$) by
+$\ge1.8\times10^3$. At the central value ($0.0876$) the factors are 33, 88, 211 and $2.9\times10^3$. Over the region where the cap is active, $1.81\le n/n_{\rm sat}\le3$, the cap (234--313~MeV\,fm$^{-3}$)
+exceeds the conservative bound by $\ge4.5\times10^2$ and the central estimate by $\ge8.8\times10^2$; the minimum is at
+$3n_{\rm sat}$, where TNTYST's $\Delta M$ grows to 0.35 (bound 0.69)~MeV\,fm$^{-3}$
+(\texttt{results/eos\_rev5\_cap\_active.csv}). An earlier version divided the cap at $n_{\rm sat}$ by $\Delta M$ at
+$2n_{\rm sat}$; these figures compare equal densities.
+\end{itemize}
+Numbers: \path{results/eos_rev4_micro_tntyst_npemu.csv} and \path{_summary.json}
+(script \path{src/via1/eos/rev4_tntyst_npemu.py}).
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{sims_audit_limiter.pdf}
+\caption{PRD causality cap $(e+p)(c_{\max}^2-c_s^2)$ of the hybrid EoS (blue band: spread over cold parts;
+$c_{\max}=0.99$, $\Gamma_{\rm th}=1.7$) compared with the uncapped $\zeta/\tau_\Pi$ of the PRD merger runs. The
+black curves have $\tau_l=\tau_h$ and the red curves $\tau_l=32\tau_h$; the line style gives $\zeta_h$. Also shown
+are the PRL ratio $2k_e\rho^3(dY_e^{\rm eq}/d\rho)^2$ for the low, medium and high cases (dash-dotted; above
+$\rho_{\rm sat}$, the range plotted), and the microphysical $\Delta M$ of our EoSs
+(green; at $T=0$ the band includes the $npe$ CompOSE tables SFHo and HS(DD2)). The olive line is cold TNTYST with muons
+added (solid: central estimate; dotted: conservative bound). The green band is cold at $T=0$, transparent at $T=10$~MeV and trapped ($Y_L=0.2$) at $T=30$~MeV. The vertical
+line marks $\rho_h$. The 13 admissible EoSs are used at $T=0$ and the 5 analytic ones at $T>0$.}\label{fig:limiter}
+\end{figure*}

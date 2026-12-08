@@ -1,0 +1,59 @@
+{
+  "provenance": {
+    "script": "src/via1/modes/rev5_modes_misc.py",
+    "commit": "abb9827",
+    "date": "2026-12-07T07:18:05",
+    "python": "3.11.9",
+    "params": {
+      "model": "FSU2",
+      "M": 1.4,
+      "heat_max": 0.768117480018603
+    }
+  },
+  "data": {
+    "hot": {
+      "model": "FSU2",
+      "M_target": 1.4,
+      "R_E": 1.1695871107848603,
+      "Fc_eff": 0.005361740784716565,
+      "Qmin_cold": 2800.72878129836,
+      "Qmin_hot_profile": 2799.4581358655696,
+      "Qmin_uniform_heat_max": 485.6199648503099,
+      "heat_max": 0.768117480018603,
+      "hot_range_fm3": [
+        0.15,
+        0.44999999999999996
+      ],
+      "dM_over_MR_eff_cold": 0.1331843290711718,
+      "dM_over_MR_eff_hot": 0.13324478007677373,
+      "max_dM_over_MR_hot_in_star": 0.17913397357007466
+    },
+    "rotation": {
+      "frot_0.5": {
+        "Qmin_rot_freq_term_min": 1475.4926113414137,
+        "at": [
+          "FSU2",
+          "glued",
+          1.3999999958674432
+        ],
+        "factor_there": 1.8981215854866393,
+        "Qmin_there": 2800.664374813186,
+        "factor_max_any_star": 2.122307849683969,
+        "Qmin_global_over_factor_max": 1319.6315394254561
+      },
+      "frot_1.0": {
+        "Qmin_rot_freq_term_min": 684.8000107617544,
+        "at": [
+          "FSU2",
+          "glued",
+          1.8000000206505207
+        ],
+        "factor_there": 5.211557547086136,
+        "Qmin_there": 3568.8746643300883,
+        "factor_max_any_star": 5.9959293813724654,
+        "Qmin_global_over_factor_max": 467.0942895881998
+      },
+      "eigenfunction_term": "not computed (needs O(Omega) polar-axial coupled problem; not implemented)"
+    }
+  }
+}

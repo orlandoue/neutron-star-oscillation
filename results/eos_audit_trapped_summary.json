@@ -1,0 +1,96 @@
+{
+  "provenance": {
+    "script": "src/via1/eos/audit_trapped.py",
+    "commit": "76e2a49",
+    "date": "2026-12-07T08:27:42",
+    "python": "3.11.9",
+    "params": {
+      "models": [
+        "SLy4",
+        "SLy4_L76",
+        "SLy4_L106",
+        "NL3",
+        "FSU2",
+        "DD2",
+        "FSU2wr_0.02",
+        "FSU2wr_0.04",
+        "FSU2wr_0.06",
+        "NL3wr_0.03",
+        "NL3wr_0.06"
+      ],
+      "n_ge": 0.16
+    }
+  },
+  "data": {
+    "trapped": {
+      "max_dM_over_MR": 0.052328491064371624,
+      "at": [
+        "SLy4_L106",
+        1.0,
+        50.0,
+        0.1
+      ],
+      "Qmin_at_max": 39.20734627818995,
+      "max_total_with_heat": 0.768117480018603,
+      "heat_at": [
+        "SLy4",
+        1.0,
+        50.0,
+        0.1
+      ],
+      "min_Q_2n0": 58.89407212432605,
+      "min_Q_2n0_at": [
+        "SLy4_L106",
+        50.0,
+        0.1
+      ],
+      "min_Q_3n0": 86.76586370127441,
+      "min_Q_3n0_at": [
+        "SLy4_L106",
+        50.0,
+        0.1
+      ],
+      "max_rel_Schur_AB": 2.2811509761356734e-08,
+      "max_rel_Schur_path": 4.408911236305537e-06,
+      "n_negative_dM": 0
+    },
+    "trapped_mu": {
+      "max_dM_over_MR": 0.06616012482376225,
+      "at": [
+        "SLy4_L106",
+        1.0,
+        50.0,
+        0.1
+      ],
+      "Qmin_at_max": 31.213674523840936,
+      "max_total_with_heat": 0.7450109479379289,
+      "heat_at": [
+        "SLy4",
+        1.0,
+        50.0,
+        0.1
+      ],
+      "min_Q_2n0": 42.723354486209125,
+      "min_Q_2n0_at": [
+        "SLy4_L106",
+        50.0,
+        0.1
+      ],
+      "min_Q_3n0": 62.4817721093876,
+      "min_Q_3n0_at": [
+        "SLy4_L106",
+        50.0,
+        0.1
+      ],
+      "max_rel_Schur_AB": 8.79065759138737e-09,
+      "max_rel_Schur_path": 6.713659002615842e-07,
+      "n_negative_dM": 0
+    },
+    "old_fd_vs_semi_max_rel": 9.357788422599926,
+    "muon_ratio_dM_min": 1.0100820379917013,
+    "muon_ratio_dM_median": 3.2893509816476367,
+    "muon_ratio_dM_max": 301309.6961658504,
+    "muon_increase_dMMR_max": 0.03729681389269,
+    "schur_monotone_violations": 0
+  }
+}

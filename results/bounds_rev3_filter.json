@@ -1,0 +1,41 @@
+{
+  "provenance": {
+    "script": "src/via1/bounds/run_rev3_filter.py",
+    "commit": "a05f8f4",
+    "date": "2026-12-07T02:57:00",
+    "python": "3.11.9",
+    "params": {
+      "formula": "eta = r/(3-4r), r = dM/M_U"
+    }
+  },
+  "data": {
+    "cold_transparent_max": {
+      "dM_over_MR": 0.184,
+      "dM_over_MU": 0.1554054054054054,
+      "eta_resonant_band": 0.06534090909090909,
+      "H_bound": 1.002678548671074,
+      "H_minus_1_bound": 0.002678548671074088
+    },
+    "trapped_max": {
+      "dM_over_MR": 0.066,
+      "dM_over_MU": 0.06191369606003752,
+      "eta_resonant_band": 0.02249488752556237,
+      "H_bound": 1.0003164045776565,
+      "H_minus_1_bound": 0.00031640457765647056
+    },
+    "heat_exchange_trapped": {
+      "dM_over_MR": 0.77,
+      "dM_over_MU": 0.4350282485875706,
+      "eta_resonant_band": 0.3452914798206278,
+      "H_bound": 1.0834147690978058,
+      "H_minus_1_bound": 0.08341476909780576
+    },
+    "unity": {
+      "dM_over_MR": 1.0,
+      "dM_over_MU": 0.5,
+      "eta_resonant_band": 0.5,
+      "H_bound": 1.2018504251546631,
+      "H_minus_1_bound": 0.20185042515466312
+    }
+  }
+}

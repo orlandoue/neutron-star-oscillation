@@ -1,0 +1,195 @@
+% Compression of the m=2 deformation.  Fragment \input into main.tex (appendix).
+% Numbers: results/remnant_audit_bar*.csv/json (src/via1/remnant/bar_compression.py),
+% results/remnant_rev4_modes_bar_GR*.csv/json (src/via1/remnant/rev4_modes_bar_GR.py),
+% results/remnant_rev5_bar*.csv/json (src/via1/remnant/rev5_bar.py), results/rev7_numbers.json.
+\section{The bar model}\label{sec:Sbar}
+
+\subsection{Exact kinematics of a stationary pattern}
+Consider an axisymmetric background, stationary and differentially rotating, $\mathbf v_0=\Omega(\varpi,z)\,
+\varpi\,\mathbf e_\phi$, with baryon density $n_0(\varpi,z)$. On it sits a perturbation that is stationary in
+the frame rotating at the pattern speed $\Omega_p$, i.e.\ all perturbed fields depend on $\phi-\Omega_pt$.
+Let $\boldsymbol\xi$ be the Lagrangian displacement and $\Delta n=\delta n+\boldsymbol\xi\cdot\nabla n_0$ the
+Lagrangian density perturbation; to linear order $\Delta n/n_0=-\nabla\!\cdot\boldsymbol\xi$.
+
+\paragraph{Lemma.} To first order in the perturbation, the comoving compression is
+\begin{equation}
+\theta\equiv-\frac{D\ln n}{Dt}=-(\Omega-\Omega_p)\,\partial_\phi\!\left(\frac{\Delta n}{n_0}\right).
+\label{eq:thetabar}
+\end{equation}
+For an $m=2$ pattern $\Delta n/n_0=A(\varpi,z)\cos2(\phi-\Omega_pt)$, a fluid element therefore sees a
+sinusoidal density change of amplitude $|A|$ at frequency $\sigma=2|\Omega-\Omega_p|$.
+
+\emph{Proof.} The density carried by the element that is unperturbed at $\mathbf x_0(t)$ is
+$n_0(\mathbf x_0)+\Delta n(\mathbf x_0,t)$. Along the unperturbed orbit $\mathbf x_0(t)$ (a circle at angular
+velocity $\Omega$), $n_0$ is constant and $d/dt=\partial_t+\Omega\partial_\phi$. Stationarity in the pattern
+frame gives $\partial_t=-\Omega_p\partial_\phi$ on perturbed fields. Hence $D\ln n/Dt=(\Omega-\Omega_p)
+\partial_\phi(\Delta n/n_0)+O(\epsilon^2)$. In GR the same holds with proper time, which only rescales
+$\sigma$ by the local lapse. $\square$
+
+Two consequences follow.
+\begin{enumerate}
+\item \emph{The compression is set by the Lagrangian $\Delta n$, not by the Eulerian density contrast
+$\delta n/n_0$.} The two differ by $\boldsymbol\xi\cdot\nabla\ln n_0$. A deformation that only displaces
+isodensity surfaces has $\Delta n=0$ and therefore $\theta=0$, however large $\delta n/n_0$ and
+$|\Omega-\Omega_p|$ are. The estimate $\theta\sim2|\Omega-\Omega_p|\,\delta n/n$ is thus not a bound; it overestimates the
+compression wherever the density contrast comes from displacing the stratification.
+\item \emph{Riemann-S ellipsoids.} In the compressible Riemann-S ellipsoids of Lai, Rasio and
+Shapiro~\cite{Lai:1993ve,Lai:1994hf}, $n=n(\mu)$ with $\mu=x^2/a_1^2+y^2/a_2^2+z^2/a_3^2$. The internal
+velocity $u_x=(a_1/a_2)\Lambda y$, $u_y=-(a_2/a_1)\Lambda x$, $u_z=0$ is divergence free and tangent to the
+surfaces $\mu=$const ($\mathbf u\cdot\nabla\mu=0$). Hence $Dn/Dt=n'(\mu)\,\mathbf u\cdot\nabla\mu=0$
+exactly. This is the nonlinear, uniform-vorticity instance of item 1, built into the self-similar ellipsoidal ansatz.
+\end{enumerate}
+
+\paragraph{Static limit.} Let a fluid in hydrostatic equilibrium respond statically to a perturbing
+potential $U$, with the response ordered as in the relativistic Cowling equations of
+Appendix~\ref{app:modeGR} with an added force $-(e+p)\nabla U$. This response has $\Delta P=0$, and
+therefore $\Delta n=0$, for any stratification: with $\xi^r=(e+p)U/P'$, $\delta P=-(e+p)U$ and
+$\nabla\!\cdot\boldsymbol\xi=0$, the radial and horizontal Euler equations are satisfied identically. A
+nonzero $\Delta n$, and hence $\theta\neq0$, therefore requires the dynamical (inertial and Coriolis)
+part of the response, of order $(\sigma/\omega_{\rm dyn})^2$ and $\sigma\Omega/\omega_{\rm dyn}^2$
+relative to $\delta n/n_0$. Remnants are not in this small-parameter regime, because $\sigma$ reaches
+$\sim\omega_{\rm dyn}$ in the core. We therefore evaluate $\Delta n$ from a dynamical eigenfunction.
+
+\subsection{Dissipation ceiling and damping time}
+Per unit volume, the energy dissipated by a linear relaxing element driven at $\sigma$ with
+Lagrangian amplitude $|A|$ is $(\sigma/2)\,{\rm Im}\,M(\sigma)|A|^2\le(\sigma/4)\Delta M|A|^2$
+(Sec.~\ref{sec:A}). This holds for any rate, and the maximum is attained at $\sigma\tau=1$. The
+amplitude damping time of the deformation therefore obeys
+\begin{align}
+\tau_{\rm visc}&\ \ge\ \frac{2E}{\dot E_{\max}},\qquad
+\dot E_{\max}=\frac14\int\sigma\,\Delta M\,|A|^2\,dV,
+\label{eq:taubar}\\
+2E&=\int\omega_E^2\,(e+p)\,|\boldsymbol\xi|^2\,dV .\nonumber
+\end{align}
+We use two energy normalisations. In the first, $\omega_E=\sigma(\varpi)$: the fluid-frame pulsation energy, which
+reduces exactly to $\tau=2Q_{\min}/\sigma$ for uniform $\sigma$ (checked numerically). In the second, $\omega_E=2\Omega_p$:
+the inertial-frame value. For rotating stars the canonical energy lies between the two, or is ill defined near
+corotation, so we quote both. The ratio of the GW luminosity of the same pattern, $L_{\rm GW}=(32/5)\Omega_p^6
+(I_{xx}-I_{yy})^2$, to $\dot E_{\max}$ is independent of both the amplitude and the energy normalisation. It is the
+cleanest comparison with radiation reaction.
+
+\subsection{Model}
+\begin{itemize}
+\item \emph{Rotation law.} The rotation law follows Hanauske et al.~\cite{Hanauske:2016gia}, as stated in
+their Secs.~III--VI and Table~2: a slowly and almost uniformly rotating core, $\Omega/2\pi\simeq0.5$--$1.0$~kHz
+for $r\lesssim3$--$7$~km; a maximum $\Omega_{\max}$ at $r\simeq6$--$8.5$~km; a Kepler-like $r^{-3/2}$ fall-off
+outside; and $\Omega_{\max}\simeq\Omega_2/2=\pi f_2$, with $\Omega_{\max}/2\pi=1.02$--$1.63$~kHz. We take a
+uniform core, a smoothstep rise and a Kepler exterior, in three variants modelled on LS220-M132,
+ALF2-M125 and ALF2-M135. We vary $\Omega_{\max}/2\pi\in\{1.02,1.31,1.63\}$~kHz and
+$\Omega_p/\Omega_{\max}\in\{0.9,1,1.1\}$. The table values are read as $\Omega/2\pi$: Ref.~\cite{Hanauske:2016gia}
+plots $\bar\Omega/2\pi$ in kHz, and $\Omega_{\max}\approx\pi f_2$ with $f_2=2$--$3.3$~kHz is only consistent with
+that reading.
+\item \emph{Shape of the deformation.} The deformation is taken to be the $l=m=2$ f-mode eigenfunction of a
+non-rotating star in full GR (the Lindblom--Detweiler problem of Sec.~\ref{sec:modes}) with frozen
+modulus. The compression is then $\Delta n/n=-\theta=-r^le^{-\nu/2}X/M_U$, which includes the metric perturbation; the
+displacement $(\xi^r,V)$ and the Eulerian $\delta\varepsilon=-(\varepsilon+P)\theta-\varepsilon'\xi^r$ entering the
+quadrupole are taken from the same eigenfunction, whose real part is used
+($|\operatorname{Im}\theta|/|\operatorname{Re}\theta|\le2\times10^{-4}$). The angular dependence is
+$\sin^2\vartheta\cos2(\phi-\Omega_pt)$. The element at $\varpi=r\sin\vartheta$ sees the pattern at the local
+$\sigma(\varpi)=2|\Omega(\varpi)-\Omega_p|$ (local-frequency approximation). For comparison we repeat everything with
+the eigenfunction of the relativistic Cowling approximation, which neglects the metric perturbation.
+\item \emph{Stars.} The basic grid uses cold stars of $1.8\,M_\odot$ and $0.97M_{\max}$ for SLy4, SLy4$_{L106}$, DD2, FSU2
+and NL3: 10 stars, 3 rotation laws, 3 values of $\Omega_{\max}$ and 3 values of $\Omega_p/\Omega_{\max}$, giving
+$f_2=\Omega_p/\pi=1.8$--$3.6$~kHz. Further backgrounds are listed below.
+\item \emph{Relaxation strength.} The microphysical $\Delta M$ is used in three versions: cold;
+``hot'', i.e.\ the maximum of the $T=0$, $10$ and $30$~MeV transparent values for $n_{\rm sat}\le n\le3n_{\rm sat}$;
+and an ``envelope'' stress test that sets in addition $\Delta M=0.184\,M_R$ (our maximum at $n_0$) everywhere
+below $n_{\rm sat}$, crust included.
+\end{itemize}
+
+\subsection{Results}
+\begin{itemize}
+\item \emph{Lagrangian versus Eulerian amplitude.} The rms ratio $\|\Delta n/n\|/\|\delta n/n\|$ is $0.005$--$0.018$ with
+the full-GR eigenfunction ($0.03$--$0.05$ for SLy4, DD2, FSU2, NL3 and $0.15$ for SLy4$_{L106}$ in Cowling). The naive
+estimate $\theta\simeq2|\Omega-\Omega_p|\,\delta n/n$ therefore overstates the dissipation by factors of order
+$40$--$900$ already in Cowling; restricted to $n\ge n_{\rm sat}$ it would give $\tau_{\rm visc}$ as low as $0.4$~ms, which
+is not a physical statement.
+\item \emph{GW luminosity versus maximal viscous dissipation} (full-GR eigenfunction; Fig.~\ref{fig:bar}c). For the
+physically consistent EoSs (SLy4, DD2, FSU2, NL3), $L_{\rm GW}/\dot E_{\max}\ge42$ with the cold $\Delta M$ (median
+$2.1\times10^3$), $\ge42$ with the hot one (median $1.4\times10^3$) and $\ge37$ in the envelope stress test (median
+$1.0\times10^3$). Restricted to $n\ge n_{\rm sat}$, where our nucleonic results apply, it is $\ge60$. The stress-test EoS
+SLy4$_{L106}$ gives $\ge49$, $\ge43$ and $\ge33$; restricted to $n\ge n_{\rm sat}$, 62--76.
+\item \emph{Damping time} (Fig.~\ref{fig:bar}b). With the inertial-frame energy, $\tau_{\rm visc}\ge3.3$~s (physical set,
+cold). In the same normalisation the quadrupole GW damping time of the pattern is $3.6$--$167$~ms (median $22$~ms);
+$0.4$--$18$~ms in the fluid frame.
+\item \emph{Where the dissipation occurs.} Per grid point, the share of the full-star dissipation that comes from the
+layer $0.08\lesssim n/{\rm fm^{-3}}<n_{\rm sat}$ is 6--54\% (median 32\%) with the full-GR eigenfunction, and about 30\% at
+the minimum (FSU2, $2.011\,M_\odot$, hot $\Delta M$, ALF2-M135 law); for the stress test it is 33\% at the minimum. There
+$|\Delta n/n|$ is largest and the uniform-matter $\Delta M/M_R$ grows toward the spinodal (Sec.~\ref{sec:micro}). In the CompOSE tables with nuclei and clusters this layer has $\Delta M/M_R\le0.101$ at $T\le10$~MeV
+(Appendix~\ref{sec:Seos}), below the envelope profile used here as a stress test.
+\item \emph{Relativistic Cowling eigenfunction.} The compressional fraction of the frozen-modulus mode is $6$--$34$ times
+larger in Cowling ($F_c=5.5\times10^{-3}$--$2.3\times10^{-2}$ against $1.9\times10^{-4}$--$3.4\times10^{-3}$ in full GR,
+physical set), and $L_{\rm GW}/\dot E_{\max}$ is smaller by factors $7.8$--$40$ (median 17): for the physical set
+$\ge5.1$ (cold, median 111), $\ge5.1$ (hot, median 85), $\ge4.0$ (envelope, median 58) and $\ge8.4$ restricted to
+$n\ge n_{\rm sat}$, and $\ge2.0$, $\ge1.9$ and $\ge0.97$ for SLy4$_{L106}$. For SLy4$_{L106}$ restricted to $n\ge n_{\rm sat}$
+the full-GR eigenfunction raises the ratio over its Cowling value by only 1.4--5.0. With the Cowling eigenfunction and
+inertial-frame energy, $\tau_{\rm visc}\ge0.33$~s (physical set, cold and hot) and $\ge0.26$~s (envelope); in the fluid
+frame $\ge28$ and $\ge22$~ms. SLy4$_{L106}$ gives $\ge0.16$~s and $\ge5.2$~ms ($\ge79$~ms and $\ge2.6$~ms with the envelope
+profile). The full-GR eigenfunction raises $\tau_{\rm visc}$ by factors $8.7$--$47$; the factor differs from that of
+$L_{\rm GW}/\dot E_{\max}$ because $\tau_{\rm visc}=2E/\dot E$ also involves the mode energy, and the energy per unit
+quadrupole differs between the two eigenfunctions. In Cowling the sub-saturation share is 14--64\% (40\% at the
+minimum; 85\% for the stress test).
+\item \emph{Other backgrounds} (\path{src/via1/remnant/rev5_bar.py}, \path{results/remnant_rev5_bar_summary.json}).
+To test whether the hot minimum is set by the soft EoSs only, we repeated the calculation on 46 stars of six
+families: SLy4, DD2, FSU2 and NL3 ($npe\mu$) and the SFHo and HS(DD2) tables ($npe$); cold at $0.99\,M_{\max}$ (and, for the
+tables, $1.8\,M_\odot$ and $0.97\,M_{\max}$), and hot, isentropic, neutrino-transparent $\beta$-equilibrium stars with
+$s=1$ and 2 at $1.8\,M_\odot$, $0.97$ and $0.99\,M_{\max}$ of the hot sequence (36 hot stars, including the stiff-$L$ FSU2 and
+NL3 that set the cold minimum). $\Delta M$ is the table's own isentropic one, or the envelope stress profile
+($\Delta M=0.184\,M_R$ below $n_{\rm sat}$). With the full-GR eigenfunction:
+\begin{itemize}
+\item own $\Delta M$: $L_{\rm GW}/\dot E_{\max}\ge37$ (FSU2, cold, $0.99\,M_{\max}$); hot stars alone $\ge41$ (FSU2, $s=2$,
+$0.99\,M_{\max}$);
+\item envelope profile: $\ge30$ (FSU2, $s=2$, $0.99\,M_{\max}$);
+\item $\tau_{\rm visc}\ge1.7$~s (own) and $\ge1.2$~s (envelope) with the inertial-frame energy; $\ge0.14$ and
+$\ge0.10$~s in the fluid frame.
+\end{itemize}
+The Cowling eigenfunction is not robust to the background. Full GR raises the ratio by factors 6.9--160 (own) and
+7.8--210 (envelope), growing with a hot envelope; the Cowling minima are 1.8 (own; SLy4, $s=2$, $0.99\,M_{\max}$) and
+0.90 (envelope; SFHo, $s=2$, $0.99\,M_{\max}$), where full GR gives 96 and 75. Three of the 1242 envelope-profile cases
+(star and rotation law) are below unity in Cowling, none in full GR.
+\end{itemize}
+
+\paragraph{Model dependence and uncertainty.}
+\begin{itemize}
+\item \emph{Shape of the deformation.} The non-rotating full-GR f-mode eigenfunction stands in for the
+self-gravitating bar of a differentially rotating star. Coriolis forces (of relative order
+$\Omega/\omega_f\sim0.3$--$0.5$) and non-ellipsoidal stratification change $\Delta n$; rotation and the nonlinear
+amplitude of the bar are not included. Restoring the metric perturbation alone (full GR versus Cowling) changes the
+dissipation by one to two orders of magnitude, which shows how sensitive $\Delta n$ is to the shape of the deformation.
+\item \emph{Local-frequency approximation.} It ignores the radial coupling between cylinders that rotate at
+different rates.
+\item \emph{Frequency of the eigenfunction.} The eigenfunction is evaluated at $\omega_f$, whereas each element is
+driven at $\sigma(\varpi)$, mostly $<\omega_f$. Since $\Delta n\to0$ in the static limit, this probably overstates
+$\Delta n$, but we have not proven it.
+\item \emph{Background and rotation law.} The backgrounds are non-rotating stars, and the rotation law is a
+three-parameter fit to values quoted in Ref.~\cite{Hanauske:2016gia}, not to tracer data.
+\item \emph{Thermal state.} In a real remnant the shear layers where $|\Omega-\Omega_p|$ is largest reach
+$T\sim30$--$50$~MeV. There neutrino cooling acts within one kHz period, so the isentropic relaxation strength is not
+self-consistent. The relevant relaxation is then partly thermal and transport limited, which our local $\Delta M$ does not
+capture.
+\item \emph{Sub-saturation layer.} About a third of the full-GR dissipation comes from
+$0.08\lesssim n/{\rm fm^{-3}}<n_{\rm sat}$, where the uniform-matter model approaches the spinodal; the values restricted to
+$n\ge n_{\rm sat}$ are the robust ones.
+\end{itemize}
+We regard $\Delta n$ as uncertain by a factor $\sim3$, i.e.\ $\dot E_{\max}$ by a factor $\sim10$.
+With the full-GR eigenfunction the ratio stays $\ge30$ on every background, a margin larger than this uncertainty; with
+the Cowling eigenfunction it does not, and we quote the full-GR value.
+This is a model-dependent estimate, not a theorem of the kind proven in Secs.~\ref{sec:A}--\ref{sec:B}.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{remnant_audit_bar.pdf}
+\caption{(a) Rotation laws modelled on Ref.~\cite{Hanauske:2016gia} (solid) and the frequency
+$\sigma/\Omega_p=2|\Omega/\Omega_p-1|$ at which fluid crosses the $m=2$ pattern (dashed; $\Omega_p=\Omega_{\max}$).
+(b) Lower bound on the bulk-viscous damping time of the pattern, Eq.~\eqref{eq:taubar} with inertial-frame energy, for
+the physically consistent EoSs: full-GR eigenfunction (open circles) and relativistic Cowling eigenfunction (faint filled
+circles), both with the Lagrangian amplitude; crosses use the naive Eulerian amplitude (Cowling, restricted to
+$n\ge n_{\rm sat}$). Colours give the $\Delta M$ profile (cold, hot, envelope stress test). Black squares are the GW
+damping time of the same pattern (full GR). (c) $L_{\rm GW}/\dot E_{\max}$, which is independent of amplitude and energy
+normalisation, with the full-GR (open) and Cowling (filled) eigenfunctions; grey diamonds are the stress-test EoS
+SLy4$_{L106}$ (full GR). The horizontal line marks $L_{\rm GW}=\dot E_{\max}$.}\label{fig:bar}
+\end{figure*}
+
+\paragraph{Second proxy.} The f-mode proxy of Sec.~\ref{sec:modes} is the uniform-$\sigma$ special case
+of Eq.~\eqref{eq:taubar}. In full GR it gives $Q_{\min}\ge2.8\times10^3$ for the physically consistent EoSs
+($1.4\,M_\odot\le M\le0.99\,M_{\max}$; Table~\ref{tab:fullgr}), and $\ge4.9\times10^2$ in the relativistic Cowling
+approximation.

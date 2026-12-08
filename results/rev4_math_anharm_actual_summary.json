@@ -1,0 +1,50 @@
+{
+  "provenance": {
+    "script": "src/via1/bounds/run_rev4_math.py",
+    "commit": "a05f8f4",
+    "date": "2026-12-07T02:58:33",
+    "python": "3.11.9",
+    "params": {
+      "source": "results/rev4_math_anharm_actual.csv"
+    }
+  },
+  "data": {
+    "physical_As0.1": {
+      "ratio_max": [
+        0.9846795119091851,
+        1.1388950784601701
+      ]
+    },
+    "physical_As0.2": {
+      "ratio_max": [
+        0.940475268258944,
+        1.5650102155149912
+      ]
+    },
+    "physical_As0.3": {
+      "ratio_max": [
+        0.8727398913199742,
+        2.2791612737183393
+      ]
+    },
+    "stress_As0.1": {
+      "ratio_max": [
+        0.9994924576349338,
+        1.0055617015385323
+      ]
+    },
+    "stress_As0.2": {
+      "ratio_max": [
+        0.9979969794421661,
+        1.0224999855277217
+      ]
+    },
+    "stress_As0.3": {
+      "ratio_max": [
+        0.9955953627370412,
+        1.0515860242695103
+      ]
+    },
+    "all_below_1": false
+  }
+}

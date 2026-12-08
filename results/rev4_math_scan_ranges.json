@@ -1,0 +1,329 @@
+{
+  "provenance": {
+    "script": "src/via1/bounds/run_rev4_math.py",
+    "commit": "a267010",
+    "date": "2026-12-07T13:50:38",
+    "python": "3.11.9",
+    "params": {}
+  },
+  "data": {
+    "source": "results/bounds_stategamma_B.csv (script src/via1/bounds/run_stategamma.py, part B)",
+    "source_provenance": [
+      "# script: \"src/via1/bounds/run_stategamma.py\"",
+      "# commit: \"ab3beb8-dirty\"",
+      "# date: \"2026-12-07T00:30:23\"",
+      "# python: \"3.11.9\"",
+      "# params: {\"N\": 600, \"assumed_exponents\": \"mUrca n^(2/3)T^6, dUrca n^(1/3)T^4\"}"
+    ],
+    "model": "R = gamma0 n^q T^p u (1 + c1 xi^2 + c2 xi^4), xi = lam u/T, n = e^s, T = e^{tT s}, s = A sin(theta)",
+    "rates": {
+      "mUrca": {
+        "q": 0.6666666666666666,
+        "p": 6
+      },
+      "dUrca": {
+        "q": 0.3333333333333333,
+        "p": 4
+      }
+    },
+    "A_phys": [
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.5
+    ],
+    "tT": [
+      0.3333333333333333,
+      0.6666666666666666
+    ],
+    "lam": {
+      "min": 0.1,
+      "max": 199.52623149688787,
+      "n": 12,
+      "spacing": "log"
+    },
+    "gamma0_over_omega": {
+      "min": 1e-05,
+      "max": 100000.0,
+      "n0": 31,
+      "refine": 3,
+      "note": "log grid, then 3 local refinements of 13 points around the maximum"
+    },
+    "N_steps_per_period": {
+      "scan": 600,
+      "optima_reevaluated": 1000,
+      "note": "the scan (run_stategamma.py, part B) used N = 600 collocation steps per period; the optima were re-evaluated here with N = 1000"
+    },
+    "lam_meaning": "lam = G b A / T0 = |A_Harris| A_phys / T0: the frozen-composition departure delta mu per unit normalised u, in units of the background temperature",
+    "ratio_max_overall": 0.9997516570784455,
+    "optima": [
+      {
+        "rate": "mUrca",
+        "A_phys": 0.02,
+        "tT": 0.3333333333333333,
+        "lam_at_max": 0.7943282347242814,
+        "gamma0_at_max": 0.9893965015048625,
+        "ratio_max": 0.9993657968486225,
+        "W_recomputed_ratio": 0.9993657839314948,
+        "max_dmu_over_T_at_optimum": 0.5720566248115624,
+        "max_u": 0.7167222742292562
+      },
+      {
+        "rate": "mUrca",
+        "A_phys": 0.02,
+        "tT": 0.6666666666666666,
+        "lam_at_max": 0.7943282347242814,
+        "gamma0_at_max": 0.9858870465153439,
+        "ratio_max": 0.9980956430811347,
+        "W_recomputed_ratio": 0.9980956438589778,
+        "max_dmu_over_T_at_optimum": 0.5823230060456386,
+        "max_u": 0.7259429252269235
+      },
+      {
+        "rate": "mUrca",
+        "A_phys": 0.05,
+        "tT": 0.3333333333333333,
+        "lam_at_max": 1.5848931924611134,
+        "gamma0_at_max": 0.9514699173250727,
+        "ratio_max": 0.9962884773935566,
+        "W_recomputed_ratio": 0.9962884581949936,
+        "max_dmu_over_T_at_optimum": 1.1736220841172706,
+        "max_u": 0.7314278683182707
+      },
+      {
+        "rate": "mUrca",
+        "A_phys": 0.05,
+        "tT": 0.6666666666666666,
+        "lam_at_max": 3.1622776601683795,
+        "gamma0_at_max": 0.8283423705769715,
+        "ratio_max": 0.9897683938989104,
+        "W_recomputed_ratio": 0.9897682736972246,
+        "max_dmu_over_T_at_optimum": 2.3975468060769396,
+        "max_u": 0.7396783819518336
+      },
+      {
+        "rate": "mUrca",
+        "A_phys": 0.1,
+        "tT": 0.3333333333333333,
+        "lam_at_max": 3.1622776601683795,
+        "gamma0_at_max": 0.8283423705769715,
+        "ratio_max": 0.987359851458903,
+        "W_recomputed_ratio": 0.9873597178666791,
+        "max_dmu_over_T_at_optimum": 2.416720618394333,
+        "max_u": 0.7453653386737684
+      },
+      {
+        "rate": "mUrca",
+        "A_phys": 0.1,
+        "tT": 0.6666666666666666,
+        "lam_at_max": 3.1622776601683795,
+        "gamma0_at_max": 0.8137552943952905,
+        "ratio_max": 0.9682801697988411,
+        "W_recomputed_ratio": 0.9682799800912067,
+        "max_dmu_over_T_at_optimum": 2.6150285235881223,
+        "max_u": 0.7836196727427662
+      },
+      {
+        "rate": "mUrca",
+        "A_phys": 0.2,
+        "tT": 0.3333333333333333,
+        "lam_at_max": 6.30957344480193,
+        "gamma0_at_max": 0.5219063640275784,
+        "ratio_max": 0.9626737330731379,
+        "W_recomputed_ratio": 0.9626730890624875,
+        "max_dmu_over_T_at_optimum": 4.944898246237978,
+        "max_u": 0.7459602585111262
+      },
+      {
+        "rate": "mUrca",
+        "A_phys": 0.2,
+        "tT": 0.6666666666666666,
+        "lam_at_max": 6.30957344480193,
+        "gamma0_at_max": 0.4792427543884863,
+        "ratio_max": 0.9368324822238648,
+        "W_recomputed_ratio": 0.9368317808708493,
+        "max_dmu_over_T_at_optimum": 5.699477867755126,
+        "max_u": 0.8091185611619841
+      },
+      {
+        "rate": "mUrca",
+        "A_phys": 0.3,
+        "tT": 0.3333333333333333,
+        "lam_at_max": 6.30957344480193,
+        "gamma0_at_max": 0.49657820503274935,
+        "ratio_max": 0.9449616701737389,
+        "W_recomputed_ratio": 0.9449609979081798,
+        "max_dmu_over_T_at_optimum": 5.39010334659427,
+        "max_u": 0.7883938802169438
+      },
+      {
+        "rate": "mUrca",
+        "A_phys": 0.3,
+        "tT": 0.6666666666666666,
+        "lam_at_max": 12.589254117941675,
+        "gamma0_at_max": 0.15815177628767157,
+        "ratio_max": 0.9129925649024854,
+        "W_recomputed_ratio": 0.9129910717718683,
+        "max_dmu_over_T_at_optimum": 11.150851407717834,
+        "max_u": 0.7534340096689458
+      },
+      {
+        "rate": "mUrca",
+        "A_phys": 0.5,
+        "tT": 0.3333333333333333,
+        "lam_at_max": 12.589254117941675,
+        "gamma0_at_max": 0.16155980984398732,
+        "ratio_max": 0.9093019555626531,
+        "W_recomputed_ratio": 0.9093004921406188,
+        "max_dmu_over_T_at_optimum": 10.834913133023047,
+        "max_u": 0.7524399333028989
+      },
+      {
+        "rate": "mUrca",
+        "A_phys": 0.5,
+        "tT": 0.6666666666666666,
+        "lam_at_max": 12.589254117941675,
+        "gamma0_at_max": 0.12201683428846677,
+        "ratio_max": 0.8850207624090392,
+        "W_recomputed_ratio": 0.8850192909932448,
+        "max_dmu_over_T_at_optimum": 14.633946028192728,
+        "max_u": 0.8622347823662451
+      },
+      {
+        "rate": "dUrca",
+        "A_phys": 0.02,
+        "tT": 0.3333333333333333,
+        "lam_at_max": 0.3981071705534972,
+        "gamma0_at_max": 0.996452933698289,
+        "ratio_max": 0.9997516570784455,
+        "W_recomputed_ratio": 0.9997516559289192,
+        "max_dmu_over_T_at_optimum": 0.28547998251176887,
+        "max_u": 0.7136691785253485
+      },
+      {
+        "rate": "dUrca",
+        "A_phys": 0.02,
+        "tT": 0.6666666666666666,
+        "lam_at_max": 0.7943282347242814,
+        "gamma0_at_max": 0.9858870465153439,
+        "ratio_max": 0.9992083196599287,
+        "W_recomputed_ratio": 0.9992083160875576,
+        "max_dmu_over_T_at_optimum": 0.5763438165313057,
+        "max_u": 0.7185891905620225
+      },
+      {
+        "rate": "dUrca",
+        "A_phys": 0.05,
+        "tT": 0.3333333333333333,
+        "lam_at_max": 0.7943282347242814,
+        "gamma0_at_max": 0.9858870465153439,
+        "ratio_max": 0.9984891942346136,
+        "W_recomputed_ratio": 0.9984891869504384,
+        "max_dmu_over_T_at_optimum": 0.5815161010049885,
+        "max_u": 0.7231960946715665
+      },
+      {
+        "rate": "dUrca",
+        "A_phys": 0.05,
+        "tT": 0.6666666666666666,
+        "lam_at_max": 1.5848931924611134,
+        "gamma0_at_max": 0.9447320346528114,
+        "ratio_max": 0.9955077260530246,
+        "W_recomputed_ratio": 0.9955077014838769,
+        "max_dmu_over_T_at_optimum": 1.1925575228464682,
+        "max_u": 0.7339527880044326
+      },
+      {
+        "rate": "dUrca",
+        "A_phys": 0.1,
+        "tT": 0.3333333333333333,
+        "lam_at_max": 1.5848931924611134,
+        "gamma0_at_max": 0.9447320346528114,
+        "ratio_max": 0.9944892510350893,
+        "W_recomputed_ratio": 0.9944892209490072,
+        "max_dmu_over_T_at_optimum": 1.197935766446816,
+        "max_u": 0.737143398250065
+      },
+      {
+        "rate": "dUrca",
+        "A_phys": 0.1,
+        "tT": 0.6666666666666666,
+        "lam_at_max": 3.1622776601683795,
+        "gamma0_at_max": 0.8051266413557598,
+        "ratio_max": 0.9860736921682712,
+        "W_recomputed_ratio": 0.9860735390971734,
+        "max_dmu_over_T_at_optimum": 2.489060077963221,
+        "max_u": 0.7483078366690514
+      },
+      {
+        "rate": "dUrca",
+        "A_phys": 0.2,
+        "tT": 0.3333333333333333,
+        "lam_at_max": 3.1622776601683795,
+        "gamma0_at_max": 0.8022708037775971,
+        "ratio_max": 0.983290372467745,
+        "W_recomputed_ratio": 0.9832902160855486,
+        "max_dmu_over_T_at_optimum": 2.513323712716816,
+        "max_u": 0.7551264290879243
+      },
+      {
+        "rate": "dUrca",
+        "A_phys": 0.2,
+        "tT": 0.6666666666666666,
+        "lam_at_max": 6.30957344480193,
+        "gamma0_at_max": 0.4843788649541035,
+        "ratio_max": 0.9647843728096289,
+        "W_recomputed_ratio": 0.9647836456775647,
+        "max_dmu_over_T_at_optimum": 5.186067066343824,
+        "max_u": 0.7440963276428944
+      },
+      {
+        "rate": "dUrca",
+        "A_phys": 0.3,
+        "tT": 0.3333333333333333,
+        "lam_at_max": 3.1622776601683795,
+        "gamma0_at_max": 0.7881428468497258,
+        "ratio_max": 0.9672831008306623,
+        "W_recomputed_ratio": 0.9672828920367919,
+        "max_dmu_over_T_at_optimum": 2.6983588887157954,
+        "max_u": 0.7866843889118269
+      },
+      {
+        "rate": "dUrca",
+        "A_phys": 0.3,
+        "tT": 0.6666666666666666,
+        "lam_at_max": 6.30957344480193,
+        "gamma0_at_max": 0.45115002695781975,
+        "ratio_max": 0.9526258261629039,
+        "W_recomputed_ratio": 0.9526250402666334,
+        "max_dmu_over_T_at_optimum": 5.83246021496026,
+        "max_u": 0.7867903732549163
+      },
+      {
+        "rate": "dUrca",
+        "A_phys": 0.5,
+        "tT": 0.3333333333333333,
+        "lam_at_max": 6.30957344480193,
+        "gamma0_at_max": 0.4608719185918934,
+        "ratio_max": 0.9526747384007498,
+        "W_recomputed_ratio": 0.9526739816291702,
+        "max_dmu_over_T_at_optimum": 5.619483297887446,
+        "max_u": 0.7798530402725002
+      },
+      {
+        "rate": "dUrca",
+        "A_phys": 0.5,
+        "tT": 0.6666666666666666,
+        "lam_at_max": 12.589254117941675,
+        "gamma0_at_max": 0.14015381967223267,
+        "ratio_max": 0.9337212951034003,
+        "W_recomputed_ratio": 0.9337196410235127,
+        "max_dmu_over_T_at_optimum": 12.043029383288603,
+        "max_u": 0.7355197440448875
+      }
+    ],
+    "max_dmu_over_T_at_optima": 14.633946028192728
+  }
+}

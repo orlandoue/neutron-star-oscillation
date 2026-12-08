@@ -1,0 +1,26 @@
+# script: "src/via1/eos/checkpoint_spotcheck.py"
+# commit: "10e6f6a"
+# date: "2026-12-07T09:11:28"
+# python: "3.11.9"
+# params: {"k": 4, "seed": 20261207}
+checkpoint,key,max_rel_diff,field
+eos_audit_shift_points.jsonl,DD2|0.46080000|5.00000000,0.0,
+eos_audit_shift_points.jsonl,DD2|0.32000000|2.76000000,0.0,
+eos_audit_shift_points.jsonl,DD2|0.44160000|3.00000000,0.0,
+eos_audit_shift_points.jsonl,DD2|0.44160000|10.00000000,0.0,
+eos_rev5_shift_npe_points.jsonl,FSU2|0.48000000|10.40000000,0.0,
+eos_rev5_shift_npe_points.jsonl,FSU2|0.32000000|3.00000000,0.0,
+eos_rev5_shift_npe_points.jsonl,FSU2|0.16640000|3.00000000,0.0,
+eos_rev5_shift_npe_points.jsonl,DD2|0.48000000|10.00000000,0.0,
+eos_audit_shift_npemu_points.jsonl,DD2|0.16000000|1.04000000,0.0,
+eos_audit_shift_npemu_points.jsonl,DD2|0.30720000|1.00000000,0.0,
+eos_audit_shift_npemu_points.jsonl,SLy4_L106|0.32000000|9.60000000,0.0,
+eos_audit_shift_npemu_points.jsonl,SLy4_L106|0.32000000|3.12000000,0.0,
+eos_rev5_shift_npemu_points.jsonl,NL3wr_0.03|0.32000000|1.04000000,0.0,
+eos_rev5_shift_npemu_points.jsonl,FSU2wr_0.04|0.32000000|3.12000000,0.0,
+eos_rev5_shift_npemu_points.jsonl,SLy4|0.16000000|2.88000000,0.0,
+eos_rev5_shift_npemu_points.jsonl,FSU2wr_0.06|0.48000000|4.80000000,0.0,
+eos_rev6_shift_compose_points.jsonl,DD2_tab|0.14720000|3.00000000,0.0,
+eos_rev6_shift_compose_points.jsonl,SFHo_tab|0.32000000|9.20000000,0.0,
+eos_rev6_shift_compose_points.jsonl,DD2_tab|0.32000000|10.80000000,0.0,
+eos_rev6_shift_compose_points.jsonl,DD2_tab|0.49920000|5.00000000,0.0,

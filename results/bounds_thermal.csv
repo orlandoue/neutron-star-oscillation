@@ -1,0 +1,10 @@
+# script: "src/via1/bounds/run_thermal.py"
+# commit: "b1cb9a5"
+# date: "2026-12-07T22:28:12"
+# python: "3.11.9"
+# params: {"N": 600}
+scenario,g0,p,h,ncycles,kappa_adiabatic,max_cycle_W_ratio,cycle_of_max,cum_W_over_ncyc_Wlin,T_final,max_gamma_drift_per_cycle
+"linear, slow heating",0.3,6.0,0.003,300,0.0,1.0008383827441474,59,0.5377266925681567,1.760181806971307,1.023734299590752
+"linear, fast heating",0.02,6.0,0.05,150,0.0,1.0037930441089131,63,0.19970532663558263,3.352714218298324,1.2817733035964434
+"mUrca lam=10, fast heating",0.02,6.0,0.05,150,0.0,0.9530898667877808,11,0.21639917342377715,3.5494011622044868,1.3494320557554542
+"linear, fast heating + adiabatic T osc kappa=0.5",0.02,6.0,0.05,150,0.5,0.953773966711601,64,0.19982987089618798,3.3541805236682385,1.261973002349871

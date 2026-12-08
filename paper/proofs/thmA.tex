@@ -1,0 +1,312 @@
+% ===================================================================
+% Theorem A: linear bound on bulk-viscous loss
+% LaTeX fragment (revtex4-2 compatible; needs amsmath, amssymb, amsthm)
+% ===================================================================
+\section{Theorem A: linear bound}\label{app:thmA}
+
+\paragraph*{Conventions.}
+Throughout the appendices a fluid element is described by its \emph{strain} $s$: to linear order
+$s=\delta n/n=-\delta V/V$, and at finite amplitude (Appendix~\ref{app:thmB}, \S E2 and \S E5) $s=\ln(n/\bar n)$, whose linearisation
+is again $\delta n/n$. Section~\ref{sec:A} and Appendix~\ref{app:modeGR} use instead the Lagrangian dilatation
+$\theta\equiv-\Delta n/n$ of a mode. The two are related by
+\[
+ s=-\theta ,\qquad \Delta P=M\,s=-M\,\theta ,
+\]
+so that a positive modulus resists compression in both notations. The expansion rate of the fluid is a different object,
+$\nabla_\mu u^\mu=-d\ln n/d\tau_p$, equal to $-\dot s=\dot\theta$ to linear order (dot: comoving proper-time derivative); it is the
+quantity that multiplies $\zeta$ in the MIS and first-order constitutive relations. Units ($c=1$): $s$ and $\theta$ are dimensionless;
+$M$, $M_U$, $M_R$, $\Delta M=M_U-M_R$ and the bulk stress $\Pi$ are pressures (MeV\,fm$^{-3}$ or erg\,cm$^{-3}$); $\tau$ and
+$\tau_\Pi$ are (proper) times; $\zeta$ is a pressure times a time (g\,cm$^{-1}$\,s$^{-1}$ in cgs), so that $\zeta/\tau_\Pi$ is a
+modulus; the work $W$ per cycle is an energy per unit volume, $W/n$ an energy per baryon.
+
+\paragraph*{Setting.}
+We consider a fluid element subject to a small periodic strain $s(t)$ and use the time dependence $e^{i\omega t}$.
+The linear constitutive response is encoded in the complex bulk modulus
+$M(\omega)=\hat p(\omega)/\hat s(\omega)$, $\omega>0$.  The work done on the element
+per cycle of $s=A\sin\omega t$ is $W=\pi A^2\,\mathrm{Im}\,M(\omega)$ and the
+local inverse quality factor is $Q^{-1}=\mathrm{Im}\,M/\mathrm{Re}\,M$
+(the ratio of the dissipated energy per radian to the peak stored energy in the
+standard viscoelastic convention).
+
+\paragraph*{Hypotheses.}
+\begin{itemize}
+\item[(H1)] \emph{Debye (relaxation) structure.} There are constants
+$0< M_R\le M_U<\infty$ and a positive finite Borel measure $m$ on $(0,\infty)$ with
+$m((0,\infty))=\Delta M\equiv M_U-M_R$ such that
+\begin{equation}
+  M(\omega)=M_R+\int_{(0,\infty)}\frac{i\omega\tau}{1+i\omega\tau}\,dm(\tau),\qquad \omega>0.
+  \label{eq:debye-rep}
+\end{equation}
+\end{itemize}
+Equivalent forms of (H1) (standard; see e.g.\ the theory of complete Bernstein
+functions~\cite{Schilling:2012bf}
+and the classical theory of linear viscoelasticity):
+(a) the relaxation modulus $G(t)=M_R+\int e^{-t/\tau}dm(\tau)$ is completely monotone on $t>0$
+with $G(0^+)=M_U$, $G(\infty)=M_R$ (Bernstein's theorem);
+(b) with $p=i\omega$, $(M(p)-M_R)/p$ is a Stieltjes function, i.e.\ $M(p)$ is a complete Bernstein
+function with finite limit at $p\to\infty$;
+(c) the mechanical analogue is a network of springs and dashpots without masses
+(generalized Maxwell/Wiechert model, a possibly continuous one).
+Causality and passivity ($\mathrm{Im}\,M\ge 0$) follow from (H1); the converse is false
+(Proposition~\ref{prop:counter}).
+
+\begin{theorem}[A]\label{thm:A}
+Under (H1), for every $\omega>0$:
+\begin{enumerate}
+\item[(i)] $M(\omega)$ lies in the closed disk $\mathcal D$ with diameter $[M_R,M_U]$ on the real axis; in particular
+$M_R\le\mathrm{Re}\,M(\omega)\le M_U$ and $0\le\mathrm{Im}\,M(\omega)\le\Delta M/2$;
+\item[(ii)] $Q^{-1}(\omega)=\mathrm{Im}\,M/\mathrm{Re}\,M\le \Delta M/(2\sqrt{M_RM_U})$;
+\item[(iii)] equality in $\mathrm{Im}\,M(\omega)\le\Delta M/2$ holds iff $m=\Delta M\,\delta_{\tau_*}$ with $\omega\tau_*=1$;
+equality in (ii) holds iff $m=\Delta M\,\delta_{\tau_*}$ with $\omega\tau_*=\sqrt{M_R/M_U}$.
+\end{enumerate}
+Consequently $W\le(\pi/2)\Delta M A^2$ per cycle, for any relaxation spectrum.
+\end{theorem}
+
+\begin{proof}
+Let $z(x)=ix/(1+ix)$, $x>0$. A direct computation gives $|z(x)-\tfrac12|=\tfrac12$
+(verified symbolically), so $z$ maps $(0,\infty)$ bijectively onto the open upper half of the
+circle $C=\{|z-\frac12|=\frac12\}$, with $\mathrm{Im}\,z(x)=x/(1+x^2)$, maximal ($=\frac12$) only at $x=1$.
+If $\Delta M=0$ there is nothing to prove. Otherwise $\mu=m/\Delta M$ is a probability measure and by (\ref{eq:debye-rep})
+\[
+ \frac{M(\omega)-M_R}{\Delta M}=\int z(\omega\tau)\,d\mu(\tau)
+\]
+is the barycentre of a probability measure carried by $C$. The closed disk
+$\mathcal D_0=\{|z-\frac12|\le\frac12\}$ is closed and convex, hence contains all such barycentres
+(Hahn--Banach / supporting half-planes: each closed half-plane containing $C$ contains the barycentre).
+Mapping back, $M(\omega)\in\mathcal D=M_R+\Delta M\,\mathcal D_0$, which is (i).
+
+(ii) The ray from the origin with the largest argument meeting $\mathcal D$ is tangent to it.
+With centre $c=(M_R+M_U)/2$ and radius $r=\Delta M/2$, $\sin\varphi_*=r/c$ and
+$\tan\varphi_*=r/\sqrt{c^2-r^2}=\Delta M/(2\sqrt{M_RM_U})$ (verified symbolically).
+
+(iii) Let $p\in C$ and let $n_p$ be the outward unit normal of $\mathcal D_0$ at $p$.
+For every $z\in\mathcal D_0$, $\langle z-p,n_p\rangle\le0$ with equality iff $z=p$ (strict convexity of the disk).
+If the barycentre equals $p$ then $\int\langle z(\omega\tau)-p,n_p\rangle\,d\mu=0$ with a nonpositive integrand,
+so $z(\omega\tau)=p$ for $\mu$-a.e.\ $\tau$; since $z$ is injective, $\mu$ is a Dirac mass.
+The top point $p=\frac12(1+i)$ (where $\mathrm{Im}=\frac12$) is $z(1)$, i.e.\ $\omega\tau_*=1$;
+the tangency point of (ii) is attained by a single Debye term at
+$\omega\tau_*=\sqrt{M_R/M_U}$ (the maximiser of $x\Delta M/(M_R+x^2M_U)$; verified symbolically).
+The converse statements are direct substitutions.
+\end{proof}
+
+\noindent\emph{Remarks.} (1) $\tau$ in (\ref{eq:debye-rep}) is the relaxation time at fixed strain
+(the MIS $\tau_\Pi$, see below). In Zener's notation ($\tau_\sigma=\tau$, $\tau_\varepsilon=\tau M_U/M_R$)
+the $Q^{-1}$ maximum sits at $\omega\sqrt{\tau_\sigma\tau_\varepsilon}=1$, the classical
+standard-linear-solid result. (2) $\Delta M$ is the \emph{total} relaxation strength
+$M_U-M_R$; it equals $\sum_i\Delta M_i$ of individual channels only when the
+channels are thermodynamically decoupled (see Proposition~\ref{prop:mixture}).
+(3) The bound is local and frequency-independent; it does not use the value of any rate.
+
+\subsection{Relation to MIS, Zener, and reactive mixtures}
+
+\begin{proposition}[MIS $\leftrightarrow$ Zener]\label{prop:mis}
+Linearised Maxwell--Israel--Stewart (MIS) bulk viscosity,
+$p=M_Rs+\Pi$, $\tau_\Pi\dot\Pi+\Pi=-\zeta\,\nabla_\mu u^\mu$ with $\nabla_\mu u^\mu=-\dot s$
+(comoving proper-time derivative), gives $M(\omega)=M_R+(\zeta/\tau_\Pi)\,i\omega\tau_\Pi/(1+i\omega\tau_\Pi)$:
+a single Debye term with $\Delta M=\zeta/\tau_\Pi$ (Mandelstam--Leontovich), identical to the
+Zener (standard linear solid) law $\sigma+\tau_\sigma\dot\sigma=M_R(\varepsilon+\tau_\varepsilon\dot\varepsilon)$ with
+$\tau_\sigma=\tau_\Pi$, $M_U=M_R\tau_\varepsilon/\tau_\sigma$. A sum of $N$ MIS fields $\Pi_i$ with
+$(\zeta_i,\tau_i)$ is the discrete Debye spectrum $m=\sum_i(\zeta_i/\tau_i)\delta_{\tau_i}$.
+Hence every linearised MIS model with $\zeta/\tau_\Pi>0$, including state-dependent $\zeta(n,T)$, $\tau_\Pi(n,T)$
+evaluated on the background, satisfies Theorem~A pointwise with $\Delta M=\zeta/\tau_\Pi$.
+\end{proposition}
+\begin{proof} Fourier transform; one line of algebra.\end{proof}
+
+\begin{proposition}[Reactive mixture with Onsager kinetics is Debye]\label{prop:mixture}
+Let $y\in\mathbb R^n$ be composition variables with free energy
+$f(s,y)=\frac12M_Us^2-s\,a^{\mathsf T}y+\frac12 y^{\mathsf T}Gy$, $G$ symmetric positive definite, so that
+$\delta\mu=\partial_yf=G(y-bs)$, $b=G^{-1}a$, $p=\partial_sf=M_Us-a^{\mathsf T}y$, and linear kinetics
+$\dot y=-L\,\delta\mu$ with $L$ \emph{symmetric} positive semidefinite (Onsager reciprocity).
+Then $M(\omega)=M_R+i\omega\, b^{\mathsf T}G(i\omega+LG)^{-1}b$ with $M_R=M_U-a^{\mathsf T}G^{-1}a$, and
+\[
+ \begin{gathered}
+ M(\omega)=M_R+\sum_{k=1}^n m_k\,\frac{i\omega}{i\omega+\lambda_k},\\
+ \lambda_k=\mathrm{eig}_k(G^{1/2}LG^{1/2})\ge0,\quad m_k=(q_k^{\mathsf T}G^{1/2}b)^2\ge0,
+ \end{gathered}
+\]
+$\sum_km_k=b^{\mathsf T}Gb=a^{\mathsf T}b=\Delta M$ ($q_k$ orthonormal eigenvectors). Hence (H1) holds
+(modes with $\lambda_k=0$ are permanently frozen and simply lower the effective $\Delta M$), and Theorem~A applies
+with $\Delta M=a^{\mathsf T}G^{-1}a$.
+\end{proposition}
+\begin{proof}
+With $u=y-bs$: $\dot u=-LGu-b\dot s$, $p=M_Rs-a^{\mathsf T}u$, so $\hat u=-i\omega(i\omega+LG)^{-1}b\,\hat s$
+and the formula for $M$ follows. Since $G(i\omega+LG)^{-1}=G^{1/2}(i\omega+G^{1/2}LG^{1/2})^{-1}G^{1/2}$ and
+$G^{1/2}LG^{1/2}=Q\Lambda Q^{\mathsf T}$ is symmetric PSD, diagonalisation gives the sum.
+\end{proof}
+This is the linear-response content of the equivalence between multi-component reacting fluids and
+(multi-field) MIS bulk viscosity discussed by Gavassino, Antonelli and Haskell~\cite{Gavassino:2020kwo}; Proposition~\ref{prop:mixture} makes explicit that
+the \emph{symmetry} of $L$ is what places the mixture in the Debye class.
+Numerically (2000 random $G$, $L$, $b$ with $n=2$--$4$): maximal ratio to the bound $0.9999997$, and
+the modal decomposition reproduces $M(\omega)$ to $6\times10^{-11}$.
+
+\subsection{Outside the Debye class: the bound fails for general passive responses}
+
+\begin{proposition}[Counterexamples]\label{prop:counter}
+Each of the following is causal (analytic in the lower half $\omega$-plane), passive ($\mathrm{Im}\,M(\omega)\ge0$ for $\omega>0$),
+has $M(0^+)=M_R$, $M(\infty)=M_U$, and violates Theorem~A by an arbitrarily large factor:
+\begin{enumerate}
+\item[(a)] resonant (inertial) relaxation $M=M_U-\Delta M\,\omega_0^2/(\omega_0^2-\omega^2+i\omega\Gamma)$:
+$\mathrm{Im}\,M(\omega_0)=\Delta M\,\omega_0/\Gamma$, unbounded as $\Gamma\to0$;
+\item[(b)] Cole--Cole law with exponent $1<\beta<2$, $M=M_R+\Delta M\,(i\omega\tau)^\beta/(1+(i\omega\tau)^\beta)$:
+$\mathrm{Im}\,M(1/\tau)=\frac{\Delta M}{2}\tan\frac{\pi\beta}{4}>\frac{\Delta M}2$, divergent as $\beta\to2$;
+\item[(c)] non-reciprocal two-channel kinetics, $G=I$, $b=(\sqrt{\Delta M},0)$, $L=\begin{psmallmatrix}1&k\\-k&1\end{psmallmatrix}$
+(symmetric part positive definite, so the entropy production $\delta\mu^{\mathsf T}L\delta\mu\ge0$):
+$LG$ has eigenvalues $1\pm ik$ and $\max_\omega \mathrm{Im}\,M=\frac{\Delta M}{2}\sqrt{1+k^2}$, attained at $\omega^2=1+k^2$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) $\mathrm{Im}\,M=\Delta M\omega_0^2\omega\Gamma/[(\omega_0^2-\omega^2)^2+\omega^2\Gamma^2]\ge0$; the pole is at
+$\omega=\frac{i\Gamma}{2}\pm\sqrt{\omega_0^2-\Gamma^2/4}$, in the upper half plane, so with $e^{i\omega t}$ the response is causal.
+(b) With $\zeta=(i\omega\tau)^\beta=x e^{i\pi\beta/2}$, $x>0$, $\mathrm{Im}[\zeta/(1+\zeta)]=x\sin(\pi\beta/2)/|1+\zeta|^2>0$ for $0<\beta<2$;
+$1+(p\tau)^\beta\neq0$ for $\mathrm{Re}\,p>0$ because $|\arg (p\tau)^\beta|<\beta\pi/2<\pi$; at $x=1$ the stated value follows (verified symbolically).
+(c) Direct computation, $M-M_R=\Delta M\, i\omega(i\omega+1)/[(i\omega+1)^2+k^2]$. With $c^2=1+k^2$ and the partial fractions
+$(p+1)/[(p+1)^2+k^2]=\frac12[(p+1-ik)^{-1}+(p+1+ik)^{-1}]$,
+\[
+ \begin{aligned}
+ \frac{\mathrm{Im}\,M}{\Delta M}&=\frac{\omega}{2}\Big[\frac{1}{1+(\omega-k)^2}+\frac{1}{1+(\omega+k)^2}\Big]\\
+ &=\frac{\omega(\omega^2+c^2)}{(\omega^2-c^2)^2+4\omega^2}.
+ \end{aligned}
+\]
+Put $\omega=cx$. Then $\frac c2-\frac{\mathrm{Im}\,M}{\Delta M}=\frac{c\,(x-1)^2\,[c^2(x+1)^2-2x]}{2[c^2(x^2-1)^2+4x^2]}\ge0$, because
+$c^2(x+1)^2\ge(x+1)^2\ge4x>2x$; equality iff $x=1$. Hence $\max_\omega\mathrm{Im}\,M=\frac{\Delta M}2\sqrt{1+k^2}$, attained only at
+$\omega^2=1+k^2$ (verified symbolically).
+\end{proof}
+Numerical confirmation: (a) $\Gamma/\omega_0=0.05$: $\max\mathrm{Im}\,M/(\Delta M/2)=40.006$;
+(b) $\beta=1.5$: $2.414$, $\beta=1.95$: $25.45$; (c) $k=10$: $10.05$.
+The Havriliak--Negami family $M=M_U-\Delta M/(1+(i\omega\tau)^\alpha)^\gamma$ has a nonnegative
+relaxation-time density iff $0<\alpha\le1$, $0<\alpha\gamma\le1$ (a known result, which we reproduce numerically by Stieltjes
+inversion). Inside this range the bound holds (it is Theorem~A). Outside it the bound may or may not fail:
+e.g.\ $\alpha=0.8,\gamma=2$ (passive, negative density) still gives $0.907$, while the Cole--Davidson case $\alpha=1,\gamma=1.5$ gives $1.177$
+and $\alpha=1.2,\gamma=1$ gives $1.376$.
+\emph{Membership in the Debye class is sufficient, not necessary, for the bound; passivity alone is not sufficient.}
+
+\begin{proposition}[Kramers--Kronig sum rule]\label{prop:kk}
+If $M$ is causal and passive with $M(\omega)-M_U=O(\omega^{-\epsilon})$ as $\omega\to\infty$ and $M(\omega)\to M_R$
+as $\omega\to0$ (with $\mathrm{Im}\,M=O(\omega^\epsilon)$), then
+\[
+  \frac{2}{\pi}\int_0^\infty\frac{\mathrm{Im}\,M(\omega)}{\omega}\,d\omega=M_U-M_R=\Delta M .
+\]
+\end{proposition}
+\begin{proof}[Sketch]
+$f(\omega)=M(\omega)-M_U$ is analytic in the lower half plane and decays at infinity; the Kramers--Kronig relation at $\omega=0$,
+$\mathrm{Re}f(0)=-\frac{2}{\pi}\int_0^\infty \mathrm{Im} f(\omega')\,d\omega'/\omega'$ (using $f(-\omega)=\overline{f(\omega)}$),
+gives the claim with $\mathrm{Re}f(0)=M_R-M_U$.
+\end{proof}
+Thus every passive response distributes the \emph{same} total loss $\int\mathrm{Im}\,M\,d\ln\omega=\frac{\pi}{2}\Delta M$
+over $\ln\omega$; the Debye structure additionally forbids concentrating it. Precisely, under (H1) the sum rule holds directly
+(Tonelli: $\int_0^\infty\frac{\omega\tau}{1+\omega^2\tau^2}\frac{d\omega}{\omega}=\frac\pi2$ for every $\tau$), and combined with
+$\max_\omega\mathrm{Im}\,M\le\Delta M/2$ it gives for the \emph{equivalent width} in $\ln\omega$
+\[
+ w_{\rm eq}\equiv\frac{\int_0^\infty\mathrm{Im}\,M\,d\ln\omega}{\max_\omega\mathrm{Im}\,M}\ge\pi ,
+\]
+with equality iff $m$ is a single Dirac mass (Theorem~\ref{thm:A}(iii)); $\pi$ is the equivalent width of a single Debye peak.
+(We make no claim about other width measures, e.g.\ the full width at half maximum.) Resonant or non-reciprocal responses, by contrast,
+may concentrate the same area in an arbitrarily narrow, high peak.
+Numerically the sum rule holds to $\le 10^{-8}$ relative for cases (a)--(c) (finite integration window; slower convergence,
+$5\%$, for Cole--Cole $\beta=0.2$ owing to its $\omega^{\pm\beta}$ tails).
+
+\subsection{First-order (BDNK) hydrodynamics}\label{app:bdnk}
+
+In first-order, causal and stable hydrodynamics in a general frame (Bemfica--Disconzi--Noronha--Kovtun, BDNK)
+\cite{Bemfica:2017wps,Kovtun:2019hdm,Bemfica:2020zjp} the bulk sector is not an evolution equation for $\Pi$ but a constitutive
+relation containing first derivatives of the hydrodynamic fields. We use the formulation of Ref.~\cite{Bemfica:2020zjp}
+[its Eqs.~(10a)--(10e)]: $J^\mu=nu^\mu$ and
+\[
+ \begin{aligned}
+ T^{\mu\nu}={}&(\varepsilon+\mathcal A)u^\mu u^\nu+(P+\Pi)\Delta^{\mu\nu}\\
+ &-2\eta\sigma^{\mu\nu}+u^\mu\mathcal Q^\nu+u^\nu\mathcal Q^\mu,
+ \end{aligned}
+\]
+\[
+ \begin{gathered}
+ \mathcal A=\tau_\varepsilon\,\mathcal D,\qquad \Pi=-\zeta\,\nabla_\lambda u^\lambda+\tau_P\,\mathcal D,\\
+ \mathcal D\equiv u^\lambda\nabla_\lambda\varepsilon+(\varepsilon+P)\nabla_\lambda u^\lambda ,
+ \end{gathered}
+\]
+with $P=P(\varepsilon,n)$ a single (equilibrium) equation of state, $\eta,\zeta\ge0$ and $\tau_\varepsilon,\tau_P,\tau_Q>0$ as assumed in
+the causality theorem of Ref.~\cite{Bemfica:2020zjp}. For an uncharged fluid we also use Kovtun's general-frame parametrisation
+[Ref.~\cite{Kovtun:2019hdm}, Eqs.~(2.4a,b)]: $u_\mu u_\nu T^{\mu\nu}=\varepsilon+\varepsilon_1\dot T/T+\varepsilon_2\nabla_\lambda u^\lambda$,
+$\frac13\Delta_{\mu\nu}T^{\mu\nu}=P+\pi_1\dot T/T+\pi_2\nabla_\lambda u^\lambda$, in which the frame-invariant bulk viscosity is
+$\zeta=v_s^2(\pi_1-v_s^2\varepsilon_1)-\pi_2+v_s^2\varepsilon_2$ (his footnote 8), $v_s^2=dP/d\varepsilon$.
+
+\begin{proposition}[Bulk response of BDNK to a homogeneous compression]\label{prop:bdnk}
+Consider a homogeneous, isotropic compression with prescribed strain $s(t)$ (so $\sigma^{\mu\nu}=0$, $\mathcal Q^\mu=0$ and
+$\nabla_\lambda u^\lambda=-d\ln n/d\tau_p$), linearised about equilibrium, and let $w=\varepsilon+P$.
+\begin{enumerate}
+\item[(i)] (BDN frame, with baryon charge.) $\mathcal D$ obeys $\mathcal D+\tau_\varepsilon\dot{\mathcal D}=0$. Hence on every
+periodic response (and after the transient $e^{-t/\tau_\varepsilon}$) $\mathcal D\equiv0$, and the total isotropic stress is
+\[
+ \begin{gathered}
+ \delta(P+\Pi)=M_0\,s+\zeta\,\dot s,\qquad M(\omega)=M_0+i\omega\zeta,\\
+ M_0=w\Big(\frac{\partial P}{\partial\varepsilon}\Big)_n+n\Big(\frac{\partial P}{\partial n}\Big)_\varepsilon=n\Big(\frac{dP}{dn}\Big)_{\!s/n},
+ \end{gathered}
+\]
+the adiabatic modulus of the single equation of state $P(\varepsilon,n)$; $\tau_\varepsilon$ and $\tau_P$ drop out.
+\item[(ii)] (Kovtun's general frame, uncharged.) With $\tau_1=v_s^2\varepsilon_1/w>0$,
+\[
+ \begin{gathered}
+ M(p)=M_0+\zeta_\infty\,p+C\,\frac{p\tau_1}{1+p\tau_1},\qquad
+ \zeta_\infty=\frac{\pi_1\varepsilon_2}{\varepsilon_1}-\pi_2,\\
+ C\tau_1=\zeta-\zeta_\infty=-\frac{(\pi_1-v_s^2\varepsilon_1)(\varepsilon_2-v_s^2\varepsilon_1)}{\varepsilon_1},
+ \end{gathered}
+\]
+$p=i\omega$, $M_0=v_s^2w$. In every frame $M(\omega)=M_0+i\omega\zeta+O(\omega^2)$; the BDN frame
+($\varepsilon_1=\tau_\varepsilon w/v_s^2$, $\varepsilon_2=\tau_\varepsilon w$, $\pi_1=\tau_Pw/v_s^2$, $\pi_2=\tau_Pw-\zeta$) has
+$\zeta_\infty=\zeta$, $C=0$, recovering (i).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) For a homogeneous flow, baryon conservation [Ref.~\cite{Bemfica:2020zjp}, Eq.~(12a)] gives $\delta n=n\,s$ and
+$\nabla_\lambda u^\lambda=-\dot s$ to linear order. The energy equation [Eq.~(12b) there] with $\sigma=0$, $\mathcal Q=0$ reads
+$\mathcal D=-\dot{\mathcal A}-(\mathcal A+\Pi)\nabla_\lambda u^\lambda$; the last term is quadratic, so $\mathcal D=-\tau_\varepsilon\dot{\mathcal D}$.
+Its only solutions are $\mathcal D(0)e^{-t/\tau_\varepsilon}$, which decay for $\tau_\varepsilon>0$; a periodic (or bounded on
+$(-\infty,t]$) response has $\mathcal D\equiv0$. Then $\dot{\delta\varepsilon}=w\dot s$, $\delta\varepsilon=w\,s$,
+$\Pi=-\zeta\nabla_\lambda u^\lambda=\zeta\dot s$ and $\delta P=(\partial P/\partial\varepsilon)_n w s+(\partial P/\partial n)_\varepsilon n s$.
+Along an adiabat $d\varepsilon=(w/n)\,dn$ (first law at fixed entropy per baryon), which identifies $M_0$.
+(ii) For an uncharged fluid $\dot T/T=v_s^2\dot\varepsilon/w$. The linearised energy equation is
+$\dot{\delta\varepsilon}+\varepsilon_1\frac{v_s^2}{w}\ddot{\delta\varepsilon}+\varepsilon_2\dot\theta_u+w\,\theta_u=0$ with
+$\theta_u=\nabla_\lambda u^\lambda=-\dot s$, and $\delta(\frac13\Delta_{\mu\nu}T^{\mu\nu})=v_s^2\delta\varepsilon+\pi_1\frac{v_s^2}{w}\dot{\delta\varepsilon}+\pi_2\theta_u$.
+Laplace transforming and eliminating $\delta\hat\varepsilon$ gives a ratio of a quadratic to a linear polynomial in $p$, whose partial-fraction
+decomposition is the stated one; the value $M(0)$, the derivative $M'(0)=\zeta$ (Kovtun's formula), the factorisation of
+$\zeta-\zeta_\infty$, and the BDN substitution were verified symbolically.
+\end{proof}
+
+\noindent\emph{Consequences and scope.}
+(1) In the BDN frame $(M(p)-M_0)/p=\zeta$ is a (constant) Stieltjes function, so $M$ is a complete Bernstein function, but
+$M(\omega)\to\infty$ as $\omega\to\infty$: there is no finite frozen modulus, (H1) fails, and $\mathrm{Im}\,M=\omega\zeta$ is unbounded in
+$\omega$. Formally the Navier--Stokes response is the limit $\tau\to0$ at fixed $\zeta=\Delta M\tau$ of a Debye term, i.e.\ $\Delta M\to\infty$;
+the ceiling of Theorem~A is then vacuous.
+(2) In BDNK, $\zeta$ is a free transport coefficient. The theory contains one equation of state, so $M_0$ is the equilibrium modulus
+and $M_U$, hence $\Delta M$, is not defined within it. No $\Delta M$ ceiling follows unless $\zeta$ is \emph{matched} to a relaxation process.
+If the microscopic response is Debye, $M_D=M_R+\Delta M\,i\omega\tau/(1+i\omega\tau)$, matching at low frequency gives $\zeta=\Delta M\tau$ and
+\[
+ \frac{\omega\zeta}{\mathrm{Im}\,M_D(\omega)}=1+\omega^2\tau^2 ,
+\]
+so first-order hydrodynamics with this $\zeta$ reproduces the Debye loss for $\omega\tau\ll1$ and overestimates it by $1+\omega^2\tau^2$ at
+$\omega\tau\gtrsim1$. It respects the ceiling $\mathrm{Im}\,M\le\Delta M/2$ iff $\omega\zeta\le\Delta M/2$, i.e.\ $\omega\tau\le\frac12$.
+For Urca processes at kHz frequencies, where $\omega\tau$ ranges over many decades through unity, a first-order description with the static
+$\zeta$ is therefore outside its regime of validity precisely where the ceilings are attained.
+(3) Beyond $\omega\tau_1\sim1$ the response is frame dependent (part (ii)): a frame with $\zeta_\infty=0$ and $C>0$ has a single Debye term
+with $\Delta M_{\rm eff}=\zeta/\tau_1$, set by a regulator rather than by thermodynamics; whether such frames also satisfy the full
+causality and stability conditions has not been examined here. For inhomogeneous perturbations (modes) $\mathcal D=O(\partial^2)$ on shell, so
+the frame terms enter only at second order in gradients, beyond the accuracy of a first-order theory.
+\emph{Hence the ceilings of this paper apply to relaxational bulk viscosity (MIS, reactive mixtures), where $\zeta/\tau=\Delta M$ is a finite
+thermodynamic strength; for BDNK they apply only after $\zeta$ has been matched to such a process, and then only in the regime
+$\omega\zeta\lesssim\Delta M$ where the first-order description is valid.}
+
+\paragraph*{Which simulation-type structures are (not) Debye.}
+Linearised single- or multi-field MIS (Proposition~\ref{prop:mis}) and multi-component reacting fluids with
+Onsager-symmetric linear kinetics (Proposition~\ref{prop:mixture}) are Debye: Theorem~A holds with $\Delta M=\zeta/\tau_\Pi$
+(resp.\ $a^{\mathsf T}G^{-1}a$). Not Debye: relaxation equations of second (or higher) order in time for $\Pi$
+(inertial terms $\propto\ddot\Pi$, case (a)); kinetics violating Onsager reciprocity (case (c));
+fractional/stretched phenomenologies with $\beta>1$ (case (b)); and first-order (BDNK) hydrodynamics, whose homogeneous bulk response is
+Navier--Stokes-like with no finite $M_U$ (Proposition~\ref{prop:bdnk}).
+
+\subsection{Numerical evidence (Theorem A)}
+Computer-assisted checks (fixed random seed; see Data availability):
+$2\times10^4$ random discrete spectra ($1$--$20$ channels, $\tau\in[10^{-3},10^3]$, $\Delta M/M_R\in[10^{-3},10^{2}]$):
+$\max\mathrm{Im}\,M/(\Delta M/2)=1+9\times10^{-14}$ and $\max Q^{-1}/\text{bound}=1+9\times10^{-14}$ (both attained by single-channel
+spectra; multi-channel spectra with distinct $\tau$: $\le 0.9999985$). Two equal channels with $\tau_2/\tau_1=r$:
+$0.99999$ ($r=1.01$), $0.9428$ ($r=2$), $0.611$ ($r=10$), equality only at $r=1$.
+Log-normal spectra ($\sigma_{\ln\tau}=0.05,0.3,1,2,4$): $0.9988,0.959,0.741,0.507,0.293$.
+Cole--Cole $\beta\le1$: $\frac12\tan(\pi\beta/4)\cdot 2=\tan(\pi\beta/4)\le1$ (e.g.\ $0.414$ at $\beta=0.5$).

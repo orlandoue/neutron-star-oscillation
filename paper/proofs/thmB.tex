@@ -1,0 +1,716 @@
+% ===================================================================
+% Theorem B (nonlinear / suprathermal one-zone bound) and extensions
+% LaTeX fragment (amsmath, amssymb, amsthm)
+% ===================================================================
+\section{Theorem B: rate-law-independent bound for one fluid element}\label{app:thmB}
+
+\paragraph*{Model.}
+A fluid element is driven by a prescribed $T$-periodic strain $s(t)$ ($T=2\pi/\omega$), with
+$s$ absolutely continuous and $\dot s\in L^2(0,T)$ (class $H^1_{\rm per}$). Its pressure and
+composition obey
+\begin{equation}
+ \begin{gathered}
+ p=M_Us-a\,y,\qquad \dot y=-R\big(u(t),t\big),\\
+ u=y-bs,\qquad a,b>0,\quad \Delta M=ab,
+ \end{gathered}
+ \label{eq:model}
+\end{equation}
+which is the linearised thermodynamics $f=\frac12M_Us^2-a s y+\frac{a}{2b}y^2$
+($\delta\mu=\partial_yf=G u$, $G=a/b$; $\Delta M=a^2/G=|\mathcal A^2/\mathcal B|$ in terms of the susceptibilities $A$, $B$ of
+Ref.~\cite{Harris:2025ncu}, written $\mathcal A$, $\mathcal B$ here to avoid confusion with the strain amplitude).
+The rate law $R$ is arbitrary unless stated. The cases of interest:
+(i) $R=\gamma F(u)$ (constant prefactor);
+(ii) $R=\gamma(t)F(u)$, e.g.\ $\gamma(t)=\gamma(n(t),T(t))$ along the cycle (state-dependent prefactor);
+(iii) general $R(u,t)$, e.g.\ $R=\lambda(n,T)\,u\,P(u/T)$ for suprathermal Urca.
+The work done on the element per cycle (= energy dissipated on a periodic orbit) is
+$W=\oint p\,ds$. Norms are $L^2(0,T)$ norms, $\langle f,g\rangle=\int_0^Tfg\,dt$, $\bar f=T^{-1}\int_0^Tf$.
+\emph{Reference value:} for $s=A\sin\omega t$ and $R=\gamma u$ the linear (Debye) work is
+$W=\pi\Delta MA^2\,\omega\tau/(1+\omega^2\tau^2)$, $\tau=1/\gamma$, maximal at $\omega\tau=1$:
+$W_{\rm lin}\equiv\frac{\pi}{2}\Delta MA^2$ (verified symbolically).
+
+\begin{lemma}[Work identities]\label{lem:work}
+For every $T$-periodic absolutely continuous solution $y$ of (\ref{eq:model}):
+$W=-a\oint u\,\dot s\,dt=a\oint\dot u\,s\,dt$.
+\end{lemma}
+\begin{proof}
+$\oint s\,\dot s=0$ and $\oint y\dot s=\oint(u+bs)\dot s$; integrate by parts (periodic AC functions).
+\end{proof}
+
+\begin{lemma}[Chain rule, minimal regularity]\label{lem:chain}
+Let $u$ be absolutely continuous (AC) and $T$-periodic, so that $\dot u\in L^1(0,T)$ only.
+\begin{enumerate}
+\item[(a)] If $F:\mathbb R\to\mathbb R$ is Borel and locally bounded and $\Phi(v)=\int_0^vF$, then $\Phi\circ u$ is AC,
+$(\Phi\circ u)'=F(u)\dot u$ a.e., and $\oint F(u)\,\dot u\,dt=0$.
+\item[(b)] Let $\beta\subset\mathbb R^2$ be a maximal monotone graph (equivalently $\beta=\partial j$ with $j$ convex, proper,
+lower semicontinuous; e.g.\ $\beta=\mathrm{sgn}$, or a constraint graph with vertical half-lines at the ends of a bounded domain),
+and $f$ a measurable function with $f(t)\in\beta(u(t))$ for a.e.\ $t$. Let $T_k(x)=\max(-k,\min(k,x))$. Then
+$\oint T_k(f)\,\dot u\,dt=0$ for every $k>0$, and consequently $\oint f\,\dot u\,dt=0$ whenever $f\dot u\in L^1(0,T)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) $\Phi$ is Lipschitz on the (compact) range of $u$, so $\Phi\circ u$ is AC. Let $N$ be the null set where $\Phi$ is not
+differentiable or $\Phi'\neq F$. For AC $u$ and any null set $N$, $\dot u=0$ a.e.\ on $u^{-1}(N)$: by the area formula (Banach indicatrix) for AC functions,
+$\int_{u^{-1}(N)}|\dot u|\,dt=\int_N\#\big(u^{-1}(v)\cap[0,T]\big)\,dv=0$. Hence $(\Phi\circ u)'=F(u)\dot u$ a.e.\
+(both sides vanish a.e.\ on $u^{-1}(N)$); integrate over a period.
+
+(b) Let $D=D(\beta)$ (an interval) and $J\subset D$ the set of points where $\beta(v)$ is not a singleton.
+$J$ is countable: for $v_1<v_2$ in $J$ monotonicity gives $\sup\beta(v_1)\le\inf\beta(v_2)$, so the open intervals
+$\mathrm{int}\,\beta(v)$, $v\in J$, are pairwise disjoint. Let $\beta^\circ$ be the minimal section (nondecreasing on $D$, hence
+Borel) and define the bounded Borel function $F_k=T_k\circ\beta^\circ$ on $D$, $F_k=k$ to the right of $D$, $F_k=-k$ to the left.
+For a.e.\ $t$, $u(t)\in D$ (because $\beta(u(t))\ni f(t)$ is nonempty), and either $u(t)\notin J$, in which case
+$f(t)=\beta^\circ(u(t))$ and $T_k(f(t))=F_k(u(t))$, or $u(t)\in J$; since $J$ is null, $\dot u=0$ a.e.\ on $u^{-1}(J)$ by the area-formula argument of (a).
+Hence $T_k(f)\dot u=F_k(u)\dot u$ a.e., and (a) applied to $F_k$ gives $\oint T_k(f)\dot u=0$.
+If $f\dot u\in L^1$, dominated convergence ($|T_k(f)\dot u|\le|f\dot u|$) gives $\oint f\dot u=0$.
+\end{proof}
+
+\begin{lemma}[A priori $L^2$ regularity for monotone graphs]\label{lem:L2}
+Let $\beta$ be a maximal monotone graph, $h\in L^2(0,T)$, and let $u$ be any $T$-periodic AC function with
+$\dot u+f=h$ a.e., $f(t)\in\beta(u(t))$ a.e.\ ($f$ measurable; a priori only $f=h-\dot u\in L^1$). Then $f,\dot u\in L^2(0,T)$,
+\[
+ \|f\|\le\|h\|,\qquad \langle\dot u,f\rangle=0,\qquad \|\dot u\|^2+\|f\|^2=\|h\|^2 .
+\]
+If $\beta$ is a locally bounded function (in particular if $D(\beta)=\mathbb R$), the conclusion is immediate since then
+$f\in L^\infty$; the content of the lemma is the case of graphs with a bounded domain, where $f$ may be unbounded.
+\end{lemma}
+\begin{proof}
+Multiply $\dot u+f=h$ by $T_k(f)\in L^\infty$ and integrate over a period. All three products are integrable
+($|fT_k(f)|\le k|f|$, $|\dot u\,T_k(f)|\le k|\dot u|$, $hT_k(f)\in L^2\cdot L^\infty$), and $\oint\dot u\,T_k(f)=0$ by
+Lemma~\ref{lem:chain}(b). Since $x\,T_k(x)\ge T_k(x)^2$ pointwise,
+\[
+ \|T_k(f)\|^2\le\oint f\,T_k(f)\,dt=\oint h\,T_k(f)\,dt\le\|h\|\,\|T_k(f)\| ,
+\]
+so $\|T_k(f)\|\le\|h\|$ for all $k$, and $\|f\|\le\|h\|$ by monotone convergence. Then $\dot u=h-f\in L^2$, $f\dot u\in L^1$,
+$\langle\dot u,f\rangle=0$ by Lemma~\ref{lem:chain}(b), and $\|h\|^2=\|\dot u+f\|^2=\|\dot u\|^2+\|f\|^2$.
+\end{proof}
+\noindent The truncation argument replaces the appeal to Br\'ezis' chain rule (which presupposes $\dot u,f\in L^2$); it shows that
+the hypothesis $y\in H^1_{\rm per}$ is \emph{automatic} for every periodic AC solution once $\dot s\in L^2$.
+
+\begin{theorem}[B: sphere bound]\label{thm:B}
+Let $R=\gamma F(u)$ with $\gamma>0$ constant and $F$ Borel, locally bounded (or a maximal monotone graph), and let $y$ be any
+$T$-periodic absolutely continuous (Carath\'eodory) solution; for $F$ discontinuous on a set of positive measure,
+Filippov solutions are not covered unless $F$ is a maximal monotone graph. Only $\dot s\in L^2$ is assumed:
+$\dot y\in L^2$ (equivalently $\gamma F(u)\in L^2$ for the selection) is then automatic, by $F(u)\in L^\infty$ in the Borel case and by
+Lemma~\ref{lem:L2} in the graph case. Then
+\begin{equation}
+  W\le\frac{ab}{2}\,\|\dot s\|\,\|s-\bar s\| .
+  \label{eq:sphere}
+\end{equation}
+For $s=A\sin\omega t$: $W\le\frac{\pi}{2}\Delta MA^2=W_{\rm lin}$. If moreover $F(v)v>0$ for $v\neq0$, equality holds iff
+$F(v)=(\omega/\gamma)\,v$ on $[-bA/\sqrt2,bA/\sqrt2]$ (linear law with $\omega\tau=1$ on the range of the orbit).
+No monotonicity of $F$, no sign condition and no uniqueness of the orbit is needed for (\ref{eq:sphere}).
+\end{theorem}
+\begin{proof}
+Put $v=\dot u$, $g=\gamma F(u)$ (or the selection). By (\ref{eq:model}), $v+g=-b\dot s$ a.e. In the Borel case $g\in L^\infty$
+(the range of $u$ is compact and $F$ locally bounded), so $v\in L^2$ and $\langle v,g\rangle=0$ by Lemma~\ref{lem:chain}(a);
+in the graph case $\gamma F$ is again a maximal monotone graph and Lemma~\ref{lem:L2} with $h=-b\dot s$ gives $v,g\in L^2$ and
+$\langle v,g\rangle=0$. All inner products below are therefore finite. Hence $\|v+\frac b2\dot s\|^2=\|\frac{v-g}{2}\|^2=\|\frac{v+g}{2}\|^2-\langle v,g\rangle=\frac{b^2}{4}\|\dot s\|^2$
+(verified symbolically): $v$ lies on the sphere of centre $-\frac b2\dot s$ and radius $\frac b2\|\dot s\|$.
+By Lemma~\ref{lem:work}, and since $\oint s\dot s=0$ and $\oint(v+\frac b2\dot s)=0$,
+\[
+W=a\langle v,s\rangle=a\big\langle v+\tfrac b2\dot s,\;s-\bar s\big\rangle\le a\,\tfrac b2\|\dot s\|\,\|s-\bar s\|
+\]
+by Cauchy--Schwarz. For the sine, $\|\dot s\|\|s\|=\pi A^2$.
+Equality requires $v+\frac b2\dot s=\lambda(s-\bar s)$ with $\lambda=\frac b2\|\dot s\|/\|s-\bar s\|=\frac{b\omega}{2}$, i.e.\
+$u=-\frac{bA}{2}(\sin\omega t+\cos\omega t)+c$ and then $\gamma F(u(t))=-b\dot s-\dot u=\omega(u-c)$ along the orbit.
+Under the sign condition $u$ must change sign (otherwise $\oint F(u)\ne0$, contradicting periodicity of $y$), which forces $c=0$
+when $F(0)=0$; the range of $u$ is $[-bA/\sqrt2,bA/\sqrt2]$. Conversely this $u$ solves $\dot u+\omega u=-b\dot s$ (verified symbolically).
+\end{proof}
+
+\begin{remark}[The original Wirtinger chain]\label{rem:wirt}
+The chain used in earlier heuristic arguments, $W=\frac ab\langle u-\bar u,\gamma F\rangle\le\frac ab\|u-\bar u\|\|\gamma F\|\le\frac{a}{b\omega}\|\dot u\|\|\gamma F\|
+\le\frac{a}{2b\omega}(\|\dot u\|^2+\|\gamma F\|^2)=\frac{a}{2b\omega}\|b\dot s\|^2$, is also correct: it uses
+Wirtinger's inequality $\|f-\bar f\|\le\omega^{-1}\|\dot f\|$, valid for every $T$-periodic AC $f$ with $\dot f\in L^2$
+(Parseval for the Fourier series of $f$ and $\dot f$, which converge in $L^2$; equality iff $f-\bar f$ is a first harmonic),
+and the cross term $\langle\dot u,\gamma F(u)\rangle=0$ of Lemma~\ref{lem:chain}. For the sine it gives the same value,
+but for general $s$ it gives $\frac{ab}{2\omega}\|\dot s\|^2$, weaker than (\ref{eq:sphere}) by Wirtinger.
+\end{remark}
+
+\begin{proposition}[Existence, uniqueness, attraction]\label{prop:orbit}
+Let $F$ be continuous and nondecreasing with $F(0)=0$ (or a maximal monotone graph containing $(0,0)$), $\gamma(t)\ge0$ bounded measurable
+and $T$-periodic, $s$ continuous and $T$-periodic, and $R=\gamma(t)F(u)$ or, more generally, $R(u,t)$ nondecreasing in $u$ with $R(0,t)=0$.
+Then: (a) forward solutions are unique and $|y_1(t)-y_2(t)|$ is nonincreasing for any two solutions;
+(b) $I=[b\min s,b\max s]$ is forward invariant and contains a periodic orbit;
+(c) every solution converges to a periodic orbit; any two periodic orbits differ by a constant and have the same $W$;
+(d) if $R(\cdot,t)$ is strictly increasing on a set of $t$ of positive measure, the periodic orbit is unique and globally attracting;
+if $\partial_uR\ge m>0$ it is exponentially attracting, $|P(x)-P(x')|\le e^{-mT}|x-x'|$ for the Poincar\'e map $P$.
+\end{proposition}
+\begin{proof}
+(a) $\frac{d}{dt}\frac12(y_1-y_2)^2=-(y_1-y_2)[R(u_1,t)-R(u_2,t)]\le0$ since $u_1-u_2=y_1-y_2$ (one-sided Lipschitz/monotone);
+existence for continuous $R$ by Carath\'eodory/Peano, for graphs by the theory of maximal monotone evolution equations.
+(b) At $y=b\max s$, $u\ge0$ so $\dot y\le0$; at $y=b\min s$, $\dot y\ge0$. $P:I\to I$ is continuous and, by (a), nondecreasing and nonexpansive;
+$P(x)-x$ changes sign on $I$, so $P$ has a fixed point.
+(c) For a nondecreasing map, $x_{k+1}=P(x_k)$ is monotone; it is bounded (by the fixed points of (b) and nonexpansiveness), hence converges, and the limit
+is a fixed point by continuity. If $y_1,y_2$ are periodic, $|y_1-y_2|$ is nonincreasing and periodic, hence constant, so
+$R(u_1,t)=R(u_2,t)$ a.e., $\dot y_1=\dot y_2$, $y_1-y_2=\delta$ const, and $W_1-W_2=-a\delta\oint\dot s=0$.
+(d) With $\delta\ne0$, $R(u+\delta,t)=R(u,t)$ along the orbit contradicts strict monotonicity on a set of positive measure.
+The exponential rate follows from $\frac{d}{dt}|y_1-y_2|\le-m\,\gamma\,|y_1-y_2|$ (resp.\ $-m|y_1-y_2|$).
+\end{proof}
+\noindent\emph{Non-monotone $F$.} If $F$ is locally Lipschitz with $F(v)v\ge0$ but not monotone, (b) still gives a periodic orbit (the Poincar\'e map is continuous and
+maps $I$ into itself), but uniqueness and the contraction may fail and several periodic orbits with different $W$ may coexist;
+Theorem~\ref{thm:B} bounds each of them. If the sign condition fails (anti-relaxing laws, e.g.\ $F(v)=v+30v^2+50v^3$,
+which has $F(v)v<0$ for $v\in(-0.565,-0.035)$), periodic orbits need not exist; whenever one exists, (\ref{eq:sphere}) holds.
+
+\subsection{State- and time-dependent rates}
+
+For Urca rates $R=\lambda(n,T)\,\delta\mu\,P(\delta\mu/T)$ the prefactor
+oscillates with $s(t)$, so $\oint\dot u\,R\,dt$ is no longer an exact differential and Theorem~\ref{thm:B} does not apply directly.
+
+\begin{theorem}[B$'$: time-dependent prefactor]\label{thm:Bprime}
+Let $R=\gamma(t)F(u)$ with $F$ as in Theorem~\ref{thm:B} and $\gamma$ measurable, $T$-periodic, $\gamma>0$ a.e.,
+$\gamma\in L^1(0,T)$ (this includes $\gamma=g(s(t),T(t),\dots)$ evaluated along the periodic cycle). No upper or lower bound on
+$\gamma$, and no condition on $1/\gamma$, is needed. If $\oint\dot s^2/\gamma\,dt=\infty$ and $s$ is not constant the right-hand
+side below is $+\infty$ and there is nothing to prove; we therefore assume
+\begin{equation}
+ \oint\frac{\dot s^2}{\gamma}\,dt<\infty
+ \label{eq:integrability}
+\end{equation}
+(implied, e.g., by $\dot s\in L^\infty$ and $1/\gamma\in L^1$, or by $\dot s\in L^2$ and $\gamma\ge\gamma_{\min}>0$). Then for every
+$T$-periodic AC solution
+\begin{equation}
+\begin{aligned}
+W&\le\frac{ab}{2}\Big[\oint\frac{\dot s^2}{\gamma}\,dt\;\cdot\;\inf_c\oint\gamma\,(s-c)^2\,dt\Big]^{1/2}\\
+&\equiv K_2[\gamma]\;\frac{ab}{2}\|\dot s\|\|s-\bar s\| .
+\end{aligned}
+\label{eq:Bprime}
+\end{equation}
+$K_2$ depends only on the shape of $\gamma(t)$ (not on its scale), $K_2=1$ for constant $\gamma$, $K_2$ may be smaller
+or larger than $1$ (e.g.\ $K_2=0.69$--$0.93$ for $\gamma=e^{\kappa\cos2\omega t}$, $\kappa=0.5$--$3$, numerical quadrature;
+$0.9773<K_2<1$ for the separable modified-Urca prefactor $(1+A\sin\omega t)^{q_{\rm eff}}$ with a strain harmonic in $\delta n/n$, $q_{\rm eff}\in[1.6,4.8]$, $0<A\le0.3$, and $1<K_2\le1.028$ for $e^{q_{\rm eff}A\sin\omega t}$, Corollary~\ref{cor:size}), and
+for $s=A\sin\omega t$, $\gamma=\gamma_0\exp(\kappa\sin\omega t)$:
+\begin{equation}
+\begin{aligned}
+K_2(\kappa)&=2\Big[\frac{I_1(\kappa)}{\kappa}\Big(I_0(\kappa)-\frac{I_1(\kappa)}{\kappa}-\frac{I_1(\kappa)^2}{I_0(\kappa)}\Big)\Big]^{1/2}\\
+&=1+\frac{\kappa^4}{128}+O(\kappa^6).
+\end{aligned}
+\label{eq:K2exp}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\emph{Time change.} Let $\sigma(t)=\int_0^t\gamma$. Since $\gamma\in L^1$, $\sigma$ is AC; since $\gamma>0$ a.e., $\int_I\gamma>0$ on every
+interval $I$, so $\sigma$ is a strictly increasing homeomorphism of $\mathbb R$ with $\sigma(t+T)=\sigma(t)+T_\sigma$, $T_\sigma=\oint\gamma$.
+Its inverse $\tau=\sigma^{-1}$ is AC: a strictly increasing AC function has an AC inverse iff its derivative is $>0$ a.e.\
+(equivalently, iff $\tau$ maps null sets to null sets), which is our hypothesis $\gamma>0$ a.e.; and $\tau'(\sigma)=1/\gamma(\tau(\sigma))$
+for a.e.\ $\sigma$. In general $\sigma$ is \emph{not} bi-Lipschitz (that would require $0<\gamma_{\min}\le\gamma\le\gamma_{\max}$), and
+this is not needed. For AC $y$ and the monotone AC map $\tau$, $\tilde y=y\circ\tau$ is AC, and the chain rule holds a.e.\ (the
+exceptional set $\tau^{-1}(N)=\sigma(N)$ of a null set $N$ is null because $\sigma$ is AC); thus, with $\tilde s=s\circ\tau$,
+$\tilde u=\tilde y-b\tilde s$,
+\[
+ \frac{d\tilde y}{d\sigma}=-F(\tilde u),\qquad \int_0^{T_\sigma}\Big(\frac{d\tilde s}{d\sigma}\Big)^2d\sigma=\oint\frac{\dot s^2}{\gamma}\,dt<\infty,
+\]
+so $\tilde s\in H^1_{\rm per}(0,T_\sigma)$ by (\ref{eq:integrability}), and $\tilde y$ is a $T_\sigma$-periodic AC solution of the
+constant-prefactor problem (with $\gamma=1$). The work is parametrisation invariant: $W=\oint p\,\dot s\,dt=\int_0^{T_\sigma}\tilde p\,
+\tilde s'\,d\sigma$ (change of variables for the AC increasing map $\sigma$, the integrand being integrable).
+Theorem~\ref{thm:B} in the variable $\sigma$ (its proof uses only $s\in H^1_{\rm per}$, and Lemma~\ref{lem:L2} supplies the $L^2$
+regularity in the graph case) gives $W\le\frac{ab}{2}\|\tilde s'\|_\sigma\|\tilde s-c\|_\sigma$ for every constant $c$ (replace $\bar s$ by
+$c$ in the proof: $\oint(v+\frac b2\dot s)=0$), with
+$\|\tilde s'\|_\sigma^2=\oint(\dot s/\gamma)^2\gamma\,dt$ and $\|\tilde s-c\|^2_\sigma=\oint(s-c)^2\gamma\,dt\le\|s-c\|_\infty^2\oint\gamma<\infty$.
+For the exponential profile use
+$\langle e^{\pm\kappa\sin}\rangle=I_0$, $\langle\sin e^{\kappa\sin}\rangle=I_1$, $\langle\cos^2e^{\pm\kappa\sin}\rangle=I_1/\kappa$
+($\langle\cdot\rangle$ = average over a period), the optimal $c$ being the $\gamma$-weighted mean $I_1/I_0$; the series was verified symbolically.
+\end{proof}
+
+\begin{corollary}[Physical size of the loophole]\label{cor:size}
+For a rate prefactor $\gamma\propto n^qT^p$ along an adiabatic cycle with $\delta n/n=A\sin\omega t$ and
+$T\propto n^{t_T}$, $\kappa=(q+pt_T)A$ to first order in $A$. For modified Urca ($q=2/3$, $p=6$) and
+$t_T\in[1/3,2/3]$ (assumed Fermi-liquid scaling exponents), $\kappa\in[2.7,4.7]A$. For a \emph{pure exponential} first
+harmonic, $\gamma\propto e^{\kappa\sin\omega t}$, Eq.~(\ref{eq:K2exp}) gives $K_2-1=\kappa^4/128+\dots$, i.e.\
+$1<K_2\le1.00041$ at $A\le0.1$ and $1<K_2\le1.028$ at $A\le0.3$ (item (iv)). For the physical power-law prefactor
+$\gamma\propto(1+A\sin\omega t)^{q_{\rm eff}}$, $q_{\rm eff}\equiv q+pt_T$, $\ln\gamma$ has higher harmonics, and the following holds.
+\begin{enumerate}
+\item[(i)] (Analytic.) $K_2=1+c_2(q_{\rm eff})A^2+c_4(q_{\rm eff})A^4+O(A^6)$ with
+\[
+ \begin{gathered}
+ c_2(q_{\rm eff})=-\frac{q_{\rm eff}}8<0\quad(\text{all }q_{\rm eff}>0),\\
+ c_4(q_{\rm eff})=\frac{q_{\rm eff}\,(q_{\rm eff}^3+4q_{\rm eff}^2+2q_{\rm eff}-8)}{128} .
+ \end{gathered}
+\]
+\item[(ii)] (Computer-assisted proof.) For all $q_{\rm eff}\in[1.6,4.8]$ and $0<A\le0.3$,
+\[
+ 0.9773<K_2\le\big(1-\kappa_*A^2\big)^{1/2}<1,\qquad \kappa_*=0.0154 .
+\]
+In this range Theorem~\ref{thm:Bprime} therefore \emph{proves} $W<W_{\rm lin}$ (for separable rates) for a strain harmonic
+in $\delta n/n$; see (iv) for a strain harmonic in $\ln n$. The upper bound is nearly tight at the corner
+$(q_{\rm eff},A)=(4.8,0.3)$: there $K_2=0.999289$ (Arb point evaluation and 30-digit quadrature) against
+$(1-\kappa_*A^2)^{1/2}=0.999307$, a margin of $1.8\times10^{-5}$.
+\item[(iii)] (Computer-assisted proof.) The first crossing $A^*(q_{\rm eff})$, defined by $K_2<1$ on $(0,A^*)$ and $K_2(A^*)=1$, exists and is
+simple for each $q_{\rm eff}$ of the grid $\{1.6,1.8,\dots,4.6,4.7,4.8\}$, with certified enclosures of width $2\times10^{-8}$, e.g.\
+$A^*(1.6)=0.8774565$, $A^*(2)=0.7589256$, $A^*(3)=0.5229700$, $A^*(4)=0.3778988$, $A^*(4.7)=0.3103202$, $A^*(4.8)=0.3022506$;
+and $K_2<1$ on the staircase $\{q_{\rm eff}\in[q_i,q_i+0.1],\ 0<A\le A^*(q_i+0.1)-0.01\}$,
+$q_i=1.6,1.7,\dots,4.7$. Just above $A^*$, $K_2>1$. On the grid $A^*$ decreases
+with $q_{\rm eff}$, close to the quartic estimate $A^*\approx[16/(q_{\rm eff}^3+4q_{\rm eff}^2+2q_{\rm eff}-8)]^{1/2}$ for $q_{\rm eff}\gtrsim3$ (numerical observation).
+\item[(iv)] (Computer-assisted proof, exponential profile.) For $\gamma\propto e^{\kappa\sin\omega t}$, $1<K_2(\kappa)\le1.02795$
+for all $0<\kappa\le1.44$ ($q_{\rm eff}\le4.8$, $A\le0.3$) and $K_2\le1.00041$ for $\kappa\le0.48$. Write $K_2^2-1=N/I_0$ with
+$N=4rI_0^2-4r^2I_0-4\kappa^2r^3-I_0$, $r=I_1/\kappa$. The Taylor coefficients $n_k$ of $N$ in $x=\kappa^2$ are exact rationals with
+$n_0=n_1=0$, $n_2=1/64$ and $n_k\ge0$ for $k\le24$; the remainder is bounded by the tails of the four positive-coefficient products,
+$|E|\le Cx^{25}$ with $C<5\times10^{-45}$ (Arb Bessel functions, 256 bits). Hence $N\ge x^2(1/64-Cx_{\max}^{23})>0$, and the upper
+bound follows on 144 cells from $(N_{24}(b)+Cb^{50})/I_0(a)$. A strain harmonic in $\delta n/n$ and one harmonic in $\ln n$
+differ only at $O(A^2)$, so (ii) and (iv) together show that the sign of $K_2-1$ is fixed by the finite-amplitude convention.
+For one and the same physical cycle, the ceiling relative to $(\pi/2)\Delta MA_1^2$ ($A_1$ the first harmonic of the strain
+variable of (B1)) ranges over $0.977$--$1.061$ at $A=0.3$ and $0.995$--$1.002$ at $A=0.1$ for $q_{\rm eff}\in[2.7,4.8]$
+(numerical), depending on which variable is taken as $s$.
+Code: \texttt{src/via1/bounds/rev5\_k2\_convention.py}; results in
+\texttt{results/rev5\_math\_k2\_convention*}.
+\end{enumerate}
+Non-separable suprathermal rates $R=\lambda(n,T)\,u\,P(u/T)$ with oscillating $T$ are not covered by this corollary.
+\end{corollary}
+\noindent\emph{Non-separable suprathermal scan (numerical).} In the units of the one-zone model ($\omega=1$, $a=b=1$, $s=\sin\theta$)
+we took $R=\gamma_0\,n^qT^p\,u\,[1+c_1\xi^2+c_2\xi^4]$ with $\xi=\lambda u/T$, $n=e^{A\sin\theta}$, $T=e^{t_TA\sin\theta}$
+(adiabatic), the modified-Urca ($q=2/3$, $p=6$) and direct-Urca ($q=1/3$, $p=4$) prefactor exponents and polynomials. Here
+$\lambda=|\mathcal A_{\rm H}|A/T_0$ is the frozen-composition departure $\delta\mu/T_0$ per unit normalised $u$ ($\mathcal A_{\rm H}=n\,\partial\delta\mu/\partial n$).
+Scanned values: $A=\delta n/n\in\{0.02,0.05,0.1,0.2,0.3,0.5\}$, $t_T\in\{1/3,2/3\}$, twelve log-spaced $\lambda\in[0.1,200]$, and
+$\gamma_0/\omega\in[10^{-5},10^{5}]$ (31 log-spaced values followed by three local refinements around the maximum), with $1000$
+steps per period. The largest $W/W_{\rm lin}$ is $0.9998$ (direct Urca, $A=0.02$). At the maximising
+$(\lambda,\gamma_0)$ the orbits reach $\max|\delta\mu|/T$ between $0.3$ and $15$, i.e.\ the maxima lie in the
+mildly suprathermal regime, and the larger $\lambda$ of the grid give smaller $W/W_{\rm lin}$. Results:
+\texttt{results/bounds\_stategamma\_B.csv}, \texttt{results/rev4\_math\_scan\_ranges.json}.
+\begin{proof}
+With $z=A^2$, $g_j=\langle\sin^j(1+A\sin)^{q_{\rm eff}}\rangle$ and $X=\langle\cos^2(1+A\sin)^{-q_{\rm eff}}\rangle$, the optimal $c$ in (\ref{eq:Bprime}) is
+the $\gamma$-weighted mean, so $K_2^2=4X\,(g_2-g_1^2/g_0)$. Each average is a convergent binomial (Gauss hypergeometric) series,
+e.g.\ $g_0={}_2F_1(-\frac{q_{\rm eff}}2,\frac{1-q_{\rm eff}}2;1;A^2)$, obtained from $\langle\sin^{2k}\rangle=\binom{2k}{k}4^{-k}$.
+(i) To second order $g_0=1+\frac{q_{\rm eff}(q_{\rm eff}-1)}4A^2$, $g_1=\frac{q_{\rm eff}}2A$, $g_2=\frac12+\frac{3q_{\rm eff}(q_{\rm eff}-1)}{16}A^2$, $X=\frac12+\frac{q_{\rm eff}(q_{\rm eff}+1)}{16}A^2$, whence
+$g_2-g_1^2/g_0=\frac12-\frac{q_{\rm eff}(q_{\rm eff}+3)}{16}A^2$ and $K_2^2=1-\frac{q_{\rm eff}}4A^2+O(A^4)$, i.e.\ $c_2=-q_{\rm eff}/8$; $c_4$ was obtained symbolically and checked against quadrature to $O(A^6)$.
+(ii)--(iii) Let $P=g_0(1-K_2^2)=g_0-4X(g_0g_2-g_1^2)$. $P$ is even and analytic in $|A|<1$, $P=zP_1(z)$ with $P_1(0)=q_{\rm eff}/4>0$, and
+$g_0>0$, $K_2<1\iff P_1>0$.
+
+\emph{Arithmetic.} All enclosures are computed with the ball arithmetic of Arb~\cite{Johansson:2017arb}, as provided by
+FLINT~3.6.0 through python-flint~0.9.0, at 128-bit working precision. Each Arb operation returns a midpoint--radius ball that is
+guaranteed to contain the exact result of the operation applied to any points of the input balls, so every quantity below is a
+rigorous enclosure. The decimal end points ($1.6$, $4.8$, $0.3$) are entered as balls containing them, and adjacent cells share
+their end-point balls, so the cells cover the whole domain.
+
+\emph{Truncated series.} The Taylor coefficients of $P$ in $A$ up to order $N=2K$ are obtained by Cauchy products of the four
+series (exact rational moments, ball binomial coefficients). For a $q_{\rm eff}$-cell the coefficients are enclosed in mean-value form: the value
+at the cell centre plus a ball enclosure of $\partial_{q_{\rm eff}}$ (propagated by the product rule) times the half-width, intersected with
+the direct ball enclosure over the cell. $P_1$ and $g_0$ are then evaluated on each $z$-cell by ball Horner evaluation.
+
+\emph{Analytic tail.} For complex $|A|=\rho<1$ and real $q_{\rm eff}>0$, $1-\rho\le|1+A\sin t|\le1+\rho$ and $\mathrm{Re}(1+A\sin t)>0$, so
+\[
+ \begin{aligned}
+ |P|\le B(\rho)={}&(1+\rho)^{q_{\rm eff}}\\
+ &+2(1-\rho)^{-q_{\rm eff}}(1+\rho)^{2q_{\rm eff}}\Big(\frac12+\frac4{\pi^2}\Big),
+ \end{aligned}
+\]
+and Cauchy's estimate gives $|P_j|\le B\rho^{-j}$. Hence, for $0\le A\le A_{\max}<\rho$, the remainder of $P_1$ is at most
+$B\rho^{-2}(A_{\max}/\rho)^{N-1}/(1-A_{\max}/\rho)$, that of $g_0$ at most $(1+\rho)^{q_{\rm eff}}(A_{\max}/\rho)^{N+1}/(1-A_{\max}/\rho)$, and that
+of $\partial_zP_1$ at most $B\rho^{-4}r^{K-1}[K/(1-r)+(1-r)^{-2}]$, $r=z/\rho^2$. These bounds are evaluated in Arb at the upper end of
+the $q_{\rm eff}$-cell ($B$ increases with $q_{\rm eff}$) and added as balls. The odd coefficients of $P$ vanish identically; their enclosures are
+nevertheless added as an error term.
+
+\emph{(ii).} $K=30$, $\rho=0.6$; branch and bound over $1600$ cells in $q_{\rm eff}$ (none needed bisection) times $300$ cells in
+$z\in[0,0.09]$, i.e.\ $4.8\times10^5$ boxes. On every box the enclosures give $P_1>0$ and $g_0>0$ (minimum lower bound of $P_1$:
+$0.0219$; tail $<1.3\times10^{-13}$). Since $z=0$ belongs to the first cell, no separate small-$A$ argument is needed. On each box
+$K_2^2=1-zP_1/g_0$ is bounded above by $1-z\,\min P_1/\max g_0$ and below by $1-z\max P_1/\min g_0$. This gives
+$\min_{\rm boxes}(\min P_1/\max g_0)\ge0.01542$ and $K_2\ge0.97730$; for $A\ge0.05$ the box-wise upper bound is $K_2\le0.99947$.
+
+\emph{(iii).} For each $q_{\rm eff}$ of the grid: $P_1>0$ on $[0,(A^*-2\times10^{-3})^2]$ (400 cells); $\partial_zP_1<0$, with the rigorous
+tail, on $[(A^*-2\times10^{-3})^2,(A^*+10^{-8})^2]$; and $P_1$ changes sign between $(A^*\mp10^{-8})^2$. $K$ is chosen so that the
+remainder is $<10^{-20}$ ($K=432$, $\rho=0.939$ at $q_{\rm eff}=1.6$). Staircase: each of the 32 cells $[q_i,q_i+0.1]$ is proven with 200
+$z$-cells and bisection in $q_{\rm eff}$ (at most two subcells), with $K$ chosen so that $(A_{\max}/\rho)^{2K}<10^{-12}$.
+
+\emph{Cross-check.} An independent implementation in outward-rounded interval arithmetic (mpmath.iv, 30 digits) with the same
+mathematics reproduces (ii) (on its partition of 320 $q_{\rm eff}$-cells and 60 $z$-cells, minimum lower bound of $P_1$ $0.019589$ versus
+$0.019588$ from Arb, and $K_2\ge0.977088$ versus $0.977087$) and every enclosure of (iii). Point values of $K_2$ from the Arb series
+(balls of radius $<10^{-36}$) agree with 40-digit adaptive quadrature to $5\times10^{-36}$. Code and certificate:
+\texttt{src/via1/bounds/k2\_arb.py}, \texttt{results/rev4\_math\_k2\_arb.json} (see Data availability).
+\end{proof}
+
+\begin{proposition}[General $R(u,t)$: exact excess identity]\label{prop:Rgen}
+For any $R(u,t)$ locally bounded in $u$, with $\Phi(u,t)=\int_0^uR(v,t)\,dv$ absolutely continuous in $t$, and any periodic orbit,
+\[
+W\le a\,\|s-\bar s\|\Big[\frac{b^2}{4}\|\dot s\|^2+\mathcal E\Big]^{1/2},\qquad
+\mathcal E=\oint\partial_t\Phi\big(u(t),t\big)\,dt .
+\]
+For $R=R(u,s)$, $\mathcal E=\oint\partial_s\Phi(u,s)\,ds$: an excess over $W_{\rm lin}$ requires $\mathcal E>0$, i.e.\ the
+integrated rate potential must be larger, at equal strain, on the compression stroke than on the decompression stroke.
+\end{proposition}
+\begin{proof}
+As in Theorem~\ref{thm:B} with $\langle v,g\rangle=\oint\dot u\,R\,dt=\oint\frac{d}{dt}\Phi\,dt-\oint\partial_t\Phi\,dt=-\mathcal E$.
+\end{proof}
+
+\begin{proposition}[Geometric ceiling for arbitrary rates]\label{prop:geom}
+If $R(v,t)v>0$ for $v\ne0$ (reactions always drive towards equilibrium), every periodic orbit satisfies $y(t)\in[b\min s,b\max s]$ and
+\[
+\begin{gathered}
+W\le \Delta M\,\frac{(\max s-\min s)\,\mathrm{TV}(s)}{2}\\
+(=4\Delta MA^2=\tfrac{8}{\pi}W_{\rm lin}\ \text{for the sine}),
+\end{gathered}
+\]
+$\mathrm{TV}$ the total variation over a period. The constant is sharp (Proposition~\ref{prop:sharp}).
+\end{proposition}
+\begin{proof}
+Here $R(v,t)v>0$ for $v\neq0$ and a.e.\ $t$. If $y$ attains its maximum at $t_*$ with $y(t_*)>b\max s$, then by continuity $u>0$ on a
+neighbourhood of $t_*$, so $\dot y<0$ a.e.\ there and $y$ is strictly decreasing there, contradicting maximality; similarly for the
+minimum. Then, with $\oint\dot s=0$ so that $\int_{\{\dot s>0\}}\dot s=\int_{\{\dot s<0\}}|\dot s|=\mathrm{TV}(s)/2$,
+$W=-a\oint y\,\dot s\,dt=a\int_{\{\dot s<0\}}y|\dot s|-a\int_{\{\dot s>0\}}y\,\dot s\le ab\,(\max s-\min s)\,\mathrm{TV}(s)/2$.
+\end{proof}
+
+\begin{proposition}[Sharpness of $8/\pi$]\label{prop:sharp}
+Let $s=A\sin\omega t$ and, for $n\ge1$, $\delta_n=1/n$, $\Gamma_n=n^2\omega$, $\varepsilon_n=\omega/n^2$,
+\[
+ R_n(u,t)=\gamma_n(t)\,u,\qquad \gamma_n=\varepsilon_n+\Gamma_n\,\mathbf 1\{|s(t)|\ge A\cos\delta_n\},
+\]
+a linear rate law with a positive, bounded, state-dependent prefactor $\gamma_n=\gamma_n(s)$ (fast relaxation only within phase
+$\delta_n$ of the turning points; $\gamma_n$ is even, hence non-monotone, in $s$), so $R_n(v,t)v>0$ for $v\neq0$. Each $R_n$ has a unique,
+exponentially attracting periodic orbit, and its work per cycle satisfies
+\[
+ \begin{aligned}
+ 0&\le 4\Delta MA^2-W_n\\
+ &\le\Delta MA^2\Big[8e^{-2\delta_n\Gamma_n/\omega}+6\delta_n^2+8\pi\frac{\varepsilon_n}{\omega}\Big]\\
+ &=\Delta MA^2\Big[8e^{-2n}+\frac{6+8\pi}{n^2}\Big].
+ \end{aligned}
+\]
+Hence $W_n\to4\Delta MA^2=\frac8\pi W_{\rm lin}$: the constant of Proposition~\ref{prop:geom} cannot be improved, even within the
+separable class $R=\gamma(t)F(u)$ with linear $F$ (so $\sup_\gamma K_2[\gamma]\ge8/\pi$ in Theorem~\ref{thm:Bprime}).
+\end{proposition}
+\begin{proof}
+Scale $y\to y/(bA)$, $t\to\omega t$ (so $a=b=A=\omega=1$, $\Delta M=1$, $s=\sin t$, $W=-\oint y\,\dot s$, and $\delta,\Gamma,\varepsilon$
+are the dimensionless $\delta_n,\Gamma_n/\omega,\varepsilon_n/\omega$). Existence, uniqueness and exponential attraction: Proposition~\ref{prop:orbit}(d)
+with $\partial_uR_n=\gamma_n\ge\varepsilon_n>0$. By Proposition~\ref{prop:geom}, $|y|\le1$ and $W\le4$.
+Let $I_\pm$ be the windows of half-width $\delta$ around $t=\pi/2$ and $3\pi/2$, $J_+=(\frac\pi2+\delta,\frac{3\pi}2-\delta)$ (where $\dot s<0$)
+and $J_-=(\frac{3\pi}2+\delta,\frac{5\pi}2-\delta)$, and let $y^*=1$ on $(\frac\pi2,\frac{3\pi}2)$,
+$y^*=-1$ on $(\frac{3\pi}2,\frac{5\pi}2)$ (the extremal profile of Proposition~\ref{prop:geom}), for which $-\oint y^*\dot s=4$.
+On $I_+$ put $e=1-y\ge0$: $\dot e=-\gamma e+\gamma(1-s)$, hence at the end $t_1=\frac\pi2+\delta$ of the window, with $t_0=\frac\pi2-\delta$,
+\[
+ \begin{aligned}
+ 0\le e(t_1)&=e(t_0)e^{-\int_{t_0}^{t_1}\gamma}+\int_{t_0}^{t_1}e^{-\int_\tau^{t_1}\gamma}\gamma(\tau)\,(1-s(\tau))\,d\tau\\
+ &\le2e^{-2\delta\Gamma}+(1-\cos\delta),
+ \end{aligned}
+\]
+using $e(t_0)\le2$, $\int\gamma e^{-\int_\tau\gamma}d\tau\le1$ and $1-s\le1-\cos\delta$ on $I_+$. On $J_+$, $|\dot y|=\varepsilon|y-s|\le2\varepsilon$ and
+$|J_+|<\pi$, so $|y-1|\le\eta\equiv2e^{-2\delta\Gamma}+\frac{\delta^2}2+2\pi\varepsilon$ on $J_+$; symmetrically $|y+1|\le\eta$ on $J_-$. Therefore
+\[
+ \begin{aligned}
+ 4-W&=-\oint(y^*-y)\,\dot s\,dt\\
+ &\le\eta\int_{J_+\cup J_-}|\cos t|\,dt+2\int_{I_+\cup I_-}|\cos t|\,dt\\
+ &\le4\eta+4\delta^2 ,
+ \end{aligned}
+\]
+since $\int_{I_\pm}|\cos t|\,dt=2(1-\cos\delta)\le\delta^2$. This is the stated bound.
+\end{proof}
+\noindent\emph{Check.} The periodic orbit of $R_n$ is available in closed form (piecewise exponential solution, affine Poincar\'e map);
+$W_n/W_{\rm lin}=1.874,\ 2.335,\ 2.485,\ 2.530,\ 2.542,\ 2.5454,\ 2.5462$ for $n=2,4,\dots,128$ ($8/\pi=2.5465$),
+the deficit $4-W_n$ always lying below the proven bound (by a factor $4.4$--$14$), and an independent
+implicit-trapezoidal shooting solver reproduces $W_n$ ($n\le16$) to $\le1.1\times10^{-4}$ with $2\times10^4$ steps
+and $\le4\times10^{-5}$ with $8\times10^4$ steps per period (first-order error from the jumps of $\gamma_n$).
+
+\subsection{Extensions}
+
+\paragraph*{E1. General periodic and multiharmonic forcing (constant prefactor).}
+Theorem~\ref{thm:B} holds for any $s\in H^1_{\rm per}$. For $s=\sum_kA_k\sin(k\omega t+\phi_k)$,
+$\|\dot s\|\|s-\bar s\|=\pi\big(\sum_kk^2A_k^2\sum_kA_k^2\big)^{1/2}$ (Parseval), so
+\begin{equation}
+W\le\frac{\pi}{2}\Delta M\Big(\sum_kA_k^2\sum_kk^2A_k^2\Big)^{1/2}.
+\label{eq:multi}
+\end{equation}
+\emph{Remark:} the linear (Debye, any spectrum) ceiling is $W\le\pi\sum_kkA_k^2\,\mathrm{Im}M(k\omega)\le\frac{\pi}{2}\Delta M\sum_kkA_k^2$
+(the $k$-th harmonic performs $k$ cycles per fundamental period), not $\frac{\pi}{2}\Delta M\sum_kA_k^2$; and the Wirtinger chain
+gives $\frac{\pi}{2}\Delta M\sum_kk^2A_k^2$, not $\sum kA_k^2$. By Cauchy--Schwarz $\sum kA_k^2\le(\sum A_k^2\sum k^2A_k^2)^{1/2}\le\sum k^2A_k^2$.
+Whether nonlinear laws can exceed the linear ceiling $\sum kA_k^2$ is studied numerically (Table~\ref{tab:ext}).
+
+\paragraph*{E2. Nonlinear thermodynamics and finite strain.}
+Let $f(s,y)$ be any free energy with $\mu=\partial_yf$, $p=\partial_sf$ (Maxwell relation $\partial_yp=\partial_s\mu$), so that
+$W=\oint p\,ds=-\oint\mu\,dy=\oint\mu\,R\,dt$ (entropy production). Here $s$ may be a finite strain, e.g.\ $s=\ln(n/n_0)$ with $f$ the energy per baryon.
+\begin{proposition}\label{prop:nlthermo}
+(a) (Area between frozen adiabats.) Let $f\in C^2$, let $\mu(s,\cdot)$ be strictly increasing with a unique zero $y_{\rm eq}(s)$ for each
+$s\in[\min s,\max s]$, let reactions drive towards equilibrium ($R\,\mu>0$ whenever $\mu\neq0$, $\dot y=-R$), and let $[y_-,y_+]$ be the range
+of $y_{\rm eq}$ over $[\min s,\max s]$. Then every periodic orbit has $y(t)\in[y_-,y_+]$. Assume moreover that for every
+$s\in[\min s,\max s]$ the map $y\mapsto p(s,y)$ is monotone on $[y_-,y_+]$, i.e.\ $\partial_yp=\partial_s\mu$ does not change sign on
+the segment $\{s\}\times[y_-,y_+]$ (the sign may depend on $s$; a fixed sign of $\partial_s\mu$ on the whole rectangle
+$[\min s,\max s]\times[y_-,y_+]$ suffices, whereas the sign of $\partial_s\mu$ on the equilibrium curve alone, i.e.\ monotonicity of
+$y_{\rm eq}$, does not). Then
+\[
+ W\le\frac12\oint\big|p(s(t),y_+)-p(s(t),y_-)\big|\,|\dot s(t)|\,dt ,
+\]
+which for a single compression--decompression stroke equals $\int_{\min s}^{\max s}|p(s,y_+)-p(s,y_-)|\,ds$.
+(b) (Sharp form when the chemical stiffness is constant.) If $f=f_0(s)-\varphi(s)\,y+\frac G2y^2$ with arbitrary smooth $f_0,\varphi$ and constant $G>0$, and
+$R=\gamma F(\mu)$ with $\gamma$ constant, then with $y_{\rm eq}(t)=\varphi(s(t))/G$,
+\[
+\begin{aligned}
+W&\le\frac G2\,\|y_{\rm eq}-\bar y_{\rm eq}\|\,\|\dot y_{\rm eq}\|\\
+&\le\frac{1}{2\omega}\oint\Delta M(s(t))\,\dot s^2\,dt\le\frac{\pi}{2}\max_s\Delta M(s)\,A^2,
+\end{aligned}
+\]
+where $\Delta M(s)=\varphi'(s)^2/G=(\partial_s\mu)^2/\partial_y\mu$ is the local relaxation strength (the second inequality is Wirtinger, the third
+holds for $s=A\sin\omega t$). The nonlinearity of $p$ in $s$ (and of $f_0$) is irrelevant; only the equilibrium path $y_{\rm eq}(t)$ enters.
+\end{proposition}
+\begin{proof}
+(a) Invariance: if $\max y=y(t_*)>y_+\ge y_{\rm eq}(s(t))$, then $\mu>0$ near $t_*$, so $\dot y<0$ a.e.\ there, a contradiction; likewise for
+the minimum. Let $p_\pm(s)=p(s,y_\pm)$, $m=\frac12(p_++p_-)$, $\Delta=|p_+-p_-|$. By the monotonicity of $p(s,\cdot)$ on $[y_-,y_+]$,
+$|p(s(t),y(t))-m(s(t))|\le\frac12\Delta(s(t))$, hence
+$W=\oint p\,\dot s\,dt\le\oint m(s)\dot s\,dt+\frac12\oint\Delta(s)|\dot s|\,dt$, and $\oint m(s)\dot s\,dt=0$ because $m$ is continuous
+(so $m(s)\dot s$ is the derivative of the AC function $\int^{s(t)}m$). For a single stroke the last integral is $2\int\Delta\,ds$.
+(b) $\mu=G(y-y_{\rm eq})=Gu$, so $\dot u=-\gamma F(Gu)-\dot y_{\rm eq}$: this is
+(\ref{eq:model}) with $b\,s\mapsto y_{\rm eq}$; and $W=-\oint\mu\,\dot y\,dt=-G\oint u\,\dot y_{\rm eq}\,dt$ after discarding exact terms. Apply the proof of
+Theorem~\ref{thm:B} with $v=\dot u$, $g=\gamma F(Gu)$ ($\langle v,g\rangle=0$ by Lemma~\ref{lem:chain}).
+\end{proof}
+\noindent(c) (Variable chemical stiffness.) If $f=f_0(s)+\Psi(y-y_{\rm eq}(s))$ with $\Psi\in C^2$ convex, $R=\gamma F(\Psi'(u))$, and
+$G_{\min}\le\Psi''(u(t))\le G_{\max}$ along the orbit, then
+\[
+W\le\frac{3G_{\max}-G_{\min}}{4}\,\|\dot y_{\rm eq}\|\,\|y_{\rm eq}-\bar y_{\rm eq}\| ,
+\]
+which reduces to (b) for constant $G$.
+\emph{Proof.} $W=-\oint\Psi'(u)\dot y_{\rm eq}=\oint\Psi''(u)\dot u\,(y_{\rm eq}-c)$. With $v=\dot u=-\frac12\dot y_{\rm eq}+w$, $\|w\|=\frac12\|\dot y_{\rm eq}\|$
+(sphere, since $\langle\dot u,\gamma F(\Psi'(u))\rangle=0$), split
+$-\frac12\langle\Psi''\dot y_{\rm eq},y_{\rm eq}-c\rangle=-\frac12\langle(\Psi''-\bar G)\dot y_{\rm eq},y_{\rm eq}-c\rangle$ with $\bar G=\frac12(G_{\max}+G_{\min})$
+(because $\langle\dot y_{\rm eq},y_{\rm eq}\rangle=0$), bounded by $\frac{G_{\max}-G_{\min}}{4}\|\dot y_{\rm eq}\|\|y_{\rm eq}-c\|$, and
+$\langle\Psi''w,y_{\rm eq}-c\rangle\le\frac{G_{\max}}{2}\|\dot y_{\rm eq}\|\|y_{\rm eq}-c\|$. $\square$
+
+\noindent\emph{Consequence (numerical):} with a stiffening chemical potential $\mu=u+cu^3$ the work exceeds the
+\emph{equilibrium-$\Delta M$} value: $W/[\frac\pi2\Delta M(0)A^2]=1.42$ ($c=1$) and $5.7$ ($c=10$) for a linear rate law. This is not a violation
+of a theorem but a statement that at large departures from $\beta$ equilibrium the relevant relaxation strength is the amplitude-dependent
+$\Delta M_{\rm loc}=(\partial_s\mu)^2/\partial_y\mu$ evaluated along the cycle, not its equilibrium value. For $c=0$ (constant $G$) and
+nonlinear $y_{\rm eq}(s)=s+\beta s^2$ all cases respect (b) ($\le0.991$ of the bound), while the equilibrium-$\Delta M$ ratio reaches $1.10$ at
+$\beta=0.5$, as predicted by the $\dot s^2$-weighted average of $\Delta M(s)$. The area bound (a) is never approached closer than $0.47$.
+
+\noindent\emph{Size for nucleonic EoSs (numerical).} Two strain conventions are used in this paragraph, and each number
+states its own: the worst-case factor of (c) is evaluated for a cycle harmonic in $\delta n/n$, and the direct
+integration for a cycle harmonic in $\ln(n/\bar n)$. They differ at $O(A_s^2)$, the order of the effects measured here
+(cf.\ Corollary~\ref{cor:size}(iv)). Consider first a cycle $\delta n/n=A_s\sin\omega t$ about $\bar n$. By (a) the
+composition stays in the range $[x_-,x_+]$ of $x_{\rm eq}(n)$ over $n\in[\bar n(1-A_s),\bar n(1+A_s)]$. To first order
+$dx_{\rm eq}/d\ln n=\mathcal A/G$, with $\mathcal A=n\,\partial_n\delta\mu|_x$ and $G=-\partial_x\delta\mu|_n$, so $|\delta x|\le|\mathcal A|A_s/G$. The
+largest departure, reached at frozen composition, is $|\delta\mu|\le|\mathcal A|A_s$. For the nine analytic EoSs of
+Sec.~\ref{sec:micro} with $M_{\max}\ge2\,M_\odot$ (HS(DD2) is represented by our DD2; SFHo was not evaluated), $|\mathcal A_e|A_s=0.4$--$41$~MeV at
+$\bar n=1$--$3\,n_0$ and $A_s=0.1$--$0.3$, i.e.\ $\delta\mu/T\lesssim41$ at $T=1$~MeV and $\lesssim8$ at $T=5$~MeV.
+We evaluated $G_{ee}=-\partial\delta\mu_e/\partial Y_e$ on the whole rectangle $[\bar n(1\mp A_s)]\times[x_-,x_+]$ in cold
+$npe\mu$ matter and isentropically at $T=5$~MeV. Normalised at each $n$ to its equilibrium value, so that only the dependence on the
+departure (the $\Psi''(u)$ of (c)) is kept, it gives the factor $(3G_{\max}-G_{\min})/(2G_0)$ of (c) relative to (b), for the cycle harmonic in $\delta n/n$:
+$1.004$--$1.21$ for $A_s=0.1$ (at $2$--$3\,n_0$: $\le1.14$), $1.01$--$1.47$ for $A_s=0.2$, and $1.02$--$1.71$ for $A_s=0.3$. The largest
+values occur at $n_0$, and $T=5$~MeV changes them by $\le0.05$ (at $n_0$ with $A_s\ge0.2$ the isentropic equilibrium solver
+did not converge for most EoSs). This factor is a worst case. A direct integration of the cycle with
+the full cold $\delta\mu(n,Y_e)$ of each EoS ($Y_\mu$ frozen, linear rate, maximised over the rate, $\ln(n/\bar n)=A_s\sin\omega t$)
+gives $W\le0.995\,\frac\pi2\max_s\Delta M_e(s)A_s^2$ in all 99 cases, including the stress-test EoSs. The local strength
+$\Delta M_e(s)$ along the cycle, not the anharmonicity of $G$, is what matters. Relative to the background value, $W/[\frac\pi2\Delta M_e(\bar n)A_s^2]$
+lies in $0.87$--$1.04$ whenever $\max_s\Delta M_e(s)<1.5\,\Delta M_e(\bar n)$ (69 of 99 cases), and it reaches $2.3$ only where $\Delta M_e(\bar n)$ is
+anomalously small because $|\mathcal A_e|$ is small ($4$--$15$~MeV: SLy4 at $3\,n_0$, the softest-$L$ $\omega\rho$ variants of FSU2
+and NL3 at $n_0$). Results:
+\texttt{results/rev4\_math\_anharm*.csv}.
+
+\paragraph*{E3. Coupled channels.}
+\begin{theorem}[C2: gradient kinetics]\label{thm:coupled}
+Let $y\in\mathbb R^n$, $f=\frac12M_Us^2-s\,a^{\mathsf T}y+\frac12y^{\mathsf T}Gy$ ($G$ SPD), $u=y-bs$, $b=G^{-1}a$, $\delta\mu=Gu$, and
+$\dot y=-\gamma(t)\,\nabla\Psi(\delta\mu)$ for a $C^1$ potential $\Psi$ (convexity is not needed for the bound) and a scalar prefactor $\gamma(t)$ satisfying the hypotheses of Theorem~\ref{thm:Bprime} ($\gamma>0$ a.e., $\gamma\in L^1$,
+$\oint\dot s^2/\gamma<\infty$). Then for every periodic AC solution
+\[
+\begin{gathered}
+W\le K_2[\gamma]\;\frac{a^{\mathsf T}b}{2}\,\|\dot s\|\,\|s-\bar s\|,\\
+\text{in particular }W\le\frac\pi2\,a^{\mathsf T}b\,A^2\ \text{for constant }\gamma .
+\end{gathered}
+\]
+This covers every reaction network in which each reaction rate depends only on its own affinity,
+$\dot y=-\sum_r\nu_r\Gamma_r(\nu_r\cdot\delta\mu)$ with arbitrary continuous $\Gamma_r$ ($\Psi(x)=\sum_r\int_0^{\nu_r\cdot x}\Gamma_r$), and linear Onsager kinetics $\dot y=-L\delta\mu$, $L=L^{\mathsf T}$.
+\end{theorem}
+\begin{proof}
+With constant $\gamma$: let $v=G^{1/2}\dot u$, $g=\gamma G^{1/2}\nabla\Psi(\delta\mu)$, so $v+g=-G^{1/2}b\,\dot s$ and
+$\langle v,g\rangle=\gamma\oint\dot{\delta\mu}\cdot\nabla\Psi(\delta\mu)\,dt=\gamma\oint\frac{d}{dt}\Psi(\delta\mu)\,dt=0$
+(here $\dot{\delta\mu}=G\dot u$; $\delta\mu$ is AC with bounded range and $\Psi\in C^1$, so $\Psi(\delta\mu)$ is AC and $g\in L^\infty$). By Lemma~\ref{lem:work},
+$W=-\oint a^{\mathsf T}u\,\dot s=\oint (G^{1/2}b)\cdot v\,s\,dt$ and, as before,
+$W=\langle v+\frac12G^{1/2}b\dot s,\;G^{1/2}b\,(s-\bar s)\rangle\le\frac12|G^{1/2}b|^2\|\dot s\|\|s-\bar s\|$, with $|G^{1/2}b|^2=b^{\mathsf T}Gb=a^{\mathsf T}b$.
+A common prefactor $\gamma(t)$ is removed by the time change of Theorem~\ref{thm:Bprime}.
+\end{proof}
+The total $\Delta M=a^{\mathsf T}b=a^{\mathsf T}G^{-1}a$ equals $\sum_i\Delta M_i$ of the individual channels only if $G$ is diagonal.
+Not covered: non-reciprocal linear kinetics (violates Theorem~A and hence B by $\sqrt{1+k^2}$, Proposition~\ref{prop:counter}(c)),
+different state-dependent prefactors per reaction, and pointwise-symmetric but non-gradient nonlinear kinetics: numerical (Table~\ref{tab:ext}).
+
+\paragraph*{E4. Thermal feedback (slow drift of the rate).}
+\begin{proposition}\label{prop:drift}
+For $R=\gamma(t)F(u)$ with arbitrary (non-periodic) $\gamma(t)>0$, the work over one strain period $[t_0,t_0+T]$ satisfies
+\[
+W_{[t_0,t_0+T]}\le a\,\|s-c\|_\sigma\Big[\tfrac{b^2}{4}\|s'\|_\sigma^2-\delta\Phi\Big]^{1/2}+a\,(c-s(t_0))\,\delta u,
+\]
+for any constant $c$, where $\|\cdot\|_\sigma$ are the norms of Theorem~\ref{thm:Bprime} over that period, $\delta u=u(t_0+T)-u(t_0)$ and
+$\delta\Phi=\Phi(u(t_0+T))-\Phi(u(t_0))$. The defect terms vanish on periodic orbits and are $O(\delta\gamma/\gamma)$ per cycle in an adiabatic drift.
+\end{proposition}
+\begin{proof}
+Same steps without periodicity: $\langle v,g\rangle_\sigma=\delta\Phi$, $\oint s s'\,d\sigma=0$ because $s$ is periodic, and $-a\int u\,ds=a\int u's\,d\sigma-a\,s(t_0)\delta u$.
+\end{proof}
+Viscous heating changes $T$ and therefore $\gamma$ from cycle to cycle, not the bound: the per-cycle ceiling (\ref{eq:sphere}) does not contain $\gamma$,
+and we conjecture, supported by numerics but without proof, that the cumulative dissipated energy after $N$ cycles is at
+most $N\,W_{\rm lin}$ plus boundary terms bounded independently of $N$ (Table~\ref{tab:ext}). Heating can only \emph{move} the element along the resonance curve (towards or away from $\omega\tau=1$).
+
+\paragraph*{E5. Relativistic one-element version.}
+In the comoving frame of a fluid element with proper time $\tau_p$, baryon conservation gives $\nabla_\mu u^\mu=-d\ln n/d\tau_p$ (the expansion rate; not the dilatation $\theta$ of the Conventions).
+Take $s=\ln(n/\bar n)$ and the energy per baryon $e(s,y,S)$ as the potential: $\partial_s e=P/n$, $\partial_ye=\delta\mu$, and the first law
+$de=-P\,d(1/n)+T\,dS+\delta\mu\,dy$. The work per baryon per cycle is $w=-\oint P\,d(1/n)=\oint(P/n)\,ds$, the reactions obey
+$dy/d\tau_p=-R$, and all of the above holds verbatim with $t\to\tau_p$, $\omega\to\omega_{\rm loc}$ (the locally measured frequency),
+$p\to P/n$ and $\Delta M\to\Delta M/n$ (per-baryon relaxation strength). Linearised MIS bulk viscosity, $\tau_\Pi\,d\Pi/d\tau_p+\Pi=-\zeta\nabla_\mu u^\mu$,
+is exactly the linear-rate case with $\zeta/\tau_\Pi=\Delta M$. Since the ceiling is frequency independent,
+$w\le\frac{\pi}{2}(\Delta M/n)A^2$ with no redshift factor; redshift (lapse $e^{\nu/2}$, $\omega_{\rm loc}=e^{-\nu/2}\omega_\infty$) and the proper-volume
+element enter only when local dissipation is summed and compared with the global mode energy (Appendix~\ref{app:modeGR}).
+The entropy $S$ changes by $O(A^2)$ per cycle, which modifies $P$ at $O(A^2)$ and $W$ at $O(A^4)$ per cycle; its cumulative effect is E4.
+
+\subsection{Back-reaction and harmonic generation in a self-consistent oscillator}\label{sec:E6}
+
+All statements above concern one element with a \emph{prescribed} strain. In a star the strain is produced by the oscillation,
+relaxation back-reacts on it, and a nonlinear rate law generates harmonics of $y$, which could feed harmonics of $s$; the
+multiharmonic factor of Eq.~(\ref{eq:multi}) grows with them. We first record what holds for any strain, then analyse a
+self-consistent model.
+
+\paragraph*{(a) Any periodic strain.} Theorem~\ref{thm:B} assumes only $s\in H^1_{\rm per}$; its proof never uses the shape of $s$.
+Therefore, whatever mechanism determines $s(t)$ (including back-reaction of the relaxation on the oscillation), every periodic
+state obeys
+\begin{equation}
+ \begin{gathered}
+ W\le\frac{\Delta M}{2}\,\|\dot s\|\,\|s-\bar s\|=H[s]\;\frac\pi2\Delta M A_1^2,\\
+ H[s]\equiv\frac{\big(\sum_kA_k^2\sum_kk^2A_k^2\big)^{1/2}}{A_1^2}\ge1 ,
+ \end{gathered}
+ \label{eq:Hdef}
+\end{equation}
+where $A_k$ are the Fourier amplitudes of the \emph{actual} strain and $A_1$ its fundamental. The quantity that controls the
+ceiling is $\|\dot s\|\,\|s-\bar s\|$ of the actual strain; the comparison with the linear peak built from the fundamental costs
+exactly the factor $H[s]$.
+
+\paragraph*{(b) Model.} Let $q(t)$ be the amplitude of one mode (inertia $m$) whose compression is carried by elements
+$i=1,\dots,N$ with strains $s_i=c_iq$ (single-mode truncation; $c_i$ is the compression of element $i$ per unit $q$, including its
+volume weight). Each element has the thermodynamics (\ref{eq:model}) with $(M_{U,i},a_i,b_i)$ and a rate $\dot y_i=-\gamma_iF_i(u_i)$
+of the type of Theorem~\ref{thm:B} (constant $\gamma_i>0$; $F_i$ Borel and locally bounded, or a maximal monotone graph), and
+\begin{equation}
+ m\ddot q=-K_0q-\sum_ic_i\,p_i+f(t),\qquad p_i=M_{U,i}c_iq-a_iy_i ,
+ \label{eq:osc}
+\end{equation}
+with a non-dissipative stiffness $K_0\ge0$ and an external force $f$ ($f=0$ for a free mode). Define the frozen stiffness
+$K=K_0+\sum_ic_i^2M_{U,i}$ and the mode relaxation strength $\Delta M_{\rm eff}=\sum_ic_i^2a_ib_i$. The energy
+$E=\frac m2\dot q^2+\frac12(K-\Delta M_{\rm eff})q^2+\sum_i\frac{a_i}{2b_i}u_i^2$ obeys
+$\dot E=f\dot q-\sum_i\frac{a_i}{b_i}\gamma_iu_iF_i(u_i)$, so the energy dissipated in an interval equals the decrease of $E$ plus the
+work of $f$.
+
+\begin{proposition}[Mode filtering of harmonics]\label{prop:filter}
+Let $f$ be $T$-periodic and monochromatic ($\hat f_k=0$ for $|k|\ge2$), $\Omega=2\pi/T$, and let $(q,y_1,\dots,y_N)$ be a $T$-periodic
+absolutely continuous solution of (\ref{eq:osc}). Then:
+\begin{enumerate}
+\item[(i)] the total work per period obeys $W=\sum_iW_i\le\frac{\Delta M_{\rm eff}}2\|\dot q\|\,\|q-\bar q\|=H[q]\,\frac\pi2\Delta M_{\rm eff}A_1^2$,
+with $A_k$ the Fourier amplitudes of $q$;
+\item[(ii)] if $\eta\equiv\Delta M_{\rm eff}/\min_{k\ge2}|K-mk^2\Omega^2|<1$, then
+\[
+ \begin{gathered}
+ \sum_{k\ge2}k^2A_k^2\le\frac{\eta^2}{1-\eta^2}\,A_1^2,\\
+ 1\le H[q]\le\frac{\sqrt{1-3\eta^2/4}}{1-\eta^2}=1+\frac58\eta^2+O(\eta^4);
+ \end{gathered}
+\]
+\item[(iii)] the harmonics carry no net dissipation: writing $W=\sum_{k\ge1}W_k$ with $W_k$ the work of the $k$-th Fourier
+components of $\sum_ic_ip_i$ on those of $\dot q$, $W_k=0$ for $k\ge2$, and $W=W_1=\oint f\dot q\,dt$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) Each $s_i=c_iq$ is a periodic $H^1$ function (from (\ref{eq:osc}), $\ddot q\in L^1$, so $q\in C^1$), and $y_i$ solves (\ref{eq:model})
+with this strain; Theorem~\ref{thm:B} gives $W_i\le\frac{a_ib_i}2\|\dot s_i\|\|s_i-\bar s_i\|=\frac{a_ib_ic_i^2}2\|\dot q\|\|q-\bar q\|$. Sum
+over $i$ and use (\ref{eq:Hdef}).
+(ii) Write $\hat q_k,\hat y_{i,k}$ for complex Fourier coefficients. For $|k|\ge2$, (\ref{eq:osc}) gives
+$(K-mk^2\Omega^2)\hat q_k=\sum_ic_ia_i\hat y_{i,k}$, and by Cauchy--Schwarz
+$|\sum_ic_ia_i\hat y_{i,k}|^2\le\Delta M_{\rm eff}\sum_i\frac{a_i}{b_i}|\hat y_{i,k}|^2$. In the proof of Theorem~\ref{thm:B},
+$\|\dot y_i\|^2=\|g_i\|^2=b_i^2\|\dot s_i\|^2-\|\dot u_i\|^2\le b_i^2c_i^2\|\dot q\|^2$ (Lemma~\ref{lem:L2} in the graph case), i.e.\
+$\sum_kk^2|\hat y_{i,k}|^2\le b_i^2c_i^2\sum_kk^2|\hat q_k|^2$ by Parseval. Hence
+\[
+ \begin{aligned}
+ \sum_{|k|\ge2}k^2|\hat q_k|^2&\le\frac{\Delta M_{\rm eff}}{\min_{k\ge2}|K-mk^2\Omega^2|^2}\sum_i\frac{a_i}{b_i}\sum_{k}k^2|\hat y_{i,k}|^2\\
+ &\le\eta^2\sum_kk^2|\hat q_k|^2 .
+ \end{aligned}
+\]
+With $X=\sum_{k\ge2}k^2A_k^2$ this reads $X\le\eta^2(A_1^2+X)$. Finally $\sum_kA_k^2\le A_1^2+X/4$ and $\sum_kk^2A_k^2=A_1^2+X$ give
+$H^2\le(1+\frac x4)(1+x)$ with $x=\eta^2/(1-\eta^2)$, which is the stated expression.
+(iii) By (\ref{eq:osc}), $\sum_ic_ip_i=f-K_0q-m\ddot q$. For $k\ge2$, $\hat f_k=0$, so the $k$-th component of $\sum_ic_ip_i$ is
+$(mk^2\Omega^2-K_0)\hat q_k$, in phase with $\hat q_k$ and in quadrature with $\widehat{\dot q}_k=ik\Omega\hat q_k$; its work over a period
+vanishes. The total is $W=\oint\sum_ic_ip_i\dot q\,dt=\oint f\dot q\,dt$, since $\oint q\dot q=\oint\ddot q\dot q=0$.
+\end{proof}
+\noindent Part (iii) answers the question of how much energy goes into harmonics in a monochromatically driven steady state: none.
+Nonlinear relaxation generates harmonics of $y$, the mode turns them into harmonics of $q$ (part (ii)), but these are purely reactive;
+all the dissipation is drawn through the fundamental. The harmonics enter the hierarchy only through the factor $H$ of part (i).
+\noindent For the fundamental of a mode driven near resonance, $m\Omega^2\in[K-\Delta M_{\rm eff},K]$, the nearest harmonic is $k=2$ and
+$\eta\le\Delta M_{\rm eff}/(3K-4\Delta M_{\rm eff})$, an increasing function of $\Delta M_{\rm eff}/K\le\max_i\Delta M_i/M_{U,i}$.
+With the largest Urca strength of Sec.~\ref{sec:micro}, $\Delta M/M_R\le0.184$ ($\Delta M/M_U\le0.155$), this gives
+$\eta\le0.065$ and $H\le1.0027$ (trapped matter, $\Delta M/M_R\le0.066$: $H\le1.0003$; even $\Delta M/M_R=1$ gives $H\le1.20$).
+The harmonic correction to the hierarchy is therefore below $0.3\%$ \emph{for every rate law of Theorem~\ref{thm:B} and every amplitude}. The bound degrades only for subharmonic driving, $2\Omega$ close to the mode frequency, where the
+response at $2\Omega$ is a resonantly excited mode in its own right.
+
+\paragraph*{(c) Free ring-down: a window bound.} A free mode is not periodic, so Theorem~\ref{thm:B} and Proposition~\ref{prop:drift}
+(which assumes a periodic strain) do not apply to one cycle. The following identity does.
+\begin{lemma}[Window bound]\label{lem:window}
+Let $s$ be absolutely continuous on $[t_0,t_1]$ with $\dot s\in L^2$, let $y$ be an AC solution of (\ref{eq:model}) with $R=\gamma F(u)$
+($\gamma$ constant, $F$ Borel and locally bounded), $\Phi(v)=\int_0^vF$, and let $\mathcal W=\frac ab\int_{t_0}^{t_1}u\,\gamma F(u)\,dt$ be the
+energy dissipated in the window. Then for every constant $c$, with norms on $[t_0,t_1]$ and $\delta[X]=X(t_1)-X(t_0)$,
+\[
+ \begin{aligned}
+ \mathcal W&=a\langle w,s-c\rangle-a\,\delta\big[u(s-c)\big]\\
+ &\quad-\frac{ab}4\,\delta\big[(s-c)^2\big]-\frac a{2b}\,\delta[u^2],\\
+ \|w\|^2&=\frac{b^2}4\|\dot s\|^2-\gamma\,\delta[\Phi(u)] ,
+ \end{aligned}
+\]
+where $w=\dot u+\frac b2\dot s$; hence $\mathcal W\le a\|s-c\|\,\|w\|-a\,\delta[u(s-c)]-\frac{ab}4\delta[(s-c)^2]-\frac a{2b}\delta[u^2]$.
+\end{lemma}
+\begin{proof}
+With $g=\gamma F(u)=-b\dot s-\dot u$: $\frac ab\int ug=-a\int u\dot s-\frac a{2b}\delta[u^2]$;
+$-\int u\dot s=-\delta[u(s-c)]+\int\dot u(s-c)$; $\int\dot u(s-c)=\langle w,s-c\rangle-\frac b4\delta[(s-c)^2]$. Finally
+$\|w\|^2=\|\dot u\|^2+b\langle\dot u,\dot s\rangle+\frac{b^2}4\|\dot s\|^2$ and $b\langle\dot u,\dot s\rangle=-\|\dot u\|^2-\langle\dot u,g\rangle$, with
+$\langle\dot u,g\rangle=\gamma\,\delta[\Phi(u)]$ by Lemma~\ref{lem:chain}(a) (applied on the window, without periodicity). Cauchy--Schwarz
+concludes.
+\end{proof}
+\noindent On a periodic orbit the boundary terms vanish and Lemma~\ref{lem:window} reduces to Theorem~\ref{thm:B}. For a free mode
+$\mathcal W=E(t_0)-E(t_1)$, and with $t_0,t_1$ consecutive maxima of $q$ the boundary terms are of the order of the energy decrement.
+
+\paragraph*{(d) Numerical study.} We integrated (\ref{eq:osc}) for one element ($N=1$, $K_0=0$, $m=1$, $K=M_U=1$, $b=1$,
+$a=\Delta M$), with rate laws $F(\lambda u)/\lambda$: linear; the suprathermal modified-Urca polynomial with $\lambda=3,30,100$; $e^{\lambda u}-1$
+with $\lambda=2,8$; $|u|^3\,\mathrm{sgn}\,u$ and $|u|^{1/2}\mathrm{sgn}\,u$. By the scaling $q\to q/A$ the amplitude enters only through
+$\lambda A$ (and through $\gamma A^{k-1}$ for $|u|^k$), so the $\lambda$ scan is an amplitude scan; the largest departures reached are
+$\lambda|u|\simeq26$ under subharmonic and $\simeq2\times10^3$ under resonant driving (strongly suprathermal). We took $\Delta M/M_U=0.01,0.15,0.5,0.9$ (the last is $\Delta M/M_R=9$) and
+$\gamma/\omega_U=0.03,0.3,1,3,30$ (relaxation slow, resonant and fast). Integration is implicit (Radau IIA, relative tolerance
+$10^{-10}$); periodic orbits are found by Newton shooting with variational equations and accepted only if the dissipated work equals the
+work of the drive to $10^{-6}$ (actual maximum mismatch $9\times10^{-8}$).
+\begin{itemize}
+\item \emph{Driven steady states} (force $f\cos\Omega t$ with $\Omega=\omega_R,\omega_U$ resonant, and $\omega_R/2,\omega_U/2$ subharmonic;
+528 accepted orbits of 640; the others are 97 runs that hit the wall-clock cap, 8 non-converged and 2 failed Newton searches, all with
+$e^{8u}-1$ or $|u|^k$, $k=3,\tfrac12$, and 5 runaway orbits with $A_1\sim10^{10}$ rejected by the energy check).
+The sphere bound with the actual $q$ holds in all cases (maximum $W/[\frac{\Delta M}2\|\dot q\|\|q-\bar q\|]=1-4\times10^{-16}$).
+The harmonic share of the dissipation, $|W-W_1|/W$, is $\le1.4\times10^{-9}$, i.e.\ zero to integration accuracy, as Proposition~\ref{prop:filter}(iii)
+requires. At resonance, $W\le\frac\pi2\Delta MA_1^2$ holds in every case (equality, to $10^{-14}$, only for the linear law at $\omega\tau=1$),
+and $H\le1+5\times10^{-7}$, $1.00013$, $1.0079$, $1.28$ for $\Delta M/M_U=0.01,0.15,0.5,0.9$; for $\Delta M/M_U=0.15$, $A_2/A_1\le0.0072$ and
+$A_3/A_1\le0.0011$. Every resonant case lies below the bound of Proposition~\ref{prop:filter}(ii) (largest $H/H_{\rm bound}=0.99999$).
+Under subharmonic driving the second harmonic is resonant and large ($A_2/A_1\le0.41$, $H\le1.39$); even then
+$W/(\frac\pi2\Delta MA_1^2)\le0.973$ for $\Delta M/M_U\le0.15$, $\le0.997$ at $0.5$, and $\le1.0073$ at $0.9$ (asymmetric law $e^{8u}-1$),
+always within the factor $H$.
+\item \emph{Free ring-down} (release from a static relaxed deformation, $25$ cycles between successive maxima of $q$, $3234$ cycles; $5$ runs
+with $|u|^{1/2}$ hit the cap and $9$ overdamped runs have no maximum). The window bound of Lemma~\ref{lem:window} holds for every cycle
+(largest ratio $0.99999$). Per cycle, the dissipated energy compared with $\frac\pi2\Delta MA_1^2$, with $A_1$ the fundamental of the cycle:
+for $\Delta M/M_U\le0.15$, after the first cycle, $\le1.0011$, the maximum being attained by the \emph{linear} law and lying below the
+complex-frequency factor $c(\epsilon)=(\sqrt{1+\epsilon^2}-\epsilon)^{-1}$ of the mode-level bound (Sec.~\ref{sec:modes}; ratio to it $\le0.998$);
+cycles with $\lambda|u|>3$ stay $\le0.95$. The first cycle, which contains the transient from the relaxed initial state, reaches $1.094$
+(the linear law alone, $1.082$). For $\Delta M/M_U=0.5$ ($\Delta M/M_R=1$) strongly damped cycles ($\epsilon\simeq0.2$) reach $1.32$ ($1.09$
+relative to $c(\epsilon)$). For $\Delta M/M_U=0.9$ the oscillatory cycles stay $\le0.53$, but laws with a vanishing small-$u$ rate
+($|u|^3$) freeze a static offset of $q$ whose slow relaxation, not the oscillation, then dominates the energy loss per cycle; there the
+comparison with $A_1$ is meaningless (ratios up to $31$ with $A_1\to0$), while the window bound, which includes this drift, still holds.
+\end{itemize}
+\emph{Status.} Proven: the sphere bound for the actual strain of any periodic state, the mode-filtering bound on $H$, the absence of
+dissipation in the harmonics, and the window bound for free decay. Numerical: the size of $H$ and of the per-cycle ratios in ring-down.
+For nucleonic strengths ($\Delta M/M_U\le0.155$) the hierarchy $W\le\frac\pi2\Delta MA_1^2$ holds up to a harmonic factor $H\le1.0027$
+(proven) and, in free decay, up to the decay factor $c(\epsilon)$ already present in the linear mode bound. Not covered: multimode
+coupling (energy transfer between distinct modes), and rates with oscillating prefactors in the self-consistent setting (for which
+$\|\dot y\|\le b\|\dot s\|$, used in Proposition~\ref{prop:filter}(ii), is not available).
+
+\subsection{Status of the extensions}
+\begin{table*}[t]
+\caption{Status of Theorem B and its extensions. ``Numerical scan'' entries are maxima of $W/W_{\rm lin}$ over the scanned
+parameters (computer-assisted; see Data availability).}\label{tab:ext}
+\footnotesize
+\begin{ruledtabular}
+\begin{tabular}{p{0.37\textwidth}p{0.30\textwidth}p{0.24\textwidth}}
+Claim & Status & Evidence\\
+\hline
+B: $R=\gamma F(u)$, any $F$ (incl.\ max.\ monotone graphs), $\dot s\in L^2$ & proven & Thm.~\ref{thm:B}, Lemma~\ref{lem:L2}; numerical scan (19 laws)\\
+B$'$: $R=\gamma(t)F(u)$, $\gamma>0$, $\gamma\in L^1$, $\oint\dot s^2/\gamma<\infty$ & proven ($K_2$ factor) & Thm.~\ref{thm:Bprime}; numerical scan\\
+separable mod.\ Urca, $q_{\rm eff}\in[1.6,4.8]$, $A\le0.3$ & proven, computer-assisted: $0.9773<K_2<1$ for a strain harmonic in $\delta n/n$, $1<K_2\le1.028$ for one harmonic in $\ln n$; sign of $K_2-1$ convention dependent at $O(A^2)$ & Cor.~\ref{cor:size}; Arb, arithmetic\\
+separable mod.\ Urca, $A\le A^*(q_{\rm eff})$ & proven (computer-assisted) on grid/staircase; $A^*(4.8)=0.30225$ & interval arithmetic\\
+dUrca threshold crossing (step) & numerical: up to $1.19$ & numerical scan\\
+$\gamma$ non-monotone in $s$ & refutes $W\le W_{\rm lin}$ & numerical scan; Prop.~\ref{prop:sharp}\\
+general $R(u,s)$, $|R|$ increasing in $s$ & numerical & numerical scan, adversarial optimisation\\
+geometric ceiling $8/\pi$ & proven, sharp (proven) & Props.~\ref{prop:geom},~\ref{prop:sharp}; closed-form orbit\\
+E1 multiharmonic & proven (\ref{eq:multi}); sup numerical & numerical scan, adversarial optimisation\\
+E2 nonlinear thermo, const.\ $G$ & proven & Prop.~\ref{prop:nlthermo}(b)\\
+E2 variable $\partial_y\mu$ & area bound proven; sharp: numerical & numerical scan\\
+E3 gradient coupled channels & proven & Thm.~\ref{thm:coupled}; numerical scan\\
+E3 non-gradient / per-channel modulation & numerical & numerical scan, adversarial optimisation\\
+E3 non-reciprocal linear & refuted & Prop.~\ref{prop:counter}(c)\\
+E4 thermal drift & per cycle proven (defect); cumulative conjectured & Prop.~\ref{prop:drift}; numerical integration\\
+E5 relativistic element & proven (same bound, proper time) & \S E5\\
+E6 self-consistent oscillator, periodic & sphere bound proven for actual $s$; harmonic factor proven ($\eta<1$) & Prop.~\ref{prop:filter}; numerical scan\\
+E6 free ring-down, per cycle & window bound proven & Lemma~\ref{lem:window}; numerical integration\\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}

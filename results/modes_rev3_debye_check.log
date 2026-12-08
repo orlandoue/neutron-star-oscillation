@@ -1,0 +1,4 @@
+{'star': 'poly_C0.146', 'omega_tau': '1', 'dM_over_MR': '0.1', 'Gv_over_GGW': '2.02459', 'Qinv_visc': '0.00139743', 'R_E_ex': '1.15567', 'R_E_background': '1.15558', 'dev_vs_background': '7.75986e-05'}
+{'star': 'poly_C0.146', 'omega_tau': '1', 'dM_over_MR': '0.3', 'Gv_over_GGW': '4.96629', 'Qinv_visc': '0.00344841', 'R_E_ex': '1.159', 'R_E_background': '1.1586', 'dev_vs_background': '0.000350313'}
+{'star': 'poly_C0.20', 'omega_tau': '1', 'dM_over_MR': '0.1', 'Gv_over_GGW': '1.51332', 'Qinv_visc': '0.00153437', 'R_E_ex': '1.21132', 'R_E_background': '1.21116', 'dev_vs_background': '0.000131732'}
+{'star': 'poly_C0.20', 'omega_tau': '1', 'dM_over_MR': '0.3', 'Gv_over_GGW': '3.60024', 'Qinv_visc': '0.00368265', 'R_E_ex': '1.21837', 'R_E_background': '1.21765', 'dev_vs_background': '0.000590916'}

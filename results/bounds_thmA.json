@@ -1,0 +1,291 @@
+{
+  "provenance": {
+    "script": "src/via1/bounds/run_thmA.py",
+    "commit": "b1cb9a5",
+    "date": "2026-12-07T14:54:53",
+    "python": "3.11.9",
+    "params": {
+      "seed": 20261123,
+      "N_random": 20000,
+      "MR": 1.0
+    }
+  },
+  "data": {
+    "random_discrete": {
+      "n_spectra": 20000,
+      "max_Im_ratio": 1.0000000000000924,
+      "max_tan_ratio": 1.0000000000000921,
+      "max_Im_ratio_multichannel_distinct_tau": 0.9999985242041312,
+      "worst_config": {
+        "n": 1,
+        "dM": 0.0010570814133298166,
+        "weights": [
+          0.0010570814133298166
+        ],
+        "tau": [
+          70.80376884470567
+        ]
+      }
+    },
+    "equality": {
+      "single": {
+        "Im_ratio": 1.0,
+        "w_tau_at_Im_max": 0.9999999995529368,
+        "tan_ratio": 1.0,
+        "w_tau_at_tan_max": 0.8770580198493906,
+        "predicted_w_tau_tan": 0.8770580193070292
+      },
+      "two_equal_channels": [
+        {
+          "tau_ratio": 1.0,
+          "Im_ratio": 1.0,
+          "tan_ratio": 1.0
+        },
+        {
+          "tau_ratio": 1.01,
+          "Im_ratio": 0.9999876239921284,
+          "tan_ratio": 0.9999876239973401
+        },
+        {
+          "tau_ratio": 1.1,
+          "Im_ratio": 0.9988655696858584,
+          "tan_ratio": 0.9988656135719666
+        },
+        {
+          "tau_ratio": 1.5,
+          "Im_ratio": 0.9797958971132711,
+          "tan_ratio": 0.9798103703222308
+        },
+        {
+          "tau_ratio": 2,
+          "Im_ratio": 0.9428090415820632,
+          "tan_ratio": 0.9429356687149518
+        },
+        {
+          "tau_ratio": 3,
+          "Im_ratio": 0.8660254037844385,
+          "tan_ratio": 0.8669247271280297
+        },
+        {
+          "tau_ratio": 10,
+          "Im_ratio": 0.6111111111111109,
+          "tan_ratio": 0.6382149923807104
+        },
+        {
+          "tau_ratio": 100,
+          "Im_ratio": 0.51010101010101,
+          "tan_ratio": 0.5416223060043204
+        }
+      ]
+    },
+    "continuous": {
+      "lognormal": [
+        {
+          "sigma_ln_tau": 0.05,
+          "Im_ratio": 0.9987538865328482,
+          "tan_ratio": 0.9987537634858673
+        },
+        {
+          "sigma_ln_tau": 0.3,
+          "Im_ratio": 0.9593164796780159,
+          "tan_ratio": 0.9592155923491286
+        },
+        {
+          "sigma_ln_tau": 1.0,
+          "Im_ratio": 0.7412642741253805,
+          "tan_ratio": 0.739733289864298
+        },
+        {
+          "sigma_ln_tau": 2.0,
+          "Im_ratio": 0.5068701017960483,
+          "tan_ratio": 0.5045643668004697
+        },
+        {
+          "sigma_ln_tau": 4.0,
+          "Im_ratio": 0.29278577060077704,
+          "tan_ratio": 0.29092429994740027
+        }
+      ],
+      "cole_cole": [
+        {
+          "beta": 0.2,
+          "Im_ratio": 0.15838444032453636,
+          "Im_ratio_exact_at_wtau1": 0.15838444032453627,
+          "tan_ratio": 0.15680824755133882,
+          "min_density": 0.00046191378155279735,
+          "passive": true,
+          "KK_sum_over_dM": 0.9517384689777297
+        },
+        {
+          "beta": 0.5,
+          "Im_ratio": 0.41421356237309515,
+          "Im_ratio_exact_at_wtau1": 0.41421356237309503,
+          "tan_ratio": 0.4107055682227174,
+          "min_density": 9.737173282228451e-08,
+          "passive": true,
+          "KK_sum_over_dM": 0.9998199494685639
+        },
+        {
+          "beta": 0.8,
+          "Im_ratio": 0.726542528005361,
+          "Im_ratio_exact_at_wtau1": 0.7265425280053608,
+          "tan_ratio": 0.7230229296611211,
+          "min_density": 7.06319582249824e-12,
+          "passive": true,
+          "KK_sum_over_dM": 0.9999993974037792
+        },
+        {
+          "beta": 1.0,
+          "Im_ratio": 1.0,
+          "Im_ratio_exact_at_wtau1": 0.9999999999999999,
+          "tan_ratio": 1.0,
+          "min_density": 3.647762227647593e-30,
+          "passive": true,
+          "KK_sum_over_dM": 0.9999999872676046
+        },
+        {
+          "beta": 1.2,
+          "Im_ratio": 1.3763819204711736,
+          "Im_ratio_exact_at_wtau1": 1.3763819204711734,
+          "tan_ratio": 1.3891928753047726,
+          "min_density": -0.4898285482139907,
+          "passive": true,
+          "KK_sum_over_dM": 0.9999999997465251
+        },
+        {
+          "beta": 1.5,
+          "Im_ratio": 2.414213562373095,
+          "Im_ratio_exact_at_wtau1": 2.414213562373095,
+          "tan_ratio": 2.540696648903741,
+          "min_density": -0.15915494309189537,
+          "passive": true,
+          "KK_sum_over_dM": 0.9999999999993998
+        },
+        {
+          "beta": 1.8,
+          "Im_ratio": 6.313751514675042,
+          "Im_ratio_exact_at_wtau1": 6.313751514675041,
+          "tan_ratio": 10.535146360424571,
+          "min_density": -0.051712575763384144,
+          "passive": true,
+          "KK_sum_over_dM": 0.9999999999999989
+        },
+        {
+          "beta": 1.95,
+          "Im_ratio": 25.451699579357044,
+          "Im_ratio_exact_at_wtau1": 25.45169957935704,
+          "tan_ratio": 5481354404.29595,
+          "min_density": -0.012525765670907199,
+          "passive": true,
+          "KK_sum_over_dM": 0.9999999999999994
+        }
+      ]
+    },
+    "counterexamples": {
+      "inertial": [
+        {
+          "Gamma_over_w0": 0.05,
+          "Im_ratio": 40.00625097656243,
+          "predicted_Im_ratio_at_w0": 40.0,
+          "tan_ratio": 124992314.54329103,
+          "KK_sum_over_dM": 0.99999999968169,
+          "passive": true
+        },
+        {
+          "Gamma_over_w0": 0.2,
+          "Im_ratio": 10.025062498822276,
+          "predicted_Im_ratio_at_w0": 10.0,
+          "tan_ratio": 57.15896572490369,
+          "KK_sum_over_dM": 0.9999999987267605,
+          "passive": true
+        },
+        {
+          "Gamma_over_w0": 1.0,
+          "Im_ratio": 2.1327104114122513,
+          "predicted_Im_ratio_at_w0": 2.0,
+          "tan_ratio": 2.018557008810547,
+          "KK_sum_over_dM": 0.9999999936338023,
+          "passive": true
+        },
+        {
+          "Gamma_over_w0": 2.0,
+          "Im_ratio": 1.299038105676658,
+          "predicted_Im_ratio_at_w0": 1.0,
+          "tan_ratio": 1.2470765814495917,
+          "KK_sum_over_dM": 0.9999999872676046,
+          "passive": true
+        },
+        {
+          "Gamma_over_w0": 4.0,
+          "Im_ratio": 1.0663552057061256,
+          "predicted_Im_ratio_at_w0": 0.5,
+          "tan_ratio": 1.0548419249025156,
+          "KK_sum_over_dM": 0.999999974535209,
+          "passive": true
+        }
+      ],
+      "nonreciprocal_two_channel": [
+        {
+          "k_antisym": 0.0,
+          "Im_ratio": 1.0000000000000002,
+          "w_at_max": 0.99999999991853,
+          "tan_ratio": 1.0,
+          "eigs_LG": [
+            "1.0",
+            "1.0"
+          ],
+          "KK_sum_over_dM": 0.9999872676045533
+        },
+        {
+          "k_antisym": 0.5,
+          "Im_ratio": 1.118033988749895,
+          "w_at_max": 1.1180339848665377,
+          "tan_ratio": 1.11897735125155,
+          "eigs_LG": [
+            "(1+0.5000000000000001j)",
+            "(1-0.5000000000000001j)"
+          ],
+          "KK_sum_over_dM": 0.9999885408440978
+        },
+        {
+          "k_antisym": 1.0,
+          "Im_ratio": 1.4142135623730956,
+          "w_at_max": 1.4142135589950233,
+          "tan_ratio": 1.4238974542850364,
+          "eigs_LG": [
+            "(1+1j)",
+            "(1-1j)"
+          ],
+          "KK_sum_over_dM": 0.9999904507034142
+        },
+        {
+          "k_antisym": 3.0,
+          "Im_ratio": 3.1622776601683786,
+          "w_at_max": 3.1622776830802404,
+          "tan_ratio": 3.4651317220354825,
+          "eigs_LG": [
+            "(1+2.9999999999999996j)",
+            "(1-2.9999999999999996j)"
+          ],
+          "KK_sum_over_dM": 0.9999929971824986
+        },
+        {
+          "k_antisym": 10.0,
+          "Im_ratio": 10.049875621120893,
+          "w_at_max": 10.049875620981824,
+          "tan_ratio": 157768063.36033648,
+          "eigs_LG": [
+            "(1+10.000000000000002j)",
+            "(1-10.000000000000002j)"
+          ],
+          "KK_sum_over_dM": 0.9999935707705523
+        }
+      ]
+    },
+    "onsager_coupled": {
+      "n_trials": 2000,
+      "max_ratio_Im_or_tan": 0.9999996508185521,
+      "max_debye_decomposition_error": 6.117081871097174e-11
+    }
+  }
+}

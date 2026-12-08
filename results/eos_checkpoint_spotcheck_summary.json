@@ -1,0 +1,23 @@
+{
+  "provenance": {
+    "script": "src/via1/eos/checkpoint_spotcheck.py",
+    "commit": "10e6f6a",
+    "date": "2026-12-07T09:11:28",
+    "python": "3.11.9",
+    "params": {
+      "k": 4,
+      "seed": 20261207
+    }
+  },
+  "data": {
+    "n_points": 20,
+    "max_rel_diff_by_checkpoint": {
+      "eos_audit_shift_points.jsonl": 0.0,
+      "eos_rev5_shift_npe_points.jsonl": 0.0,
+      "eos_audit_shift_npemu_points.jsonl": 0.0,
+      "eos_rev5_shift_npemu_points.jsonl": 0.0,
+      "eos_rev6_shift_compose_points.jsonl": 0.0
+    },
+    "max_rel_diff": 0.0
+  }
+}

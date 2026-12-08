@@ -1,0 +1,95 @@
+{
+  "provenance": {
+    "script": "src/via1/eos/rev5_subsat.py",
+    "commit": "76e2a49",
+    "date": "2026-12-07T08:52:49",
+    "python": "3.11.9",
+    "params": {
+      "method": "rev4_subsat.point/boundary"
+    }
+  },
+  "data": {
+    "rev5": {
+      "tag": "rev5 dense grid",
+      "n_points": 493,
+      "n_unreliable": 246,
+      "n_near_boundary": 117,
+      "n_AB_gt_10pct": 161,
+      "max_central": {
+        "eos": "sfho",
+        "T": 1.0,
+        "n": 0.077275,
+        "dM_over_MR": 0.08802597417568503,
+        "dMhi_over_MR": 0.10028323718983555,
+        "Qloc_hi": 20.919625191711457,
+        "reliable": "False",
+        "near_boundary": "False",
+        "AB_vs_schur": 0.139245979711478
+      },
+      "max_errorbar_all": {
+        "eos": "sfho",
+        "T": 1.0,
+        "n": 0.077275,
+        "dM_over_MR": 0.08802597417568503,
+        "dMhi_over_MR": 0.10028323718983555,
+        "Qloc_hi": 20.919625191711457,
+        "reliable": "False",
+        "near_boundary": "False",
+        "AB_vs_schur": 0.139245979711478
+      },
+      "max_errorbar_reliable": {
+        "eos": "sfho",
+        "T": 1.0,
+        "n": 0.081398,
+        "dM_over_MR": 0.0851787813373427,
+        "dMhi_over_MR": 0.09236709429464972,
+        "Qloc_hi": 22.630649510954267,
+        "reliable": "True",
+        "near_boundary": "False",
+        "AB_vs_schur": 0.08439088754790203
+      },
+      "Qloc_min_errorbar_all": 20.919625191711457
+    },
+    "rev4": {
+      "tag": "rev4 grid (results/eos_rev4_micro_subsat.csv)",
+      "n_points": 126,
+      "n_unreliable": 53,
+      "n_near_boundary": 21,
+      "n_AB_gt_10pct": 36,
+      "max_central": {
+        "eos": "sfho",
+        "T": 1.0,
+        "n": 0.08,
+        "dM_over_MR": 0.08641689331178483,
+        "dMhi_over_MR": 0.09566687017812922,
+        "Qloc_hi": 21.88304204518614,
+        "reliable": "False",
+        "near_boundary": "False",
+        "AB_vs_schur": 0.10703898869600947
+      },
+      "max_errorbar_all": {
+        "eos": "sfho",
+        "T": 1.0,
+        "n": 0.08,
+        "dM_over_MR": 0.08641689331178483,
+        "dMhi_over_MR": 0.09566687017812922,
+        "Qloc_hi": 21.88304204518614,
+        "reliable": "False",
+        "near_boundary": "False",
+        "AB_vs_schur": 0.10703898869600947
+      },
+      "max_errorbar_reliable": {
+        "eos": "sfho",
+        "T": 1.0,
+        "n": 0.06727,
+        "dM_over_MR": 0.08037134184372142,
+        "dMhi_over_MR": 0.08037146346578011,
+        "Qloc_hi": 25.865130353441984,
+        "reliable": "True",
+        "near_boundary": "False",
+        "AB_vs_schur": 0.010119323234553668
+      },
+      "Qloc_min_errorbar_all": 21.88304204518614
+    }
+  }
+}

@@ -1,0 +1,11 @@
+# script: "src/via1/gw/consequences.py"
+# commit: "a05f8f4"
+# date: "2026-12-07T02:40:09"
+# python: "3.11.9"
+# params: {"noise": "white", "params": "A,f,Gamma,phi"}
+Q,rho_sigmaGamma_over_Gamma
+3,2.0000358584861964
+10,2.0000346346518585
+30,2.0000057111287957
+100,2.000000759912663
+300,2.000000506181171

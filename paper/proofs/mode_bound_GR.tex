@@ -1,0 +1,455 @@
+% Mode-level bound in general relativity.  Fragment \input into main.tex.
+\section{Mode-level bound in general relativity}\label{app:modeGR}
+
+\paragraph{Setting.}
+Static spherical background $ds^2=-e^{\nu}dt^2+e^{\lambda}dr^2+r^2d\Omega^2$, $G=c=1$,
+perfect fluid with energy density $\varepsilon$, pressure $P$, baryon density $n$.
+Perturbations $\propto e^{i\omega t}$; with this convention a passive modulus has
+$\operatorname{Im}M>0$ for $\omega>0$ and a damped mode has $\operatorname{Im}\omega>0$.
+We use the mode quality factor $Q^{-1}\equiv 2\operatorname{Im}\omega/\operatorname{Re}\omega$
+(energy lost per radian of oscillation divided by the stored energy).
+
+The bulk response of a comoving fluid element is described by a complex modulus
+$M(\omega_{\rm loc})$ relating the Lagrangian pressure change to the comoving compression,
+\begin{equation}
+\Delta P = -M(\omega_{\rm loc})\,\theta,\qquad \theta\equiv-\frac{\Delta n}{n},\qquad
+\omega_{\rm loc}=e^{-\nu/2}\omega ,
+\end{equation}
+where $\omega_{\rm loc}$ is the frequency measured by the local static (comoving at
+linear order) observer. Theorem~A gives, for any positive Debye spectrum and
+any real $\omega_{\rm loc}$,
+$M_R\le\operatorname{Re}M\le M_U$ and $0\le\operatorname{Im}M\le\Delta M/2$, with
+$\Delta M=M_U-M_R$, together with the local loss-angle bound
+$\operatorname{Im}M\le q_{\rm loc}\operatorname{Re}M$, $q_{\rm loc}=\Delta M/(2\sqrt{M_RM_U})$.
+
+\paragraph{Radial modes.}
+Let $\xi^r$ be the coordinate Lagrangian displacement and $\zeta=r^2e^{-\nu/2}\xi^r$.
+Baryon conservation together with the linearised Einstein equation
+$\delta\lambda=-8\pi re^{\lambda}(\varepsilon+P)\xi^r$ gives the exact relation
+\begin{equation}
+\theta = e^{\nu/2}r^{-2}\,\zeta' . \label{eq:thetaGR}
+\end{equation}
+Chandrasekhar's pulsation equation~\cite{Chandrasekhar:1964zz} with $\gamma P\to M$ is the
+Euler--Lagrange equation of
+\begin{align}
+\omega^2\!\int_0^R\! W|\zeta|^2dr &= \int_0^R\!\big[\Pi_M|\zeta'|^2+\mathcal{G}|\zeta|^2\big]dr,
+\label{eq:chandra}\\
+W&=e^{(3\lambda+\nu)/2}(\varepsilon+P)\,r^{-2},\nonumber\\
+\Pi_M&=e^{(\lambda+3\nu)/2}M\,r^{-2},\nonumber\\
+\mathcal{G}&=\frac{e^{(\lambda+3\nu)/2}}{r^{2}}\Big[\frac{4P'}{r}-\frac{P'^2}{\varepsilon+P}\nonumber\\
+&\qquad\qquad+8\pi e^{\lambda}P(\varepsilon+P)\Big].\nonumber
+\end{align}
+Only $\Pi_M$ depends on the microphysical modulus; $W$ and $\mathcal{G}$ are fixed by the
+background. With complex $M$ the operator is no longer self-adjoint, but multiplying the
+pulsation equation by $\bar\zeta$ and integrating by parts (the boundary terms vanish:
+$\zeta\propto r^3$ at the centre, $\Pi_M\to0$ with $\Delta P=0$ at the surface) gives the
+\emph{exact} identity for the dissipative eigenpair $(\omega,\zeta)$:
+\begin{equation}
+\omega^2 K = \int_0^R\Pi_M|\zeta'|^2dr + \int_0^R\mathcal{G}|\zeta|^2dr,
+\end{equation}
+with $K=\int_0^R W|\zeta|^2dr>0$.
+Using \eqref{eq:thetaGR}, $e^{(\lambda+3\nu)/2}r^{-2}|\zeta'|^2 = e^{(\lambda+\nu)/2}r^2|\theta|^2$, so
+\begin{equation}
+\operatorname{Im}(\omega^2)\,K=\int_0^R e^{\nu/2}\,\operatorname{Im}M\,|\theta|^2\,e^{\lambda/2}r^2dr .
+\label{eq:exactIm}
+\end{equation}
+The right-hand side is (proportional to) the rate of dissipation measured at infinity:
+$e^{\lambda/2}r^2dr\,d\Omega$ is the proper volume, $\operatorname{Im}M|\theta|^2$ the
+local dissipation per local radian, and $e^{\nu/2}$ the redshift. Likewise
+$W|\zeta|^2 = e^{(3\lambda-\nu)/2}(\varepsilon+P)r^2|\xi^r|^2$ is the redshifted kinetic
+energy density in proper volume, so $\omega^2K$ is twice the mode energy at infinity
+(up to the common factor $4\pi$).
+
+\paragraph{Bound with the dissipative eigenfunction (rigorous).}
+Write $\epsilon=\operatorname{Im}\omega/\operatorname{Re}\omega\in[0,1)$. Two elementary facts make the bound uniform.
+(a) $Q^{-1}\equiv2\epsilon\le2\epsilon/(1-\epsilon^2)=\operatorname{Im}(\omega^2)/\operatorname{Re}(\omega^2)$, exactly.
+(b) For one Debye channel at complex frequency $\omega=\omega_r(1+i\epsilon)$ (and $\omega_{\rm loc}=e^{-\nu/2}\omega$ has the
+same $\epsilon$), $\sup_{\tau>0}\operatorname{Im}[z/(1+z)]=1/[2(\sqrt{1+\epsilon^2}-\epsilon)]$ with $z=i\omega_{\rm loc}\tau$.
+Since $M-M_R$ is linear in the positive spectral measure, $\operatorname{Im}M\le c(\epsilon)\,\Delta M/2$ with
+$c(\epsilon)=1/(\sqrt{1+\epsilon^2}-\epsilon)=1+\epsilon+O(\epsilon^2)$.
+Define the relaxation-strength integral
+\begin{equation}
+D_\theta=\int_0^R e^{(\lambda+\nu)/2}\,\Delta M\,|\theta|^2\,r^2dr ,
+\end{equation}
+and note $K=\int_0^R e^{(3\lambda-\nu)/2}(\varepsilon+P)|\xi^r|^2r^2dr$. Inserting (a) and (b) into \eqref{eq:exactIm}:
+\begin{equation}
+\boxed{\;Q^{-1}_{\rm mode}\le\frac{\operatorname{Im}\omega^2}{\operatorname{Re}\omega^2}\le
+\frac{c(\epsilon)}{2}\,\frac{D_\theta}{\operatorname{Re}(\omega^2)\,K}\;}
+\label{eq:modeboundGR}
+\end{equation}
+with $\theta,\xi^r$ the dissipative (complex) eigenfunction in $D_\theta$ and $K$. This is an exact a-posteriori bound, valid on the
+stable branch for every Debye spectrum, every relaxation time and every damping rate. It reduces to the
+Newtonian Statement~C when $\nu,\lambda\to0$, $\varepsilon+P\to\rho$ and $\epsilon\to0$.
+Inserting instead the loss-angle bound gives the leading-order form
+$Q^{-1}\lesssim\max_r q_{\rm loc}\times F_c$, with compressional fraction
+$F_c=\int e^{(\lambda+\nu)/2}\operatorname{Re}M|\theta|^2r^2dr/(\operatorname{Re}\omega^2K)$.
+
+The sign of $\mathcal{G}$ was checked numerically. With the eigenfunctions of the validated radial
+solver, $\omega^2K-\int\Pi_M|\zeta'|^2=\int\mathcal{G}|\zeta|^2$ holds to $10^{-6}$ for the F and H1 modes of
+the benchmark polytrope, and to $5\times10^{-5}$ (real part) and $2\times10^{-6}$ (imaginary part, complex
+Debye modulus) for the F and H1 modes of the tabulated EoSs below.
+
+\emph{Surface term.} The identity drops $[\bar\zeta\,\Pi_M\zeta']_{r=R}=-e^{(\lambda+\nu)/2}R^2\,\bar\xi^r\Delta P|_R$.
+For the cold tables (SLy4, DD2, FSU2, NL3, SLy4$_{L=106}$; crust included; table surface
+$P_{\rm surf}\simeq10^{-12}$~MeV\,fm$^{-3}$; $1.4\,M_\odot$ and $0.99\,M_{\max}$; F and H1) its modulus is
+$\le4\times10^{-13}$ of $|\omega^2|K$, and the same term evaluated at the layer where $P=10^2P_{\rm surf}$
+(at most 8~m below the surface) is $\le9\times10^{-8}$ of it. Moving the surface cut to
+$10^4P_{\rm surf}$ ($10^8P_{\rm surf}$) changes the frequencies by $\le10^{-5}$ ($3\times10^{-3}$)
+(see Data availability).
+
+\paragraph{Eigenfunction-free bound (radial, leading order in the damping).}
+Let $Y=\int e^{(\lambda+\nu)/2}\operatorname{Re}M|\theta|^2r^2dr$ and $G_*=\sup_r\max(0,-\mathcal{G}/W)$, a background
+quantity. The real part of the exact identity gives $\operatorname{Re}(\omega^2)K=Y+\int\mathcal{G}|\zeta|^2\ge Y-G_*K$.
+At real frequency, $\operatorname{Re}M\ge M_R$ pointwise and the Rayleigh quotient gives
+$\operatorname{Re}(\omega^2)\ge\omega_{R,0}^2$. With $\operatorname{Im}M\le q_{\rm loc}\operatorname{Re}M$ (Theorem~A):
+\begin{equation}
+\frac{\operatorname{Im}(\omega^2)}{\operatorname{Re}(\omega^2)}\le q_{\max}\Big(1+\frac{G_*}{\omega_{R,0}^2}\Big),
+\qquad q_{\max}=\max_r\frac{\Delta M}{2\sqrt{M_RM_U}} .
+\label{eq:rigorous}
+\end{equation}
+It loosens as $1/\omega_{R,0}^2$ toward the turning point.
+\emph{Status.} The derivation uses exactly two pointwise inputs, $\operatorname{Re}M(\omega_{\rm loc})\ge M_R$ and
+$\operatorname{Im}M(\omega_{\rm loc})\le q_{\rm loc}\operatorname{Re}M(\omega_{\rm loc})$, evaluated at the eigenfrequency.
+Whenever both hold there, \eqref{eq:rigorous} is exact. Both hold for real $\omega$, so \eqref{eq:rigorous} is a theorem
+for the damping rate at first order in $\epsilon$, i.e.\ in the limit $\epsilon\to0$. At the complex eigenfrequency
+$\omega=\omega_r(1+i\epsilon)$ each input can fail by a relative amount $O(\epsilon)$; for a Debye channel with
+$\omega\tau\ll1$, for example, $\operatorname{Re}M-M_R\simeq-\epsilon\,\omega_{\rm loc}\tau\,\Delta M<0$. We have not derived
+the analogue of $c(\epsilon)$ for this bound. For finite $\epsilon$, \eqref{eq:rigorous} therefore holds only up to a factor
+$1+O(\epsilon)$ that we have not bounded, and it is not a theorem. The rigorous all-$\epsilon$ statement is
+\eqref{eq:modeboundGR}. The eigenfunction-free bound \eqref{eq:rigorous} is looser than the equilibrium-eigenfunction
+(survey) estimate below by factors $1.4$--$21$ over the 18 realistic radial modes of the dissipative test, and $1.3$--$67$
+along the survey sequences ($1.2\,M_\odot\le M\le0.97\,M_{\max}$; Sec.~\ref{sec:modes}).
+$G_*/\omega_{R,0}^2=6.4$ for the benchmark polytrope and 1--40 along the EoS sequences; $G_*$ is set by the
+central region.
+
+\paragraph{Practical estimate.}
+For surveys we evaluate \eqref{eq:modeboundGR} at $\epsilon=0$ (so $c=1$) with the real eigenfunction
+$(\omega_R,\xi_R,\theta_R)$ of the \emph{equilibrium} ($M_R$) problem, i.e.\ we replace $\operatorname{Re}\omega^2\to\omega_R^2$
+and $(\theta,\xi^r)\to(\theta_R,\xi_R)$ in $D_\theta$ and $K$:
+\begin{equation}
+Q^{-1}\simeq B_R\equiv\frac{D_{\theta_R}}{2\,\omega_R^2K_R}
+\le\max_r\!\Big(q_{\rm loc}\sqrt{M_U/M_R}\Big)\,F_c ,
+\label{eq:practical}
+\end{equation}
+with the compressional fraction $F_c=\int_0^R e^{(\lambda+\nu)/2}M_R\theta_R^2r^2dr/(\omega_R^2K_R)$; the last step uses
+$\Delta M/2=q_{\rm loc}\sqrt{M_RM_U}$. This is an estimate, not a theorem.
+
+\emph{Numerical status} ($\Gamma=2$ polytrope with constant $\Delta M/M_R\in\{0.01,0.05,0.3,1\}$, one and two Debye
+channels, $\omega\tau\in[0.02,50]$; see Data availability):
+\begin{itemize}
+\item The exact identity \eqref{eq:exactIm} holds to $2\times10^{-6}$ (imaginary part); the real-part identity holds
+to $\sim2\times10^{-6}$.
+\item The rigorous bound \eqref{eq:modeboundGR} holds in every case, including $\Delta M/M_R=1$; the largest ratio
+is $0.994$. Without the factor $c(\epsilon)$ the dissipative-eigenfunction form is exceeded by $1.007$ ($\Delta M/M_R=0.01$),
+$1.016$ ($0.05$), $1.20$ ($0.3$) and $1.38$ ($1$).
+\item The eigenfunction-free bound \eqref{eq:rigorous} holds for $\Delta M/M_R\le0.3$ (largest ratio $0.69$). At
+$\Delta M/M_R=1$ it is exceeded by $\operatorname{Im}\omega^2/\operatorname{Re}\omega^2$ by a factor $2.2$; $Q^{-1}$ itself
+stays below it (ratio $0.64$).
+\item The equilibrium-eigenfunction estimate holds in all radial cases (ratio $\le0.98$). The
+\emph{frozen}-eigenfunction estimate does not: it is exceeded already at $\Delta M/M_R=0.01$ (ratio $1.035$).
+\end{itemize}
+
+\emph{Realistic profiles.} The same tracker was run with the
+cold $\beta$-equilibrium profiles $M_R(r)$, $\Delta M(r)$ of SLy4, NL3 and FSU2 ($\Delta M=0$ in the crust; the effect of crustal relaxation on the survey estimate is given in
+Appendix~\ref{sec:Smodes}), at
+$1.4\,M_\odot$, $0.99\,M_{\max}$ and $0.998\,M_{\max}$, for the F and H1 modes, one Debye channel and 17 values of
+$\omega\tau\in[0.02,50]$ (306 tracked roots). Each root carries three checks: the shooting residual (at most
+$2\times10^{-16}$, also after every continuation step), the $K$-weighted overlap of consecutive eigenfunctions along the
+continuation (at least $0.99984$), and the node count of $\operatorname{Re}\xi$, which equals that of the frozen mode in
+every case. No root was flagged. The identity \eqref{eq:exactIm} holds to $5\times10^{-5}$. The largest damping is
+$Q^{-1}=0.23$ (FSU2, $0.998\,M_{\max}$, F); at $1.4\,M_\odot$ it is $0.12$ (FSU2, F). Against the three bounds:
+\begin{itemize}
+\item the rigorous bound \eqref{eq:modeboundGR} with $c(\epsilon)$ holds everywhere (largest ratio $0.994$);
+\item the equilibrium-eigenfunction estimate holds everywhere (largest ratio $0.980$);
+\item the eigenfunction-free bound \eqref{eq:rigorous} holds everywhere (largest ratio $0.65$, NL3 at $1.4\,M_\odot$, F).
+At $0.99$ and $0.998\,M_{\max}$ it exceeds the measured damping of the F mode by factors 6--21.
+\end{itemize}
+The realistic test is therefore no weaker than the constant-$\Delta M/M_R$ one. The rigorous statement is still
+\eqref{eq:modeboundGR}; the other two forms remain estimates validated on these cases.
+
+\emph{Branch bookkeeping.} Along the nine cold sequences the radial
+eigenvalues are now found in $\sigma=\omega^2$ (negative values allowed) and labelled by the node count of $\xi$; every
+stable-branch F mode is node-free. Rows with $n_c>n_c(M_{\max})$ are flagged ``unstable'' (65 of 198) and excluded from
+the survey. The turning-point theorem is verified: $\omega^2_{F,R}$ vanishes at a central density within $3\times10^{-4}$
+(relative) of the maximum-mass density, and at a mass within $4\times10^{-8}$ of $M_{\max}$, for all nine EoSs.
+
+\paragraph{Further caveats.}
+(i) $F_c$ is not bounded by one: $\mathcal{G}$ can be negative, and $F_c\to\infty$ as
+$\operatorname{Re}\omega^2\to0$ at the turning point. All mode ceilings loosen as $1/\omega^2$ there.
+(ii) The bound \eqref{eq:modeboundGR} uses only $\Delta M$, so the gravitational redshift of the local frequency does
+not enter it. The redshift does matter for the loss-angle forms, because $\omega_{\rm loc}\tau$ varies across the star.
+(iii) Hypotheses: the bulk response of every element is in the Stieltjes (Debye) class with relaxation strength
+$\Delta M$; the perturbation is adiabatic at linear order ($\Delta\varepsilon=(\varepsilon+P)\Delta n/n$); $M\to0$ at the
+surface; and the star is on the stable branch.
+
+\paragraph{Non-radial modes, relativistic Cowling approximation.}
+With $\delta g_{\mu\nu}=0$, $\xi^A=V r^{-2}\nabla^AY_{lm}$, the perturbation equations are
+$\delta P=\omega^2e^{-\nu}(\varepsilon+P)V$,
+$\theta=r^{-2}(r^2\xi^r)'+\tfrac12\lambda'\xi^r-l(l+1)Vr^{-2}$, $\Delta P=-M\theta$,
+$\delta P'=\omega^2e^{\lambda-\nu}(\varepsilon+P)\xi^r-\tfrac12\nu'(\delta\varepsilon+\delta P)$.
+By analogy we use the energy weights
+$K=\int(\varepsilon+P)e^{(\lambda-\nu)/2}[e^{\lambda}|\xi^r|^2+l(l+1)|V|^2r^{-2}]r^2dr$ and
+the dissipation integral of \eqref{eq:exactIm}. The Cowling approximation is not
+energy-conserving in GR, so the identity \eqref{eq:exactIm} is not exact here. It is kept only as a
+comparison for the full-GR treatment below, which supersedes it.
+
+\paragraph{Non-radial modes in full general relativity.}
+\emph{Equations.} We solve the polar perturbation equations of Lindblom and Detweiler~\cite{Lindblom:1983ps}, in the
+form of Detweiler and Lindblom~\cite{Detweiler:1985zz}, with $\gamma P\to M$. In the gauge used there, the metric functions
+are $(H_0,H_1,K)$, the fluid displacement is $\xi^r=r^{l-1}e^{-\lambda/2}W$ and $\xi_A=-r^lV\partial_AY_{lm}$, and the
+Lagrangian pressure perturbation is $\Delta P=-r^le^{-\nu/2}X$. Four first-order equations for $(H_1,K,W,X)$ and two
+algebraic relations for $H_0$ and $V$ follow. The comoving compression including the metric perturbation is exactly
+\begin{equation}
+\theta=-\frac{\Delta n}{n}=\frac{r^le^{-\nu/2}X}{M}\,Y_{lm}.
+\end{equation}
+We impose regularity at the centre and $X(R)=0$, and match to the exterior Zerilli function with the outgoing-wave
+(quasi-normal-mode) condition. The interior equations, the algebraic relations and the metric-to-Zerilli map agree
+term by term with their reproduction in Pradhan et al.~\cite{Pradhan:2022vdf}, after the sign
+change $(H_0,K,H_1)\to-(H_0,K,H_1)$ of their metric convention. The map was also checked against direct integration of
+the vacuum equations (agreement $10^{-7}$; see Data availability).
+
+\emph{Validation.} For the $\Gamma=2$, $K=100$,
+$\rho_c=1.28\times10^{-3}$ polytrope ($M=1.400\,M_\odot$) we obtain the $l=2$ f-mode at $f=1.5783$~kHz with damping
+time $\tau=0.2933$~s. Doubling the interior grid or the exterior resolution, or changing the matching radius or the number
+of asymptotic terms, changes $f$ by $\le2\times10^{-5}$ and $\tau$ by $\le2\times10^{-4}$ (relative).
+Published linear-theory values for the same star are $f=1.579$~kHz and $\tau=298$~ms, as quoted by Rosofsky et al.~\cite{Rosofsky:2018vyg}. A one-dimensional perturbative time-domain fit gives $1583.7$~Hz and $0.268$~s
+(Baiotti et al.~\cite{Baiotti:2008nf}). Our frequency agrees with both to $0.05\%$ and $0.35\%$.
+Our damping time is $1.6\%$ below the first value and $9\%$ above the second; the latter comes from a time-domain fit.
+The relativistic Cowling value for the same star is $1.883$~kHz. Along all 45 realistic stars of the survey below (Table~\ref{tab:fullgr} and the stress test), $M\omega$
+reproduces the $l=2$ relation $M\omega(\Lambda)$ of Chan et al.~\cite{Chan:2014kua} (their Eq.~3.5 and Table~I) to
+$\le0.24\%$, with $\Lambda$ computed from the same TOV profiles. The older density fit of Ref.~\cite{Andersson:1997rn} lies
+4--17\% above our frequencies.
+
+\emph{Energy normalisation.} For a slowly damped mode, the viscous power measured at infinity is
+$\mathcal{P}=\tfrac{\omega}{2}\int e^{(\lambda+\nu)/2}\operatorname{Im}M|\theta|^2r^2dr$ (per unit $\int|Y_{lm}|^2d\Omega$),
+and $Q^{-1}_{\rm visc}=\mathcal{P}/(\omega E)$, with $E$ the pulsation energy at infinity. In the radial case
+$E=\tfrac12\omega^2K$ exactly. In full GR, the fluid kinetic energy at infinity,
+\begin{equation}
+E_{\rm fl}=\tfrac12\operatorname{Re}(\omega^2)K_{\rm fl},
+\end{equation}
+\begin{multline}
+K_{\rm fl}=\int_0^R(\varepsilon+P)e^{(\lambda-\nu)/2}\big[e^{\lambda}|\xi^r|^2\\
++l(l+1)r^{-2}|r^lV|^2\big]r^2dr ,
+\end{multline}
+is not the whole pulsation energy: the metric perturbation also carries energy. We do not evaluate the canonical
+energy~\cite{Friedman:1978wla} or the Detweiler--Ipser pulsation energy~\cite{Detweiler:1973zza} in closed form for the
+quasi-normal mode. Instead we define the normaliser $N_{\rm GR}$ through exact first-order perturbation theory, and we
+identify it with the QNM generalised norm and with the pulsation energy below. For any modulus perturbation,
+$\delta(\omega^2)N_{\rm GR}=\int e^{(\lambda+\nu)/2}\delta M\,\theta^2r^2dr+O(\delta M^2)$, and we measure $N_{\rm GR}$
+numerically. Write $N_{\rm GR}=K_{\rm fl}/R_E$. Imaginary perturbations $\delta M=i\,0.02\,M_Rg_k(r)$, with Gaussian bumps of
+width $0.05R$ centred at $r/R=0.15,\dots,0.95$ and a uniform one, give the same $R_E$ to $2\times10^{-4}$ for the
+polytrope and for SLy4$_{L=106}$ at $1.4\,M_\odot$. This position
+independence confirms the dissipation weight $e^{(\lambda+\nu)/2}|\theta|^2r^2$, the same as in the radial identity
+\eqref{eq:exactIm}; only the normaliser differs. $R_E$ tends to one in the weak-field limit: $R_E=1.004$, $1.020$, $1.070$
+and $1.154$ at compactness $C=0.004$, $0.019$, $0.065$ and $0.146$ (polytropes), so $R_E-1\simeq1.07\,C$. Along the
+realistic sequences $R_E=1.16$--$1.33$. Redshift-weighted variants of $K_{\rm fl}$ do not reproduce $R_E$, so we use
+the measured value. The full-GR f-mode estimate is
+\begin{align}
+Q^{-1}_{\rm visc}&\lesssim\frac{R_E\,D_\theta}{2\operatorname{Re}(\omega^2)K_{\rm fl}},
+\label{eq:fullGRest}\\
+F_c&=\frac{R_E\,Y_R}{\operatorname{Re}(\omega^2)K_{\rm fl}},\quad
+Y_R=\int_0^R e^{(\lambda+\nu)/2}M_R|\theta|^2r^2dr,\nonumber
+\end{align}
+evaluated with the equilibrium ($M_R$) eigenfunction. It is exact to first order in $\Delta M$. It is \emph{not} a theorem:
+no exact all-order identity analogous to \eqref{eq:exactIm} was derived for the polar problem. Gravitational-wave damping
+is separate and additive at this order.
+
+\emph{Relation to the QNM generalised norm.} For open systems the first-order shift of a quasi-normal frequency is
+not given by a Hermitian expectation value. It is a ratio of two \emph{bilinear}, unconjugated forms: a generalised matrix
+element and a generalised norm $\langle\psi,\psi\rangle$. The norm involves $\psi^2$ rather than $|\psi|^2$, is in general
+complex, and includes a surface term that regularises the exterior, outgoing part of the mode. This is the result of Leung
+et al.\ for wave equations with a potential~\cite{Leung:1997was,Leung:1999iq}. In their notation
+$\omega_1=\langle\phi_0|V_1|\phi_0\rangle/(2\omega_0\langle\phi_0|\phi_0\rangle)$. The formalism is reviewed in
+Ref.~\cite{Ching:1998mxl}, and it has been applied to the QNMs of neutron stars~\cite{Tsui:2005hb}. Our definition of
+$N_{\rm GR}$ has exactly this structure. The generalised matrix element is $\int e^{(\lambda+\nu)/2}\delta M\,\theta^2r^2dr$,
+and $N_{\rm GR}$ is the generalised norm in that normalisation. We do not write the norm as an explicit interior-plus-exterior
+integral. Instead we test its two defining properties numerically, with symmetric perturbations
+$\delta M=\pm s\,10^{-3}M_Rg_k$, $s\in\{1,i\}$.
+(i) \emph{Bilinearity.} Real and imaginary perturbations, at every bump position, give the same complex
+$N_{\rm GR}$, to $\le4\times10^{-5}$ for $C\ge0.065$ and $7\times10^{-4}$ at $C=0.019$. The phase of $N_{\rm GR}$ is
+$\arg N_{\rm GR}\simeq-(5$--$6.6)\operatorname{Im}\omega/\operatorname{Re}\omega$, i.e.\ $-2\times10^{-5}$ to $-3.4\times10^{-3}$. The
+operational $R_E$, built from $|\theta|^2$ and the conjugated $K_{\rm fl}$, equals $K_{\rm fl}/\operatorname{Re}N_{\rm GR}$
+to $\le10^{-4}$. The difference between the bilinear and the Hermitian forms is therefore an $O(\operatorname{Im}\omega/\operatorname{Re}\omega)$
+correction, as expected.
+(ii) \emph{Energy.} If $E=\tfrac12\operatorname{Re}(\omega^2)N_{\rm GR}$ is the pulsation energy at infinity, energy balance
+for the gravitational-wave damping alone reads $\operatorname{Im}\omega\,\operatorname{Re}(\omega^2)N_{\rm GR}=\mathcal{P}_{\rm GW}$.
+This is the conservation law of the Detweiler--Ipser variational principle, $dE/dt=-\mathcal{P}_{\rm GW}$, as summarised in
+Ref.~\cite{Kokkotas:1999bd}. We evaluate $\mathcal{P}_{\rm GW}$ with the Martel--Poisson flux
+$dE/du=(64\pi)^{-1}(l-1)l(l+1)(l+2)\langle|\partial_u\Psi_{\rm even}|^2\rangle$, using their Zerilli--Moncrief function
+$\Psi_{\rm even}$~\cite{Martel:2005ir}, reconstructed from $(H_0,H_1,K)$ in the Regge--Wheeler gauge. It equals $-Z$, our
+exterior Zerilli function, to $10^{-14}$ at all exterior radii. The resulting $N_{\rm flux}$ uses only the outgoing
+radiation and the measured $\operatorname{Im}\omega$; it does not use the response to a modulus perturbation. For eight stars
+(four $\Gamma=2$ polytropes with $C=0.019$--$0.21$, SLy4 at $1.4$ and $2.0\,M_\odot$, SLy4$_{L=106}$ at $1.4\,M_\odot$, NL3 at
+$2.0\,M_\odot$; $C\le0.28$), $K_{\rm fl}/N_{\rm flux}$ agrees with the response-based $R_E$ to $\le1\times10^{-4}$
+($R_E=1.020$--$1.312$). Hence $N_{\rm GR}$ is the regularised bilinear QNM norm and also the pulsation energy normaliser.
+The viscous and the gravitational-wave damping are normalised by the same energy, as additivity requires.
+
+\emph{Bias when viscous and gravitational damping are comparable.} The f-mode has
+$\operatorname{Im}\omega_{\rm GW}/\operatorname{Re}\omega\simeq4\times10^{-6}$--$5\times10^{-4}$, so the perturbations used to measure
+$R_E$ test it with viscous damping comparable to, or below, the gravitational damping. We scanned imaginary perturbations
+$\delta M=i\eta M_Rg$ (uniform $g$, and a bump at $r/R=0.75$) over $\eta=10^{-5}$--$1$, with continuation in $\eta$, so that
+$\Gamma_{\rm visc}/\Gamma_{\rm GW}$ spans $10^{-4}$ to $2\times10^3$ ($C=0.019$ polytrope), $2\times10^{-4}$ to $28$
+($C=0.15$--$0.21$; polytropes and SLy4$_{L=106}$ at $1.4\,M_\odot$), and $3\times10^{-6}$ to $0.45$ (SLy4 at $2.0\,M_\odot$,
+$C=0.28$). We find:
+\begin{itemize}
+\item The exact relation with the dissipative eigenfunction,
+$\operatorname{Im}(\omega^2-\omega_0^2)\,K_{\rm fl}/R_E=\int e^{(\lambda+\nu)/2}\operatorname{Im}M|\theta|^2r^2dr$, holds with the
+$\eta\to0$ value of $R_E$ to $\le3\times10^{-5}$ for $\eta\le0.01$, $\le1\times10^{-4}$ for $\eta\le0.03$ and
+$\le6\times10^{-4}$ for $\eta\le0.1$, in all ten star--bump cases. The deviation grows smoothly, at most as $\eta^2$, and at
+$\eta=1$ it reaches $1\times10^{-3}$ to $2.4\times10^{-2}$.
+\item There is no feature at $\Gamma_{\rm visc}\simeq\Gamma_{\rm GW}$, and the deviation is not controlled by
+$\Gamma_{\rm visc}/\Gamma_{\rm GW}$. At $\eta=1$ it is smallest, $1\times10^{-3}$, in the weak-field star, where
+$\Gamma_{\rm visc}/\Gamma_{\rm GW}=2\times10^3$. It is $5\times10^{-3}$ in SLy4 at $2.0\,M_\odot$, where viscous damping never
+exceeds half of the gravitational damping. It is therefore a second-order effect of $\delta M$ on the mode, not a cross-talk
+between the two damping channels.
+\item The first-order (equilibrium-eigenfunction) estimate is linear in $\eta$ to $\le9\times10^{-4}$ for $\eta\le0.03$.
+The deviation, $\simeq-(0.3$--$0.5)\eta^2$ at $\eta=1$, is the second-order response to $\delta M$. It is not a damping bias.
+\end{itemize}
+With the full Debye modulus, $\Delta M/M_R=0.003$--$0.3$ and $\omega\tau\in\{0.3,1,3\}$, the viscous part is isolated by
+the real-modulus companion problem. There $\Gamma_{\rm visc}/\Gamma_{\rm GW}=0.02$--$5$ ($C\ge0.15$) and up to $370$ ($C=0.019$). The
+dissipative-eigenfunction relation holds with the $M_R$-star value of $R_E$ to $\le1.1\times10^{-2}$. The largest deviation
+occurs at $\Delta M/M_R=0.3$, $\omega\tau=3$, $C=0.21$. For $\Delta M/M_R\le0.03$ the relation holds to $\le1.4\times10^{-3}$.
+The first-order form, with the companion eigenfunction, holds to $\le9.4\times10^{-3}$.
+These deviations are linear in $\Delta M$, and they come from the background, not from the damping: $\operatorname{Re}M\ne M_R$
+changes the star, and therefore its $R_E$. Remeasuring $R_E$ on the frozen companion background ($M=\operatorname{Re}M$, with
+$\omega\tau=1$, $\Delta M/M_R=0.1$ and $0.3$, $C=0.146$ and $0.21$) reduces them to $\le6\times10^{-4}$. This is the same size as in
+the $\eta$ scan at the corresponding $\operatorname{Im}M/M_R\le\Delta M/(2M_R)=0.15$.
+For the realistic stars of Table~\ref{tab:fullgr}, $\operatorname{Im}M/M_R\le\Delta M/(2M_R)\lesssim0.1$, i.e.\
+$\eta\lesssim0.1$. The bias of $R_E$ is then $\le6\times10^{-4}$, whatever $\Gamma_{\rm visc}/\Gamma_{\rm GW}$. The background shift from $\operatorname{Re}M$ changes $R_E$ at
+first order in $\Delta M$, so it enters Eq.~\eqref{eq:fullGRest} only at second order. That equation claims first-order
+accuracy only.
+
+\emph{Dissipative full-GR test.} We solved the complex
+quasi-normal-mode problem with one Debye channel, $\omega\tau\in[0.05,20]$ (9 values), tracked by continuation from the
+frozen mode. Two stars were used: the polytrope with constant $\Delta M/M_R=0.3$, and SLy4$_{L=106}$ at $1.4\,M_\odot$
+with its realistic profile. The viscous part is isolated as
+$Q^{-1}_{\rm visc}=2[\operatorname{Im}\omega(M)-\operatorname{Im}\omega(\operatorname{Re}M)]/\operatorname{Re}\omega$.
+The companion problem with the real modulus $\operatorname{Re}M$ carries the same gravitational-wave damping to first
+order. With the dissipative eigenfunction, the relation
+$\operatorname{Im}(\omega^2-\omega^2_{\operatorname{Re}M})N_{\rm GR}=\int e^{(\lambda+\nu)/2}\operatorname{Im}M|\theta|^2r^2dr$
+holds to $0.6\%$ (polytrope) and $0.13\%$ (SLy4$_{L=106}$). The estimate \eqref{eq:fullGRest} holds in every case,
+with largest ratios $0.77$ and $0.84$. Its dissipative-eigenfunction form with the factor $c(\epsilon)$ also holds, with
+largest ratios $0.974$ and $0.969$. Without the factor $R_E$, i.e.\ with $E_{\rm fl}$ as the energy, the estimate would
+still hold, but only narrowly (largest ratios $0.89$ and $0.987$).
+
+\emph{Survey and Cowling bias} (Table~\ref{tab:fullgr}). We computed cold $\beta$-equilibrium stars at
+$1.4$, $1.6$, $1.8$, $2.0\,M_\odot$ (below $0.99\,M_{\max}$) and at $0.99\,M_{\max}$ for the physically consistent
+EoSs SLy4, DD2, FSU2 and NL3 (the stiffest symmetry energies of our set, $L=113$ and $118$~MeV, are FSU2 and NL3), and
+for the CompOSE tables SFH(SFHo) and HS(DD2). On the 30 physical stars with a Cowling f-mode, the relativistic Cowling
+approximation, with the same modulus, gives:
+\begin{itemize}
+\item $\omega^2$ too high by factors $1.28$--$1.62$;
+\item $F_c$ too high by factors $4.5$--$30$;
+\item the f-mode ceiling too high by factors $4.8$--$26$.
+\end{itemize}
+The Cowling estimates of the f-mode $Q_{\min}$ used in the main text are therefore conservative, not optimistic.
+In full GR the f-mode is nearly incompressible: $F_c\le5.4\times10^{-3}$ and $Q_{\min}\ge2.8\times10^3$ for every
+physical star (FSU2 at $1.4\,M_\odot$). The stress test SLy4$_{L=106}$ (symmetry energy negative below $0.042$~fm$^{-3}$),
+computed in the same way, gives $F_c\le1.04\times10^{-2}$ and $Q_{\min}\ge1.6\times10^3$ (at $1.4\,M_\odot$), with Cowling
+factors $1.48$--$1.97$ ($\omega^2$), $3.1$--$11$ ($F_c$) and $2.2$--$11$ (ceiling); see Data availability.
+
+\emph{Crust--core glue.} All analytic EoSs use the SLy crust of Read et al.~\cite{Read:2008iy}, glued where
+$P_{\rm core}(n)=P_{\rm crust}(n)$ in $0.03\le n\le0.10$~fm$^{-3}$. The equilibrium modulus $M_R$ of the glued tables then
+differs from the background $(\varepsilon+P)dP/d\varepsilon$ by up to $50\%$ (physical set; a factor $4.6$ for
+SLy4$_{L=106}$) in the gap between the last crust and the first core table points. Layers where the two differ by more
+than $10\%$ carry $\le1.9\%$ of the dissipation integral (physical set; $6.3\%$ for SLy4$_{L=106}$). The mismatch biases
+$\Lambda$ unless the background sound speed is used, which we do. To measure the glue artifact directly we recomputed
+SFHo and DD2 with the crust of the same model: the CompOSE matter (nuclei and nucleons in statistical equilibrium) is
+kept down to $n=0.025$~fm$^{-3}$, and joined to the SLy crust at $0.0125$~fm$^{-3}$ by a thermodynamically consistent
+bridge ($\ln P$ linear in $\ln n$, $d\varepsilon/dn=(\varepsilon+P)/n$, $\Delta M=0$; residual energy-density mismatch
+$\le0.31\%$). Below $0.0125$~fm$^{-3}$ the crust is still SLy; the whole layer $n<0.025$~fm$^{-3}$ (bridge and SLy crust)
+holds $\le0.34\%$ of the proper mass and $\le1.0\%$ of the compression integral $Y_R$. Glued versus unified (rows g and u of Table~\ref{tab:fullgr}), the f-mode frequency changes
+by $\le7\times10^{-5}$, $F_c$ by $\le1.3\%$, and $Q_{\min}$ by $\le2.1\%$; the layer $0.025\le n<n_{\rm glue}$ carries
+$\le1.6\%$ of $Y_R$ and $\le3.9\%$ of the dissipation integral. The glue therefore does not affect the f-mode ceiling at
+the precision quoted. The two crust treatments do differ for the relativistic Cowling problem: with the unified tables
+the outward Cowling integration finds no f-mode root in the scanned range; at $1.4\,M_\odot$ the only root lies at
+$2.42$~kHz (HS(DD2)) or $2.69$~kHz (SFHo), with an eigenfunction concentrated in the outer layers and $F_c\simeq6$. We did not pursue this further, because the Cowling problem is
+superseded by the full-GR one, where the f-mode is found unambiguously in both treatments. Comparing DD2 (our RMF
+implementation, $npe\mu$, uniform matter) with HS(DD2) ($npe$, CompOSE), both glued, $F_c$ agrees to $1\%$ at
+$1.4\,M_\odot$ and $4\%$ at $0.99\,M_{\max}$, while $Q_{\min}$ differs by a factor $1.8$--$2.0$ because the muon-free
+HS(DD2) table has a smaller $\Delta M$.
+
+\emph{Rotation.} Table~\ref{tab:fullgr} is for non-rotating stars. We computed the rotational change of $F_c$ for
+uniform rotation in the relativistic Cowling approximation on the spherical background, keeping all terms linear in
+$\Omega$ and in the Hartle frame-dragging rate $\omega(r)$ (Coriolis terms, with $\varpi=\Omega-\omega$, and the two
+terms from $\delta u^t$), and neglecting $O(\Omega^2)$ terms (centrifugal deformation). The dependence on the mode
+frequency is kept exactly: the polar ($l=2,4,6$) and axial ($l=3,5,7$) components of the $m=\pm2$ mode are solved as a
+nonlinear eigenproblem in the frame corotating with the fluid, and $F_c=Y_R/(\omega_c^2K_{\rm fl})$ is evaluated with
+the non-rotating definitions (all components). The non-rotating Cowling values are recovered to $3\times10^{-8}$; the
+results change by $\le0.5\%$ between one and four polar harmonics and by $\le0.02\%$ when the radial grid is doubled.
+For two test stars the first-order comoving shift is $|d(\omega_c/\omega_0)/dx|=0.31$--$0.34$ ($x=\Omega/\Omega_K$),
+within $6\%$ of the $m$-odd part of the fits of Doneva et al.~\cite{Doneva:2013zqa}; at larger $x$ the two differ, as
+expected, because their stars are deformed. Because rotation adds a Coriolis term to the normaliser of the mode, we also
+measured the first-order damping directly (complex modulus), and apply to $Q_{\min}$ the largest of the three ratios
+($F_c$, $B$, damping response). For the co-rotating (bar-like) branch, at $\Omega/2\pi=0.5$~kHz ($x=0.29$--$0.66$) the
+frequency term multiplies $F_c$ by $1.19$--$1.53$ and the eigenfunction term by a further $1.16$--$1.49$, so that $F_c$
+grows by $1.57$--$1.84$; the damping rate grows less, by $1.23$--$1.54$. At 1~kHz (31 of the 40 stars are below mass
+shedding) $F_c$ grows by $2.34$--$3.02$ and the damping rate by $1.44$--$2.13$. On the counter-rotating branch all
+factors are below one. Applied star by star to the full-GR values of Table~\ref{tab:fullgr} (a hybrid: the Cowling
+ratio is assumed to carry over to full GR), this gives $Q_{\min}\ge1.6\times10^3$ at 0.5~kHz and $\ge1.3\times10^3$ at
+1~kHz, and dividing the global minimum by the largest factor gives $Q_{\min}\ge9.2\times10^2$ for the physical set
+(\texttt{results/modes\_rev6\_rotation\_summary.json}). Two caveats. The f-mode is nearly incompressible, so $\theta$ is
+a small difference of large terms and is sensitive to small changes of the displacement: switching off frame dragging
+lowers the 0.5~kHz factor from $1.58$ to $1.19$ in one test star. The neglected $O(\Omega^2)$ terms may therefore change
+the eigenfunction part by tens of percent at 1~kHz. If we replace our comoving frequency by that of the deformed stars
+of Ref.~\cite{Doneva:2013zqa} and keep our eigenfunction part, the bound becomes $Q_{\min}\ge3.4\times10^2$ globally
+($\ge4.9\times10^2$ star by star at 1~kHz). In nine co-rotating cases at 1~kHz, close to mass shedding, the mode frequency
+lies in the inertial band, where coupling to inertial modes is not excluded. Differential rotation, as in a remnant, is
+not covered.
+
+\begin{table*}
+\caption{Full-GR versus relativistic-Cowling $l=2$ f-mode, equilibrium modulus, physically consistent EoSs.
+$\tau$: gravitational-wave damping time. $F_c$ and $Q_{\min}^{\rm GR}=1/(R_EB_{\rm GR})$ use the GR normaliser
+$N_{\rm GR}=K_{\rm fl}/R_E$. SFHo and DD2 below the line are the CompOSE tables SFH(SFHo) and HS(DD2): superscript g, with
+the SLy crust glued at $n\simeq0.045$--$0.051$~fm$^{-3}$ as for the other EoSs; superscript u, with the model's own
+inhomogeneous matter down to $0.025$~fm$^{-3}$ (see text). For the u rows the Cowling problem has no f-mode root (see
+text). The stress test SLy4$_{L=106}$ is not listed: its $F_c$ and $Q_{\min}$ are given in the text.}\label{tab:fullgr}
+\begin{ruledtabular}
+\begin{tabular}{lccccccccccc}
+EoS & $M/M_\odot$ & $R$ [km] & $f_{\rm GR}$ [kHz] & $\tau$ [ms] & $f_{\rm Cow}$ [kHz] & $\omega^2_{\rm Cow}/\omega^2_{\rm GR}$ &
+$F_c^{\rm GR}$ & $F_c^{\rm Cow}/F_c^{\rm GR}$ & $R_E$ & $Q_{\min}^{\rm GR}$ & $Q_{\min}^{\rm Cow}$\\
+\hline
+SLy4 & 1.40 & 11.7 & 1.930 & 193 & 2.391 & 1.53 & $2.3\times10^{-3}$ & 6.8 & 1.21 & $8.0\times10^{4}$ & 9080 \\
+SLy4 & 1.60 & 11.6 & 2.047 & 157 & 2.483 & 1.47 & $2.0\times10^{-3}$ & 6.8 & 1.24 & $1.2\times10^{5}$ & 12720 \\
+SLy4 & 1.80 & 11.3 & 2.184 & 136 & 2.585 & 1.40 & $1.6\times10^{-3}$ & 7.0 & 1.27 & $1.8\times10^{5}$ & 18830 \\
+SLy4 & 2.00 & 10.7 & 2.399 & 130 & 2.742 & 1.31 & $8.8\times10^{-4}$ & 8.7 & 1.31 & $3.9\times10^{5}$ & 33667 \\
+SLy4 & 2.03 & 10.4 & 2.466 & 133 & 2.793 & 1.28 & $6.9\times10^{-4}$ & 9.8 & 1.32 & $5.0\times10^{5}$ & 39660 \\
+DD2 & 1.40 & 13.3 & 1.614 & 274 & 2.051 & 1.61 & $1.4\times10^{-3}$ & 10.0 & 1.19 & $4.6\times10^{4}$ & 3908 \\
+DD2 & 1.60 & 13.3 & 1.677 & 223 & 2.099 & 1.57 & $1.2\times10^{-3}$ & 10.1 & 1.21 & $6.1\times10^{4}$ & 5012 \\
+DD2 & 1.80 & 13.3 & 1.741 & 190 & 2.144 & 1.52 & $1.0\times10^{-3}$ & 10.2 & 1.24 & $8.2\times10^{4}$ & 6458 \\
+DD2 & 2.00 & 13.2 & 1.811 & 168 & 2.190 & 1.46 & $8.1\times10^{-4}$ & 10.6 & 1.26 & $1.1\times10^{5}$ & 8433 \\
+DD2 & 2.39 & 12.3 & 2.057 & 155 & 2.352 & 1.31 & $3.6\times10^{-4}$ & 13.8 & 1.32 & $3.1\times10^{5}$ & 18156 \\
+FSU2 & 1.40 & 14.2 & 1.526 & 308 & 1.894 & 1.54 & $5.4\times10^{-3}$ & 6.0 & 1.17 & $2.8\times10^{3}$ & 491 \\
+FSU2 & 1.60 & 14.0 & 1.630 & 236 & 1.991 & 1.49 & $4.9\times10^{-3}$ & 5.9 & 1.20 & $3.1\times10^{3}$ & 543 \\
+FSU2 & 1.80 & 13.6 & 1.750 & 189 & 2.095 & 1.43 & $4.6\times10^{-3}$ & 5.7 & 1.22 & $3.6\times10^{3}$ & 630 \\
+FSU2 & 2.00 & 13.0 & 1.928 & 155 & 2.245 & 1.36 & $4.6\times10^{-3}$ & 5.0 & 1.25 & $4.1\times10^{3}$ & 782 \\
+FSU2 & 2.05 & 12.6 & 2.021 & 147 & 2.321 & 1.32 & $4.9\times10^{-3}$ & 4.5 & 1.26 & $4.1\times10^{3}$ & 853 \\
+NL3 & 1.40 & 14.9 & 1.400 & 369 & 1.766 & 1.59 & $3.0\times10^{-3}$ & 8.6 & 1.16 & $5.2\times10^{3}$ & 649 \\
+NL3 & 1.60 & 14.9 & 1.458 & 294 & 1.819 & 1.56 & $2.4\times10^{-3}$ & 9.3 & 1.19 & $6.2\times10^{3}$ & 718 \\
+NL3 & 1.80 & 14.9 & 1.512 & 245 & 1.865 & 1.52 & $1.9\times10^{-3}$ & 10.2 & 1.21 & $7.8\times10^{3}$ & 822 \\
+NL3 & 2.00 & 14.8 & 1.564 & 212 & 1.905 & 1.48 & $1.5\times10^{-3}$ & 11.3 & 1.23 & $1.0\times10^{4}$ & 968 \\
+NL3 & 2.75 & 13.8 & 1.837 & 180 & 2.086 & 1.29 & $2.2\times10^{-4}$ & 29.5 & 1.33 & $7.5\times10^{4}$ & 2880 \\
+\hline
+SFHo$^{\rm g}$ & 1.40 & 12.0 & 1.886 & 202 & 2.342 & 1.54 & $2.5\times10^{-3}$ & 7.4 & 1.20 & $6.6\times10^{4}$ & 5763 \\
+SFHo$^{\rm g}$ & 1.60 & 11.9 & 1.994 & 164 & 2.428 & 1.48 & $2.1\times10^{-3}$ & 7.3 & 1.23 & $1.1\times10^{5}$ & 8803 \\
+SFHo$^{\rm g}$ & 1.80 & 11.6 & 2.119 & 141 & 2.522 & 1.42 & $1.6\times10^{-3}$ & 7.3 & 1.27 & $1.9\times10^{5}$ & 13844 \\
+SFHo$^{\rm g}$ & 2.00 & 11.0 & 2.313 & 131 & 2.664 & 1.33 & $1.1\times10^{-3}$ & 7.8 & 1.30 & $3.9\times10^{5}$ & 24736 \\
+SFHo$^{\rm g}$ & 2.04 & 10.8 & 2.388 & 132 & 2.721 & 1.30 & $9.1\times10^{-4}$ & 8.2 & 1.31 & $4.9\times10^{5}$ & 29358 \\
+SFHo$^{\rm u}$ & 1.40 & 12.0 & 1.886 & 202 & -- & -- & $2.5\times10^{-3}$ & -- & 1.20 & $6.7\times10^{4}$ & -- \\
+SFHo$^{\rm u}$ & 1.60 & 11.8 & 1.994 & 164 & -- & -- & $2.0\times10^{-3}$ & -- & 1.23 & $1.1\times10^{5}$ & -- \\
+SFHo$^{\rm u}$ & 1.80 & 11.6 & 2.119 & 141 & -- & -- & $1.6\times10^{-3}$ & -- & 1.27 & $1.9\times10^{5}$ & -- \\
+SFHo$^{\rm u}$ & 2.00 & 11.0 & 2.313 & 131 & -- & -- & $1.1\times10^{-3}$ & -- & 1.30 & $3.9\times10^{5}$ & -- \\
+SFHo$^{\rm u}$ & 2.04 & 10.8 & 2.388 & 132 & -- & -- & $9.1\times10^{-4}$ & -- & 1.31 & $5.0\times10^{5}$ & -- \\
+DD2$^{\rm g}$ & 1.40 & 13.3 & 1.606 & 277 & 2.041 & 1.62 & $1.5\times10^{-3}$ & 9.9 & 1.19 & $8.4\times10^{4}$ & 6245 \\
+DD2$^{\rm g}$ & 1.60 & 13.3 & 1.668 & 226 & 2.089 & 1.57 & $1.2\times10^{-3}$ & 10.0 & 1.21 & $1.2\times10^{5}$ & 8145 \\
+DD2$^{\rm g}$ & 1.80 & 13.3 & 1.732 & 192 & 2.134 & 1.52 & $1.0\times10^{-3}$ & 10.1 & 1.24 & $1.6\times10^{5}$ & 10576 \\
+DD2$^{\rm g}$ & 2.00 & 13.2 & 1.802 & 169 & 2.180 & 1.46 & $8.3\times10^{-4}$ & 10.4 & 1.26 & $2.2\times10^{5}$ & 13906 \\
+DD2$^{\rm g}$ & 2.40 & 12.4 & 2.050 & 156 & 2.344 & 1.31 & $3.8\times10^{-4}$ & 13.4 & 1.32 & $6.1\times10^{5}$ & 29439 \\
+DD2$^{\rm u}$ & 1.40 & 13.3 & 1.606 & 277 & -- & -- & $1.4\times10^{-3}$ & -- & 1.19 & $8.3\times10^{4}$ & -- \\
+DD2$^{\rm u}$ & 1.60 & 13.3 & 1.668 & 226 & -- & -- & $1.2\times10^{-3}$ & -- & 1.21 & $1.1\times10^{5}$ & -- \\
+DD2$^{\rm u}$ & 1.80 & 13.3 & 1.732 & 192 & -- & -- & $1.0\times10^{-3}$ & -- & 1.24 & $1.6\times10^{5}$ & -- \\
+DD2$^{\rm u}$ & 2.00 & 13.2 & 1.802 & 169 & -- & -- & $8.3\times10^{-4}$ & -- & 1.26 & $2.2\times10^{5}$ & -- \\
+DD2$^{\rm u}$ & 2.40 & 12.3 & 2.050 & 156 & -- & -- & $3.8\times10^{-4}$ & -- & 1.32 & $6.0\times10^{5}$ & -- \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}

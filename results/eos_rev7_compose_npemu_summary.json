@@ -1,0 +1,145 @@
+{
+  "provenance": {
+    "script": "src/via1/eos/rev7_compose_npemu.py",
+    "commit": "8c12027",
+    "date": "2026-12-07T14:32:53",
+    "python": "3.11.9",
+    "params": {
+      "models": {
+        "SFHo_tab": "sfho",
+        "DD2_tab": "dd2"
+      },
+      "N_LIST": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "T_LIST": [
+        1.0,
+        3.0,
+        5.0,
+        10.0
+      ],
+      "MAP_X": [
+        1.0,
+        1.25,
+        1.5,
+        1.75,
+        2.0,
+        2.25,
+        2.5,
+        2.75,
+        3.0
+      ],
+      "MAP_T": [
+        0.2,
+        1.0,
+        3.0,
+        5.0,
+        10.0
+      ]
+    }
+  },
+  "data": {
+    "checks": {
+      "SFHo_tab|V1_electron_density_mismatch": {
+        "max_abs": 5.726529385130519e-07,
+        "median": -2.3864955850383396e-07
+      },
+      "DD2_tab|V1_electron_density_mismatch": {
+        "max_abs": 6.203548256200619e-07,
+        "median": -2.38805891061844e-07
+      },
+      "SFHo_tab|V2_max_abs_rel_dM": 0.011379949365815545,
+      "SFHo_tab|V2_max_abs_rel_MR": 9.742496788534005e-05,
+      "SFHo_tab|relJ_half_max_abs_rel": 8.361768529896452e-05,
+      "DD2_tab|V2_max_abs_rel_dM": 0.004359668835659303,
+      "DD2_tab|V2_max_abs_rel_MR": 5.0715008942381345e-05,
+      "DD2_tab|relJ_half_max_abs_rel": 0.00012016830136518664,
+      "DD2_tab|V3_vs_DD2rmf_rel": [
+        -4.337591578129629e-05,
+        0.002266248552705852
+      ]
+    },
+    "maps|SFHo_tab|npe": {
+      "dMMR_max": 0.017320056180980807,
+      "argmax": [
+        1.0,
+        10.0
+      ],
+      "Qloc_min_n1": 116.46877363085234,
+      "Qloc_min_n2": 6865.460523162544,
+      "Qloc_min_n3": 2317.242194810288
+    },
+    "maps|SFHo_tab|npemu": {
+      "dMMR_max": 0.05153915509697792,
+      "argmax": [
+        1.0,
+        0.2
+      ],
+      "Qloc_min_n1": 39.792884863045195,
+      "Qloc_min_n2": 670.2802079774901,
+      "Qloc_min_n3": 812.5199088842104
+    },
+    "maps|SFHo_tab|muon_factor_dM": [
+      2.668579060386007,
+      21.71118920263432
+    ],
+    "maps|DD2_tab|npe": {
+      "dMMR_max": 0.016029622857346975,
+      "argmax": [
+        1.0,
+        10.0
+      ],
+      "Qloc_min_n1": 125.76502350330388,
+      "Qloc_min_n2": 493.18234954379125,
+      "Qloc_min_n3": 1283.1705893928804
+    },
+    "maps|DD2_tab|npemu": {
+      "dMMR_max": 0.041561131537292004,
+      "argmax": [
+        1.0,
+        0.2
+      ],
+      "Qloc_min_n1": 49.111705367836606,
+      "Qloc_min_n2": 257.7690393804665,
+      "Qloc_min_n3": 788.2273387074376
+    },
+    "maps|DD2_tab|muon_factor_dM": [
+      1.6206681457563654,
+      2.6450499638199867
+    ],
+    "shift|SFHo_tab": {
+      "dMMR_shift_max": 0.05127851107000065,
+      "factor_range": [
+        0.8598219757098933,
+        1.1778936236054696
+      ],
+      "relhalf_max_abs_rel": 8.325361124250641e-05,
+      "Qshift_min_n1": 39.99019140515404,
+      "Qshift_min_n2": 570.9016022995143,
+      "Qshift_min_n3": 721.9811421497935
+    },
+    "shift|DD2_tab": {
+      "dMMR_shift_max": 0.04150764811982073,
+      "factor_range": [
+        0.7722027091587668,
+        1.3409187912051042
+      ],
+      "relhalf_max_abs_rel": 0.00011900225485539373,
+      "Qshift_min_n1": 49.173724195618725,
+      "Qshift_min_n2": 235.19332716539026,
+      "Qshift_min_n3": 588.5796240901423
+    },
+    "shift|both": {
+      "dMMR_shift_max": 0.05127851107000065,
+      "factor_range": [
+        0.7722027091587668,
+        1.3409187912051042
+      ],
+      "Qshift_min_n1": 39.99019140515404,
+      "Qshift_min_n2": 235.19332716539026,
+      "Qshift_min_n3": 588.5796240901423
+    }
+  }
+}

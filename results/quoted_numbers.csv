@@ -1,0 +1,105 @@
+# script: "src/via1/rev7_numbers.py"
+# commit: "2d58ec7"
+# date: "2026-12-08T02:05:42"
+# python: "3.11.9"
+# params: {}
+quantity,quoted,unrounded,rounded,source
+"$\max\Delta M/M_R$, cold/transparent, physical",0.177,0.176012,up,rev3_separate_stress.json:max_dMMR_cold_npemu.phys
+"same, with finite-$T$ shift",0.160,0.159183,up,rev3_separate_stress.json:dMMRshift_max_n1_T<=10.phys
+"$\max\Delta M/M_R$, trapped, physical",0.031,0.0308305,up,rev3_separate_stress.json:max_dMMR_trapped.phys
+"$\max\Delta M/M_R$, cold, stress $L=106$",0.184,0.184266,nearest,rev3_separate_stress.json:max_dMMR_cold_npemu.stress
+"$\max\Delta M/M_R$, trapped, stress $L=106$",0.052,0.0523285,nearest,rev3_separate_stress.json:max_dMMR_trapped.stress
+"$Q_{\min,\rm loc}$, $2n_0$, $T\le5$ MeV, physical",28,28.0891,down,rev3_separate_stress.json:Qshift_min_n2_T<=5
+"$Q_{\min,\rm loc}$, $2n_0$, $T\le10$ MeV, physical",24,24.3741,down,rev3_separate_stress.json:Qshift_min_n2_T<=10
+"$Q_{\min,\rm loc}$, $2n_0$, $T\le5$ MeV, stress",24,24.1145,down,rev3_separate_stress.json:Qshift_min_n2_T<=5
+"$Q_{\min,\rm loc}$, $3n_0$, $T\le5$ MeV, physical",80,80.0733,down,rev3_separate_stress.json:Qshift_min_n3_T<=5
+"$Q_{\min,\rm loc}$, $3n_0$, $T\le10$ MeV, physical",75,75.2412,down,rev3_separate_stress.json:Qshift_min_n3_T<=10
+"$Q_{\min,\rm loc}$, $3n_0$, $T\le5$ MeV, stress",50,50.8646,down,rev3_separate_stress.json:Qshift_min_n3_T<=5
+"f-mode $F_c$, full GR, physical",0.0054,0.00536186,up,fullgr_rev4_modes_summary.json:phys_Fc_max
+"f-mode $Q_{\min}$, full GR, physical",2800,2800.66,down,fullgr_rev4_modes_summary.json:phys_Qmin
+"f-mode $F_c$, full GR, stress",0.0104,0.0103175,up,fullgr_rev4_modes_summary.json:stress_Fc_max
+"f-mode $Q_{\min}$, full GR, stress",1600,1676.15,down,fullgr_rev4_modes_summary.json:stress_Qmin
+"$\tau_{\rm visc}$ [s], full GR, $f_2=3.5$ kHz",0.25,0.254708,down,fullgr_rev4_modes_summary.json; fullgr_rev4_modes.csv (B_Cow); gw_consequences.csv (Qf_R)
+"$\tau_{\rm visc}$ [s], full GR, $f_2=2.5$ kHz",0.35,0.356592,down,fullgr_rev4_modes_summary.json; fullgr_rev4_modes.csv (B_Cow); gw_consequences.csv (Qf_R)
+"$\tau_{\rm visc}$ [s], stress, $3.5$ kHz",0.15,0.152439,down,fullgr_rev4_modes_summary.json; fullgr_rev4_modes.csv (B_Cow); gw_consequences.csv (Qf_R)
+"$\tau_{\rm visc}$ [s], stress, $2.5$ kHz",0.21,0.213414,down,fullgr_rev4_modes_summary.json; fullgr_rev4_modes.csv (B_Cow); gw_consequences.csv (Qf_R)
+"$\tau_{\rm visc}$ [ms], Cowling, $3.5$ kHz",44,44.657,down,fullgr_rev4_modes_summary.json; fullgr_rev4_modes.csv (B_Cow); gw_consequences.csv (Qf_R)
+"$\tau_{\rm visc}$ [ms], Cowling, $2.5$ kHz",62,62.5198,down,fullgr_rev4_modes_summary.json; fullgr_rev4_modes.csv (B_Cow); gw_consequences.csv (Qf_R)
+"$M\omega(\Lambda)$ vs Ref. [Chan] [%], 45 stars",0.24,0.232435,up,fullgr_rev4_modes.csv
+"radial: free bound/survey, sequences (min)",1.3,1.3322,down,modes_eos_sequences.csv
+"radial: free bound/survey, sequences (max)",67,66.8948,up,modes_eos_sequences.csv
+"radial: free bound/survey, 18 test modes (min)",1.4,1.41867,down,modes_audit_summary.json:realistic_radial (B_rig/B_R)
+"radial: free bound/survey, 18 test modes (max)",21,20.3205,up,modes_audit_summary.json:realistic_radial (B_rig/B_R)
+per-channel sum overestimate [%] (min),2,2.04337,down,"eos_map_<EoS>.csv (cold_npemu, transparent_npemu; n/n0 = 1, 2, 3)"
+per-channel sum overestimate [%] (max),62,61.1742,up,"eos_map_<EoS>.csv (cold_npemu, transparent_npemu; n/n0 = 1, 2, 3)"
+"sub-sat. $\max\Delta M/M_R$, all points",0.101,0.100283,up,eos_rev5_subsat_summary.json:rev5
+"sub-sat. $Q_{\rm loc}$, all points",20.9,20.9196,down,eos_rev5_subsat_summary.json:rev5
+"sub-sat. $\max\Delta M/M_R$, reliable",0.0924,0.0923671,up,eos_rev5_subsat_summary.json:rev5
+"sub-sat. $Q_{\rm loc}$, reliable",22.6,22.6306,down,eos_rev5_subsat_summary.json:rev5
+"bar $L_{\rm GW}/\dot E_{\max}$, $n\ge n_{\rm sat}$, Cowling",8.4,8.48319,down,"remnant_rev4_modes_bar_GR_summary.json:'Lagrangian,core\|hot\|physical'"
+"bar $L_{\rm GW}/\dot E_{\max}$, $n\ge n_{\rm sat}$, full GR",60,60.7012,down,"remnant_rev4_modes_bar_GR_summary.json:'Lagrangian,core\|hot\|physical'"
+"bar $\tau_{\rm visc}$ [s], Cowling, inertial",0.33,0.337632,down,remnant_rev4_modes_bar_GR_summary.json:tau_in_ms_Cow_min (physical)
+"bar $\tau_{\rm visc}$ [s], full GR, inertial",3.3,3.39538,down,remnant_rev4_modes_bar_GR_summary.json:tau_in_ms_GR_min (physical)
+"bar $\tau_{\rm visc}$ [ms], stress, envelope, Cowling",79,79.6532,down,remnant_rev4_modes_bar_GR_summary.json:'Lagrangian\|envelope\|stress'
+"bar GR/Cowling gain, stress, $n\ge n_{\rm sat}$ (min)",1.4,1.41803,down,remnant_rev4_modes_bar_GR_summary.json
+"bar GR/Cowling gain, stress, $n\ge n_{\rm sat}$ (max)",5.0,4.97819,up,remnant_rev4_modes_bar_GR_summary.json
+"bar $L_{\rm GW}/\dot E_{\max}$, full GR, ALL\|envelope",30,30.0951,down,remnant_rev5_bar_summary.json:backgrounds; remnant_rev5_bar_backgrounds.csv
+"bar $L_{\rm GW}/\dot E_{\max}$, full GR, ALL\|own",37,37.3763,down,remnant_rev5_bar_summary.json:backgrounds; remnant_rev5_bar_backgrounds.csv
+"bar backgrounds, own: full GR, hot stars",41,41.4538,down,remnant_rev5_bar_backgrounds.csv
+"bar backgrounds, own: Cowling",1.8,1.87625,down,remnant_rev5_bar_backgrounds.csv
+"bar backgrounds, own: full GR at the Cowling minimum",96,96.4895,down,remnant_rev5_bar_backgrounds.csv
+"bar backgrounds, own: GR/Cowling (min)",6.9,6.94801,down,remnant_rev5_bar_backgrounds.csv
+"bar backgrounds, own: GR/Cowling (max)",160,152.435,up,remnant_rev5_bar_backgrounds.csv
+"bar backgrounds, own: $\tau_{\rm visc}$ [ms], full GR, inertial",1700,1727.27,down,remnant_rev5_bar_backgrounds.csv
+"bar backgrounds, own: $\tau_{\rm visc}$ [ms], full GR, fluid frame",140,142.824,down,remnant_rev5_bar_backgrounds.csv
+"bar backgrounds, envelope: full GR, hot stars",30,30.0951,down,remnant_rev5_bar_backgrounds.csv
+"bar backgrounds, envelope: Cowling",0.90,0.908823,down,remnant_rev5_bar_backgrounds.csv
+"bar backgrounds, envelope: full GR at the Cowling minimum",75,75.3127,down,remnant_rev5_bar_backgrounds.csv
+"bar backgrounds, envelope: GR/Cowling (min)",7.8,7.87217,down,remnant_rev5_bar_backgrounds.csv
+"bar backgrounds, envelope: GR/Cowling (max)",210,207.494,up,remnant_rev5_bar_backgrounds.csv
+"bar backgrounds, envelope: $\tau_{\rm visc}$ [ms], full GR, inertial",1200,1279.47,down,remnant_rev5_bar_backgrounds.csv
+"bar backgrounds, envelope: $\tau_{\rm visc}$ [ms], full GR, fluid frame",100,103.689,down,remnant_rev5_bar_backgrounds.csv
+"C&R low: $\div\Delta M_{\rm TNTYST}$ ($npe\mu$, bound)",20,20.9629,down,eos_rev4_micro_tntyst_npemu_summary.json
+"C&R low: $\div\Delta M_{\rm TNTYST}$ ($npe\mu$, central)",33,32.7435,nearest,eos_rev4_micro_tntyst_npemu_summary.json
+"C&R low: $\div\Delta M_{\rm TNTYST}$ ($npe$, bound)",200,208.209,down,eos_rev4_micro_tntyst_npemu_summary.json
+C&R low: $\div\max\Delta M_{11}$,0.419,0.419275,down,eos_rev5_table2.json
+C&R low: $\div\max\Delta M$ without GW170817-disfavoured,0.998,0.998365,down,eos_rev5_table2.json; eos_valid_*.json
+"C&R medium: $\div\Delta M_{\rm TNTYST}$ ($npe\mu$, bound)",56,56.0479,down,eos_rev4_micro_tntyst_npemu_summary.json
+"C&R medium: $\div\Delta M_{\rm TNTYST}$ ($npe\mu$, central)",88,87.5452,nearest,eos_rev4_micro_tntyst_npemu_summary.json
+"C&R medium: $\div\Delta M_{\rm TNTYST}$ ($npe$, bound)",550,556.68,down,eos_rev4_micro_tntyst_npemu_summary.json
+C&R medium: $\div\max\Delta M_{11}$,1.12,1.121,down,eos_rev5_table2.json
+C&R medium: $\div\max\Delta M$ without GW170817-disfavoured,2.66,2.66929,down,eos_rev5_table2.json; eos_valid_*.json
+"C&R high: $\div\Delta M_{\rm TNTYST}$ ($npe\mu$, bound)",134,134.823,down,eos_rev4_micro_tntyst_npemu_summary.json
+"C&R high: $\div\Delta M_{\rm TNTYST}$ ($npe\mu$, central)",211,210.589,nearest,eos_rev4_micro_tntyst_npemu_summary.json
+"C&R high: $\div\Delta M_{\rm TNTYST}$ ($npe$, bound)",1300,1339.09,down,eos_rev4_micro_tntyst_npemu_summary.json
+C&R high: $\div\max\Delta M_{11}$,2.69,2.69656,down,eos_rev5_table2.json
+C&R high: $\div\max\Delta M$ without GW170817-disfavoured,6.42,6.42096,down,eos_rev5_table2.json; eos_valid_*.json
+"PRD cap $\div\Delta M_{\rm TNTYST}$, $2n_{\rm sat}$",1800,1841.7,down,eos_rev5_table2.json
+"PRD cap $\div\Delta M_{\rm TNTYST}$, active region",450,451.153,down,eos_rev5_table2.json
+"PRD cap $\div\max\Delta M_{11}$, $2n_{\rm sat}$",36,36.8355,down,eos_rev5_table2.json
+"PRD cap $\div\max\Delta M_{11}$, active region",33,33.6164,down,eos_rev5_table2.json
+PRD cap: $Q_{\rm loc}$ (min),0.90,0.908223,down,"analytic, $\Delta M/M_R=5.7$"
+PRD cap: $Q_{\rm loc}$ (max),2.5,2.47207,up,"analytic, $\Delta M/M_R=1.2$"
+"$\rho$ for $1\sigma$ ($f_2=3$ kHz, 20 ms)",30,29.716,nearest,fullgr_rev4_modes_summary.json
+$\rho$ for $3\sigma$,89,89.1479,nearest,fullgr_rev4_modes_summary.json
+"radial $Q_{\min}$ decrease [%], crust A_all_0.1003, physical",5.0,4.97531,up,modes_rev7_radial_crust.csv
+"radial $Q_{\min}$ decrease [%], crust A_envelope_0.184, physical",8.8,8.76334,up,modes_rev7_radial_crust.csv
+"radial $Q_{\min}$ decrease [%], crust A_reliable_0.0924, physical",4.7,4.60147,up,modes_rev7_radial_crust.csv
+"radial $Q_{\min}$ decrease [%], crust B_all_0.1003, physical",6.1,6.09221,up,modes_rev7_radial_crust.csv
+"radial $Q_{\min}$ decrease [%], crust B_envelope_0.184, physical",11,10.6354,up,modes_rev7_radial_crust.csv
+"radial $Q_{\min}$ decrease [%], crust B_reliable_0.0924, physical",5.7,5.63943,up,modes_rev7_radial_crust.csv
+"radial: crust share of compression [%], physical",0.62,0.616131,up,modes_rev7_radial_crust.csv
+"radial $Q_{\min}$ decrease [%], crust A_all_0.1003, stress",4.0,3.945,up,modes_rev7_radial_crust.csv
+"radial $Q_{\min}$ decrease [%], crust A_envelope_0.184, stress",7.1,7.00643,up,modes_rev7_radial_crust.csv
+"radial $Q_{\min}$ decrease [%], crust A_reliable_0.0924, stress",3.7,3.6456,up,modes_rev7_radial_crust.csv
+"radial $Q_{\min}$ decrease [%], crust B_all_0.1003, stress",4.1,4.0492,up,modes_rev7_radial_crust.csv
+"radial $Q_{\min}$ decrease [%], crust B_envelope_0.184, stress",7.2,7.18545,up,modes_rev7_radial_crust.csv
+"radial $Q_{\min}$ decrease [%], crust B_reliable_0.0924, stress",3.8,3.74221,up,modes_rev7_radial_crust.csv
+"radial: crust share of compression [%], stress",4.5,4.4459,up,modes_rev7_radial_crust.csv
+CompOSE $npe\mu$: $\max\Delta M/M_R$,0.052,0.0515392,up,eos_rev7_compose_npemu_summary.json
+"CompOSE $npe\mu$: $\max\Delta M/M_R$, finite-$T$ shift",0.052,0.0512785,up,eos_rev7_compose_npemu_summary.json
+"CompOSE $npe\mu$: $Q_{\min,\rm loc}(n_0)$",39,39.7929,down,eos_rev7_compose_npemu_summary.json
+"CompOSE $npe\mu$: $Q_{\min,\rm loc}(2n_0)$",230,235.193,down,eos_rev7_compose_npemu_summary.json
+"CompOSE $npe\mu$: $Q_{\min,\rm loc}(3n_0)$",580,588.58,down,eos_rev7_compose_npemu_summary.json
+HS(DD2) $npe\mu$ vs DD2 RMF [%],0.23,0.226625,up,eos_rev7_compose_npemu_summary.json
+"$K_2$ certificate margin at $(4.8,0.3)$",0.000018,1.7562e-05,nearest,"k2_arb.py, k2_power.py"

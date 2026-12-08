@@ -1,0 +1,79 @@
+{
+  "provenance": {
+    "script": "src/via1/bounds/run_rev5_math.py",
+    "commit": "a05f8f4",
+    "date": "2026-12-07T03:08:15",
+    "python": "3.11.9",
+    "params": {
+      "K": 24,
+      "prec": 256,
+      "ncell": 144
+    }
+  },
+  "data": {
+    "certificate_exp_A0p3": {
+      "kmax": "1.44",
+      "K": 24,
+      "prec": 256,
+      "ncell": 144,
+      "n2": "1/64",
+      "tail_C": 4.8440260678166727e-45,
+      "lower_margin": 0.015625,
+      "K2_gt1_all": true,
+      "K2_upper": 1.0279497060081888,
+      "K2_at_kmax_lo": 1.0277903484145237,
+      "K2_at_kmax_hi": 1.0277903484145237
+    },
+    "certificate_exp_A0p1": {
+      "kmax": "0.48",
+      "K": 24,
+      "prec": 256,
+      "ncell": 144,
+      "n2": "1/64",
+      "tail_C": 4.816451882983109e-45,
+      "lower_margin": 0.015625,
+      "K2_gt1_all": true,
+      "K2_upper": 1.0004047948063925,
+      "K2_at_kmax_lo": 1.0004044811711192,
+      "K2_at_kmax_hi": 1.0004044811711192
+    },
+    "points": {
+      "Q2.7_A0.3": {
+        "K2_power_lincycle_linconv": 0.9774304134882023,
+        "K2_exp_logcycle_logconv": 1.0031412046497254,
+        "R_lincycle_logconv": 1.0221346071734336,
+        "R_logcycle_linconv": 0.9881033703414758,
+        "c2A2": -0.030375
+      },
+      "Q4.7_A0.3": {
+        "K2_power_lincycle_linconv": 0.9969110408320209,
+        "K2_exp_logcycle_logconv": 1.0257120856607296,
+        "R_lincycle_logconv": 1.0579360331539034,
+        "R_logcycle_linconv": 0.9942684224895892,
+        "c2A2": -0.052875
+      },
+      "Q4.8_A0.3": {
+        "K2_power_lincycle_linconv": 0.9992891977529809,
+        "K2_exp_logcycle_logconv": 1.0277903484145237,
+        "R_lincycle_logconv": 1.0609966853223818,
+        "R_logcycle_linconv": 0.9956811842060576,
+        "c2A2": -0.054
+      }
+    },
+    "rev4_power_certificate_source": "results/rev4_math_k2_arb.json",
+    "rev4_power_certificate_keys": [
+      "Astar",
+      "all_Astar_ok",
+      "all_stair_ok",
+      "box",
+      "box_same_partition_as_iv",
+      "domain",
+      "iv_certificate",
+      "library",
+      "point_checks",
+      "staircase",
+      "statement"
+    ],
+    "note": "R = Theorem-B' ceiling / [(pi/2) DeltaM A_1^2], A_1 = first harmonic of the strain variable used in (B1). Same physical cycle, the two conventions differ by O(A^2) (up to 6% at Q=4.8, A=0.3), the same order as K_2-1 = -Q A^2/8 + ... and as the neglected chemical anharmonicity (factors 1.004-1.21 at A_s=0.1, <=1.71 at 0.3)."
+  }
+}

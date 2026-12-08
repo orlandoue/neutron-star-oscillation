@@ -1,0 +1,34 @@
+{
+  "provenance": {
+    "script": "src/via1/bounds/run_audit_math.py",
+    "commit": "a05f8f4",
+    "date": "2026-12-07T02:43:19",
+    "python": "3.11.9",
+    "params": {
+      "q": [
+        1.6,
+        4.8
+      ],
+      "Amax": 0.3,
+      "nq0": 320,
+      "nz": 60,
+      "K": 30,
+      "rho": 0.6,
+      "iv_dps": 30
+    }
+  },
+  "data": {
+    "ok": true,
+    "min_P1_lower": 0.019588854391197907,
+    "K2_lower": 0.9770877231458337,
+    "cells": 320,
+    "failures": [],
+    "seconds": 119.55609321594238,
+    "K2_min_scan": 0.9773587468649502,
+    "argmin_q": 2.8,
+    "argmin_A": 0.3,
+    "K2_max_scan": 0.9999800011920662,
+    "argmax_q": 1.6,
+    "argmax_A": 0.01
+  }
+}

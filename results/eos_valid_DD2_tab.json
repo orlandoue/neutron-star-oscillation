@@ -1,0 +1,22 @@
+{
+  "provenance": {
+    "script": "src/via1/eos/run_phase3.py",
+    "commit": "b1cb9a5",
+    "date": "2026-12-07T15:48:24",
+    "python": "3.11.9",
+    "params": {
+      "model": "DD2_tab"
+    }
+  },
+  "data": {
+    "model": "DD2_tab",
+    "Mmax": 2.421338457659752,
+    "nc_Mmax": 0.8334776340899849,
+    "Mmax_at_table_edge": false,
+    "R14": 13.323052705927733,
+    "n_acausal_U": null,
+    "causal_up_to_Mmax": true,
+    "glue_n": 0.050618011831655665,
+    "glue_eps_jump": -0.13911139436003594
+  }
+}

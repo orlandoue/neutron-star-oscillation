@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the accompanying article."
+title: "Code and data for: How much can Urca bulk viscosity damp a neutron-star oscillation? Rate-independent ceilings and their limits"
+authors:
+  - family-names: "Urbina-González"
+    given-names: "Orlando"
+    affiliation: "Facultad de Física, Pontificia Universidad Católica de Chile"
+type: software
+version: "v1.0"
+license: CC-BY-4.0
+keywords:
+  - neutron stars
+  - bulk viscosity
+  - Urca processes
+  - binary neutron star mergers

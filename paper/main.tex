@@ -1,0 +1,871 @@
+\documentclass[prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,booktabs,bm,url,placeins,longtable}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\graphicspath{{figures/}{../figures/}}
+% allow line breaks in long file names
+\makeatletter\g@addto@macro\UrlBreaks{\do\_\do\|\do\,\do\:\do\;}\makeatother
+
+\begin{document}
+
+\title{How much can Urca bulk viscosity damp a neutron-star oscillation?\\
+Rate-independent ceilings and their limits}
+
+\author{Orlando Urbina-Gonz\'alez}
+\email{omurbina@uc.cl}
+\affiliation{Facultad de F\'isica, Pontificia Universidad Cat\'olica de Chile, Santiago, Chile}
+
+\date{\today}
+
+\begin{abstract}
+We bound the energy that weak-interaction (Urca) bulk viscosity can remove per oscillation cycle independently of the
+magnitude of the reaction rates; the structural assumptions on the rate law are stated with each result. The bounds
+depend only on the relaxation strength $\Delta M=M_U-M_R$, the difference between the frozen and equilibrium bulk
+moduli. For a fluid element with thermodynamics linearised about $\beta$ equilibrium we prove that the work per cycle
+cannot exceed the linear resonant peak for any rate law with a time-independent prefactor, which turns a saturation
+observed numerically by Alford, Mahmoodifar and Schwenzer into a theorem; that density-modulated modified-Urca
+prefactors move this ceiling by a few per cent (certified in ball arithmetic); and that $8/\pi$ times the peak is a sharp
+ceiling for every rate that drives toward equilibrium. For linear multichannel relaxation the loss angle obeys
+$Q^{-1}\le\Delta M/(2\sqrt{M_RM_U})$ exactly within the Stieltjes class. For radial modes in general relativity we
+derive an exact dissipation identity and a rigorous a-posteriori bound. For eleven physically consistent nucleonic
+equations of state, $\Delta M/M_R\le0.18$ at $n\ge n_0$ in cold or neutrino-transparent matter and $\le0.05$ when
+neutrinos are trapped, whereas a local $Q<1$ requires $\Delta M/M_R>4.8$; the $L=106$~MeV stress test reaches 0.184
+(cold) and 0.066 (trapped). The full-GR $l=2$ f-mode gives $Q_{\min}\ge2.8\times10^3$ for
+$1.4\,M_\odot\le M\le0.99\,M_{\max}$, while the radial fundamental reaches $Q_{\min}$ of a few for stiff symmetry energy
+or near the maximum mass. The identity $\zeta/\tau_\Pi=\Delta M$ gives a consistency test for Israel--Stewart
+prescriptions: in recent merger simulations the prescribed values exceed the relaxation strength of the equation of
+state that drives them by factors $\ge20$, and an active causality cap by $\ge1.8\times10^3$. A model-dependent estimate
+with the full-GR f-mode eigenfunction puts the bulk-viscous loss of the $m=2$ bar below its gravitational-wave
+luminosity by a factor $\ge30$ on every cold and hot ($s\le2$) background we tried.
+\end{abstract}
+
+\maketitle
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+Bulk viscosity from direct and modified Urca processes is the dissipative channel most likely to act on the
+$\sim$kHz oscillations of a hot, dense merger remnant~\cite{Sawyer:1989dp,Haensel:2001mw,Alford:2017rxf,Alford:2019qtm,Alford:2020lla,Most:2021zvc,Most:2022yhe}.
+Simulations that include it through Maxwell--Cattaneo/Israel--Stewart (MIS) closures report that large viscosity
+damps the early ``collision-and-bounce'' oscillations while the $m=2$ deformation survives; those authors themselves
+regard the largest values as unrealistic~\cite{Chabanov:2023blf,Chabanov:2023abq}.
+How large such effects can be is controlled by two microphysical inputs: the rate and the relaxation strength.
+The rate is uncertain by orders of magnitude, through temperature, the direct Urca threshold, suprathermal
+enhancement and neutrino trapping~\cite{Alford:2010gw,Alford:2019kdw,Alford:2021lpp,Harris:2024ssp,Harris:2025ncu,Tambe:2026mog,Tambe:2025evw,Yang:2023ogo}.
+The strength $\Delta M=M_U-M_R$ is fixed by the equation of state (EoS)~\cite{Alford:2019qtm,Harris:2025ncu,Yang:2025yoo}.
+
+We ask when, and how sharply, the strength alone bounds the damping. ``Rate independent'' means independent of the
+magnitude of the rates; each result states the structural assumptions it makes on the rate law. Our results, with
+their status:
+\begin{itemize}
+\item \emph{Linear relaxation} (Sec.~\ref{sec:A}). Proven: the multichannel loss-angle bound and its exact domain
+(Stieltjes class), with counterexamples outside it.
+\item \emph{Nonlinear relaxation} (Sec.~\ref{sec:B}). Proven: the ceiling at the linear peak for any time-independent
+rate law; an explicit modification for density-modulated prefactors; a sharp $8/\pi$ ceiling for arbitrary relaxing
+rates. Numerical: where the linear peak can be exceeded.
+\item \emph{Relaxation strength of nucleonic matter} (Sec.~\ref{sec:micro}). Numerical survey across EoSs and regimes.
+\item \emph{Modes in GR} (Sec.~\ref{sec:modes}). Proven, for radial modes: an exact identity and an a-posteriori bound.
+Numerical: surveys of cold stars, used as proxies for the remnant.
+\item \emph{Remnant, simulations and gravitational waves} (Secs.~\ref{sec:remnant},~\ref{sec:sims}). Model-dependent
+estimates, a consistency criterion and an audit of published prescriptions.
+\end{itemize}
+The main text gives results and their uncertainties. The validations, root counts, convergence tests and the audit
+trail are collected in Appendices~\ref{sec:Seos}--\ref{sec:Slimiter}, after the proofs (Appendices~\ref{app:thmA}--\ref{app:modeGR}).
+Every number quoted is produced by a versioned script with recorded provenance; bounds are rounded in the conservative
+direction (lower bounds down, upper bounds up). A script-generated table of all quoted numbers, with their unrounded
+values and source files, is part of the code repository (see Data availability).
+
+%=====================================================================
+\section{Linear multichannel relaxation}\label{sec:A}
+%=====================================================================
+A fluid element's bulk response at frequency $\omega$ is a complex modulus $M(\omega)$, with $\Delta P=-M\theta$ and
+$\theta=-\Delta n/n$. In Appendices~\ref{app:thmA}--\ref{app:thmB} we use the strain $s=\delta n/n=-\theta$, so
+$\Delta P=Ms$, and the expansion rate is $\nabla_\mu u^\mu=-\dot s$ (see the Conventions paragraph of
+Appendix~\ref{app:thmA}). Single-channel MIS, $\tau_\Pi\dot\Pi+\Pi=-\zeta\nabla_\mu u^\mu$, is exactly Zener's standard
+linear solid~\cite{Zener:1948,Nowick:1972} with $\zeta/\tau_\Pi=\Delta M$ (Proposition~\ref{prop:mis}); this is the
+relaxation theory of second viscosity of Mandelstam and Leontovich~\cite{Landau:1987FM} (cf.\ the relation
+$c_\infty^2=c_0^2+\zeta/[\tau(\varepsilon+P)]$ of Ref.~\cite{Camelio:2022ljs}).
+
+\emph{Theorem A} (Theorem~\ref{thm:A} of Appendix~\ref{app:thmA}). Suppose $M(\omega)=M_R+\int\frac{i\omega\tau}{1+i\omega\tau}\,d\mu(\tau)$ with a
+positive measure $\mu$ of total mass $\Delta M$; equivalently, the relaxation modulus is completely monotone. Then
+\begin{equation}
+\operatorname{Im}M\le\frac{\Delta M}{2},\qquad
+Q^{-1}_{\rm loc}\equiv\frac{\operatorname{Im}M}{\operatorname{Re}M}\le\frac{\Delta M}{2\sqrt{M_RM_U}}.\label{eq:A}
+\end{equation}
+Equality holds only for one channel, at $\omega\tau=1$ and $\omega\tau=\sqrt{M_R/M_U}$ respectively. The single-channel
+case is Zener's; in the neutron-star context it is Eq.~(26) of Ref.~\cite{Harris:2025ncu}.
+
+Two caveats matter for applications.
+\begin{itemize}
+\item \emph{$\Delta M$ is the total frozen-minus-equilibrium modulus.} For a reactive mixture with symmetric (Onsager)
+kinetics, $\Delta M=\bm a^{\sf T}G^{-1}\bm a$ (Proposition~\ref{prop:mixture}). Here $G$ is the chemical susceptibility
+matrix and $\bm a$ the vector of composition--pressure couplings. This is not the sum of per-channel strengths unless
+$G$ is diagonal; for $npe\mu$ matter the per-channel sum overestimates $\Delta M$ by 2--62\% (nine analytic EoSs,
+$n_0$--$3n_0$, cold and transparent). For a fixed background and Onsager-symmetric kinetics, adding a relaxing composition
+channel can only increase $\Delta M$ (Schur-complement monotonicity). Including the trapped muon flavour confirms this: it
+raises $\Delta M$ at every point, but the trapped maximum of the physically consistent EoSs only from 0.031 to 0.044.
+Changes of the background itself, such as hyperons or the finite-$T$ shift of $\beta$ equilibrium, have no definite sign;
+the finite-$T$ shift, computed in Sec.~\ref{sec:micro}, changes $\Delta M$ by factors $0.54$--$1.68$.
+\item \emph{The bound is specific to the Stieltjes class.} It fails for passive but non-relaxational responses: resonant
+(inertial) responses, Cole--Cole with exponent in $(1,2)$, Cole--Davidson with $\gamma>1$, and non-reciprocal linear
+kinetics (Proposition~\ref{prop:counter}). What survives for every passive response is the sum rule
+$\int_0^\infty\operatorname{Im}M\,d\omega/\omega=(\pi/2)\Delta M$ (Proposition~\ref{prop:kk}).
+\end{itemize}
+
+%=====================================================================
+\section{Nonlinear (suprathermal) relaxation}\label{sec:B}
+%=====================================================================
+For one element with strain $s(t)$, pressure $p=M_Us-ay$ and relaxation $\dot y=-R$, with $u=y-bs\propto\delta\mu$
+and $\Delta M=ab$, the work per cycle is $W=-a\oint u\,\dot s\,dt$.
+
+\emph{Theorem B} (Theorem~\ref{thm:B}). Let $R=\gamma F(u)$, with $F$ Borel and locally bounded (or a maximal monotone
+graph) and $\gamma>0$ constant. Then every periodic absolutely continuous solution satisfies (only $\dot s\in L^2$ is
+needed; $\dot y\in L^2$ follows, Lemma~\ref{lem:L2})
+$W\le\frac{ab}{2}\|\dot s\|\,\|s-\bar s\|$. For $s=A\sin\omega t$ this is $W\le\frac{\pi}{2}\Delta MA^2$, the linear
+resonant peak.
+No monotonicity, sign condition or uniqueness is needed. If $F(v)v>0$, equality holds only for the linear law at
+$\omega\tau=1$. The proof uses the work identities of Lemma~\ref{lem:work} and the Cauchy--Schwarz inequality.
+
+Alford, Mahmoodifar and Schwenzer (AMS) inferred this statement from numerics with two odd, monotone rate laws and a
+truncated Fourier ansatz (their Eqs.~(30)--(31) and (43))~\cite{Alford:2010gw,Alford:2011pi}. Theorem B makes it a theorem
+for every $F(u)$ with a time-independent prefactor, including asymmetric, detailed-balance laws such as $e^{\kappa u}-1$.
+Across 19 such laws, the numerical maximum of $W/W_{\rm lin}$ is $1-10^{-12}$ (Fig.~\ref{fig:ratios}). Laws of this type
+underlie recent reports of $10^3$--$10^5$ suprathermal enhancements relative to the subthermal value at the same
+temperature~\cite{Tambe:2026mog}. Such enhancements are bounded by the resonant peak $\zeta_{\max}=\Delta M/2\omega$ as far
+as Theorem B applies. Where the prefactor also oscillates (see below), they are bounded by $K_2$ times it, and in all
+cases by $8/\pi$ times it.
+
+\emph{Density-modulated prefactors.} Urca rates depend on $n$ and $T$, which oscillate with $s$. For a separable rate
+$R=\gamma(t)F(u)$, Theorem~\ref{thm:Bprime} gives
+\begin{equation}
+W\le K_2[\gamma]\;\frac{\pi}{2}\Delta MA^2,
+\end{equation}
+where the factor $K_2$ depends only on the shape of $\gamma(t)$ and may be smaller or larger than 1.
+\begin{itemize}
+\item \emph{Modified Urca}, $\gamma\propto(1+A\sin\omega t)^{q_{\rm eff}}$ with $q_{\rm eff}\in[1.6,4.8]$, $A\le0.3$ and a strain
+harmonic in $\delta n/n$: $0.9773<K_2\le(1-0.0154A^2)^{1/2}<1$. This is proven by a computer-assisted branch-and-bound in
+rigorous ball arithmetic (Arb, via FLINT~3.6.0 and python-flint~0.9.0~\cite{Johansson:2017arb}), with an analytic bound on
+the truncated tail, and is reproduced by an independent interval-arithmetic implementation. The upper bound is tight at
+the corner $(q_{\rm eff},A)=(4.8,0.3)$, where quadrature gives $K_2=0.99929$ against the bound $0.99931$.
+Analytically, $K_2=1-q_{\rm eff}A^2/8+O(A^4)$. The margin closes at $A^*=0.3103$ for $q_{\rm eff}=4.7$ and at $0.3023$ for
+$q_{\rm eff}=4.8$ (Corollary~\ref{cor:size}).
+The sign of $K_2-1$ is not convention independent. If instead $s=\ln(n/\bar n)$ is harmonic (the finite-amplitude convention
+of Appendix~\ref{app:thmA}), $\gamma\propto e^{q_{\rm eff}A\sin\omega t}$ and $1<K_2\le1.028$ (also certified). For one and the
+same physical cycle, the ceiling relative to $(\pi/2)\Delta MA_1^2$, with $A_1$ the first harmonic of the strain variable used
+in the one-zone model, ranges over $0.977$--$1.061$ at $A=0.3$ and $0.995$--$1.002$ at $A=0.1$ depending on that choice. The
+linearised model cannot decide between them: the difference is $O(A^2)$, as is the chemical anharmonicity of
+Proposition~\ref{prop:nlthermo}. What is robust is that density modulation of a separable rate moves the ceiling by only a few
+per cent at $A\le0.3$. At larger amplitude the modulation detunes the resonance, and the numerical maxima are $0.16$--$0.98$.
+\item \emph{Direct-Urca threshold crossing.} A fluid element whose density crosses the threshold sees a prefactor that
+jumps by a factor $C$; we model it as a smooth step. For $C=3$--$10^3$ the linear peak is exceeded, by up to $1.19$,
+always within $K_2$.
+\item \emph{Non-separable suprathermal Urca} with oscillating $T$, $R=\lambda(n,T)\,u\,P(u/T)$, is not covered by
+Theorem~\ref{thm:Bprime}. Numerically we find no excess (maximum $0.9998$) over $\delta n/n\in[0.02,0.5]$ for both modified
+and direct Urca (Appendix~\ref{app:thmB}).
+\item \emph{A prefactor that is non-monotone in density}, relaxing only near the turning points, reaches $2.37$. An
+explicit sequence of such prefactors attains $8/\pi$ in the limit (Proposition~\ref{prop:sharp}).
+\end{itemize}
+The ceiling holds for \emph{any} rate $R(u,t)$ that drives toward equilibrium (Proposition~\ref{prop:geom}):
+\begin{equation}
+W\le\frac{8}{\pi}\,\frac{\pi}{2}\Delta MA^2=4\Delta MA^2 .
+\end{equation}
+The linear peak is therefore universal only under structural assumptions on the rate; the factor $8/\pi\simeq2.55$ is
+universal.
+
+\emph{Large departures from equilibrium.} If $\partial_y\mu$ stiffens with $|u|$, the relevant strength is the local
+$(\partial_s\mu)^2/\partial_y\mu$ along the cycle, and the equilibrium-$\Delta M$ ceiling can be exceeded. For
+$\mu=u+cu^3$ the excess is a factor $1.42$ at $c=1$ (Proposition~\ref{prop:nlthermo}). For our nucleonic EoSs, a cycle
+harmonic in $\delta n/n$ with amplitude $A_s$ reaches $|\delta\mu|\le|\mathcal A|A_s\simeq0.4$--$41$~MeV, and the
+worst-case factor of Proposition~\ref{prop:nlthermo}(c), evaluated for the electron channel at fixed $Y_\mu$, is
+$1.004$--$1.21$ at $A_s=0.1$ ($\le1.14$ at $2$--$3\,n_0$) and $\le1.71$ at $A_s=0.3$. A direct integration of the electron
+channel with the full $\delta\mu(n,Y_e)$, for a cycle harmonic in $\ln n$, nevertheless gives
+$W\le0.995\,\frac\pi2\max_s\Delta M_e(s)A_s^2$ in all 99 cases (Appendix~\ref{app:thmB}).
+
+Table~\ref{tab:ext} (Appendix~\ref{app:thmB}) lists all extensions with their status: coupled channels with gradient
+kinetics are proven (adversarial search over non-gradient couplings: $\le0.925$), non-reciprocal kinetics refuted, the
+area bound for nonlinear thermodynamics proven when $p(s,\cdot)$ is monotone between the extreme equilibrium compositions.
+
+\emph{From one element to a mode.} Theorem~B needs only $s\in H^1_{\rm per}$, so it applies to the actual strain of a
+mode, including the back-reaction of the relaxation on the oscillation. For a mode coupled self-consistently to relaxing
+elements and driven periodically, the harmonics generated by nonlinear relaxation carry no net dissipation and are
+filtered by the mode (Proposition~\ref{prop:filter}): $W\le H\,\frac{\pi}{2}\Delta M A_1^2$, with $H\le1.0027$ for
+$\Delta M/M_R\le0.184$. A per-cycle window bound covers free ring-down (Lemma~\ref{lem:window}). Coupling between
+distinct modes is not covered.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{bounds_ratios.pdf}
+\caption{Top: maximum over the rate scale of $W/W_{\rm lin}$ for rate laws with a constant prefactor. It never exceeds 1
+(Theorem B). Bottom: the same with a modulated prefactor $\gamma\propto e^{\kappa\sin\omega t}$, compared with the proven
+factor $K_2$ (dashed) and the universal ceiling $8/\pi$ (dotted).}\label{fig:ratios}
+\end{figure}
+
+%=====================================================================
+\section{Relaxation strength of nucleonic matter}\label{sec:micro}
+%=====================================================================
+We computed $M_U$ and $M_R$ for the following EoSs:
+\begin{itemize}
+\item Skyrme SLy4~\cite{Chabanat:1997un}.
+\item Relativistic mean-field models NL3 and FSU2, and $\omega\rho$ families that vary $L$ from $\simeq37$ to $118$~MeV at
+fixed symmetric matter.
+\item DD2~\cite{Typel:2009sy}, our own finite-temperature implementation.
+\item The CompOSE tables of SFHo~\cite{Steiner:2012rk} and HS(DD2). They contain electrons but no muons; we add muons
+ourselves (below).
+\item Two \emph{stress-test} variants of SLy4 with an ad hoc linear symmetry-slope shift ($L=76,106$~MeV at fixed $J$).
+They are not physically consistent EoSs: the symmetry energy becomes negative below $0.019$~fm$^{-3}$ ($L=76$) and
+$0.042$~fm$^{-3}$ ($L=106$), a region that never enters a star (crust below $0.08$~fm$^{-3}$). We keep them only to probe
+the dependence on $L$ and report them separately.
+\end{itemize}
+IU-FSU~\cite{Fattoyev:2010mx} is excluded because $M_{\max}=1.94\,M_\odot$. We call \emph{admissible} the 13 EoSs that
+reproduce their published saturation properties, reach $M_{\max}\ge2\,M_\odot$ and are causal up to $M_{\max}$
+(Table~\ref{tab:eos}); the \emph{physically consistent} set is the 11 of them that are not stress tests. All headline
+numbers refer to the latter.
+
+\input{proofs/eos_table}
+
+\emph{Density convention.} Each EoS has its own saturation density, $0.148$--$0.160$~fm$^{-3}$. Microphysics and mode
+results are quoted at multiples of a fixed reference density, $n_0\equiv0.16$~fm$^{-3}$. In the simulation audit
+(Sec.~\ref{sec:sims}) and in the bar estimate (Sec.~\ref{sec:remnant}) we instead use $n_{\rm sat}\equiv0.15$~fm$^{-3}$,
+the value adopted by Ref.~\cite{Chabanov:2023blf}, so that $2n_{\rm sat}=0.30$~fm$^{-3}$ is their reference point. This
+$n_{\rm sat}$ is a fixed reference value, not the saturation density of any particular EoS.
+
+\emph{Regimes.} The moduli are isentropic: $M_U=n(\partial P/\partial n)_{s,Y_i}$ and $M_R=n(dP/dn)_s$ along the
+respective equilibrium (or steady-state) curve, with $s$ the total entropy per baryon, including trapped neutrinos. We
+cover three regimes:
+\begin{itemize}
+\item cold $npe\mu$;
+\item neutrino-transparent at $T=1$--$10$~MeV, both with the naive condition $\delta\mu=0$ and in the true transparent
+steady state $\Gamma_{nd}=\Gamma_{ec}$, i.e.\ $\mu_n=\mu_p+\mu_l+\mu_\Delta^l(n,T)$ for $l=e,\mu$. Here $\mu_\Delta^l$
+balances the total rates: direct Urca integrated over the full phase space with the finite-temperature nucleon dispersion
+relations of each EoS, plus modified Urca in the Fermi-surface approximation~\cite{Alford:2018lhf,Alford:2021ogv}, without
+neutrino blocking. Our $\mu_\Delta$ reproduces Fig.~4 of Ref.~\cite{Alford:2021ogv} within $\lesssim1$~MeV at $T=3$ and
+5~MeV; this is its validated range. Values at $T=10$~MeV are an extrapolation of the Fermi-surface treatment of modified
+Urca, which is not reliable in the transparent regime~\cite{Tambe:2025evw};
+\item trapped at $Y_L=0.1$--$0.4$, $T=10$--$50$~MeV, with and without a separately conserved muon lepton
+number~\cite{Alford:2021lpp}.
+\end{itemize}
+The finite-temperature steady state is not a thermodynamic equilibrium: there $\Delta M=\mathcal A\,\mathcal A_{\rm eff}/
+|\mathcal B_{\rm eff}|$ has no definite sign, and it can be slightly negative where $\mathcal A$ is small (e.g.\
+$\Delta M/M_R=-1.4\times10^{-4}$ in $npe$ SLy4 at $3n_0$, $T=10$~MeV), so that the density modulation of the steady-state
+balance feeds the oscillation by a negligible amount. With muons the two balances give a kinetic matrix whose
+antisymmetric part is $k\lesssim0.01$ of its diagonal; non-reciprocal kinetics lie outside Theorem~A, but its effect on
+$\max\operatorname{Im}M$ is of order $k^2$, as the example of Proposition~\ref{prop:counter}(c) illustrates (there the
+factor is $\sqrt{1+k^2}\le1+5\times10^{-5}$). The derivations, the estimator cross-checks (Schur complement,
+$\mathcal A^2/|\mathcal B|$ and path derivative agree to $10^{-9}$ in cold and transparent matter) and the comparison
+with the analytic $\zeta_{\max}(n_0)$ of Ref.~\cite{Harris:2025ncu} (reproduced to 1--3\%) are in Appendix~\ref{sec:Seos}.
+
+\emph{Results} ($n\ge n_0$, physically consistent EoSs; Fig.~\ref{fig:qloc}).
+\begin{itemize}
+\item \emph{Cold and transparent.} $\Delta M/M_R\le0.177$ ($Q_{\min,\rm loc}\ge12.3$; FSU2 at $n_0$). The finite-$T$ shift,
+computed for the nine analytic EoSs at $n_0$, $2n_0$, $3n_0$ and $T=1$--10~MeV, changes $\Delta M$ by factors 0.54--1.68
+in $npe\mu$ (the largest increases only where $\Delta M/M_R\sim10^{-3}$) and lowers the maximum to 0.160.
+\item \emph{CompOSE tables with muons.} Subtracting the ideal electron--positron and photon gases from SFHo and HS(DD2)
+leaves their hadronic part, to which we add ideal electrons and muons. In $npe\mu$ matter, $\Delta M/M_R\le0.052$ (cold
+and transparent, $T\le10$~MeV; muons raise $\Delta M$ over $npe$ by factors 1.6--22), and $Q_{\min,\rm loc}\ge39$,
+$2.3\times10^2$ and $5.8\times10^2$ at $n_0$, $2n_0$ and $3n_0$, including the finite-$T$ shift (factors 0.77--1.35).
+HS(DD2) with muons reproduces our DD2 implementation to 0.23\%.
+\item \emph{Trapped.} $\Delta M/M_R\le0.031$ ($\nu_e$ only) and $\le0.044$ with a conserved muon lepton number (analytic
+EoSs; finite differences of interpolated tables are not reliable enough in this regime). The stress test $L=106$
+reaches 0.184 (cold/transparent), 0.052 and 0.066 (trapped).
+\item \emph{Remnant core.} At $2$ and $3\,n_0$, $Q_{\min,\rm loc}\ge28$ and $\ge80$ in every regime for $T\le5$~MeV, with
+and without the finite-$T$ shift; at $T=10$~MeV, where neutrino cooling within one kHz period makes isentropic transparent
+moduli unreliable, $\ge24$ and $\ge75$. The stress test $L=106$ gives $\ge24$ and $\ge50$ ($T\le5$~MeV).
+\item \emph{Heat exchange.} Comparing frozen adiabatic with isothermal $\beta$-equilibrium moduli, the total local
+strength is $\le0.22$ (transparent, $T\le10$~MeV) and $\le0.77$ (trapped at fixed $Y_L$, $T=50$~MeV), which gives
+$Q_{\rm loc}\ge3.4$. Hotter transparent matter, and trapped elements that can also lose lepton number, were not computed.
+Heat exchange between fluid elements is limited by transport; in the diffusive core it is far off resonance at kHz.
+\item By Eq.~\eqref{eq:A}, $Q_{\rm loc}<1$ requires $\Delta M/M_R>2(1+\sqrt2)\simeq4.83$; even $\Delta M/M_R=1$ gives
+$Q_{\rm loc}=2\sqrt2\simeq2.8$.
+\end{itemize}
+
+\emph{Below $n_0$.} Near the crust--core transition ($n\simeq0.08$~fm$^{-3}$) uniform matter approaches the spinodal,
+where $M_R\to0$, and $\Delta M/M_R$ reaches $3$--$8$ although $\Delta M$ itself is small. The physical state there
+(crust, pasta, hot envelope) is outside the uniform-matter model. In three CompOSE tables that contain nuclei and light
+clusters (SFHo, HS(DD2), TNTYST), in transparent $npe$ matter at $T=1$, 5 and 10~MeV with the nuclear composition in
+equilibrium at fixed $Y_q$, we find over $0.02\le n\le0.16$~fm$^{-3}$ (493 points) $\Delta M/M_R\le0.101$ and
+$Q_{\rm loc}\ge20.9$, taking the larger of two estimators and of several finite-difference steps. The resolution of the
+tables limits this estimate: 246 points are flagged unreliable by at least one of three criteria, 161 because the two
+estimators differ by more than 10\% and 117 because they lie next to the cluster--uniform boundary. The maximum (SFHo,
+$T=1$~MeV, $n=0.077$~fm$^{-3}$) is one of them; restricted to the reliable points, $\Delta M/M_R\le0.0924$
+($Q_{\rm loc}\ge22.6$). The large ratios of the uniform-matter model near the spinodal therefore do not survive in these
+nonuniform-matter EoSs.
+
+\emph{Non-nucleonic matter.} Our statements are restricted to nucleonic matter. In three illustrative zero-temperature
+models (Appendix~\ref{sec:Seos}) we find: $\Lambda$ hyperons, $\Delta M/M_R\le1.09$ just above
+the $\Lambda$ onset ($Q_{\rm loc}\simeq2.6$; the nonleptonic rates that relax it are fast at MeV
+temperatures~\cite{Alford:2020pld}, cf.\ Ref.~\cite{Ghosh:2026ldg}); free $u,d,s$ quark matter~\cite{Madsen:1992sx},
+$\le1.3\times10^{-2}$; and a Gibbs quark--hadron mixed phase~\cite{Glendenning:1992vb,Jaikumar:2021jbw}, where the ratio
+exceeds 4.83 in the quark-rich part. In a Maxwell coexistence region $M_R=0$, but only on a surface of zero volume.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{eos_Qmin_local.pdf}
+\caption{Local ceiling $Q_{\min,\rm loc}=2\sqrt{M_RM_U}/\Delta M$ versus density. Top: cold $\beta$ equilibrium for the
+physically consistent EoSs (bands span the $\omega\rho$ families, solid lines their lower envelopes); grey dotted and
+dashed lines are the two SLy4 stress tests; orange dash-dotted lines are the CompOSE tables SFHo and HS(DD2) in $npe$
+matter (with muons added, their $\Delta M$ is larger by factors 1.6--22; see text). Black solid and dotted lines: TNTYST with muons added (central estimate and conservative bound,
+$1$--$3\,n_{\rm sat}$; Appendix~\ref{sec:Slimiter}). Black triangles: the low, medium and high
+prescriptions of Ref.~\cite{Chabanov:2023blf} at $2n_{\rm sat}$ (Sec.~\ref{sec:sims}), converted to $Q_{\rm loc}$ with the
+equilibrium modulus $M_R$ of TNTYST, the EoS of their dynamics. Bottom: envelopes over the physically consistent
+analytic EoSs in the three regimes. The horizontal black line is $Q=1$.}\label{fig:qloc}
+\end{figure}
+
+%=====================================================================
+\section{Mode-level ceiling in general relativity}\label{sec:modes}
+%=====================================================================
+Viscous damping of neutron-star modes has classically been estimated from energy integrals, the dissipated power over
+the mode energy~\cite{Cutler:1987,Cutler:1990}; Gusakov et al.~\cite{Gusakov:2005dz} computed the bulk-viscous damping of
+radial pulsations in general relativity from the non-dissipative eigenmodes and the non-equilibrium modified Urca rate.
+Radial and non-radial perturbations of viscous relativistic stars have recently been formulated in first-order (Eckart,
+BDNK) and Israel--Stewart hydrodynamics~\cite{Redondo-Yuste:2024vdb,Keeble:2026bzo,Mendes:2025oib,Denicol:2026qqk}. Our
+radial result is an exact, complex-modulus variant of the energy-integral estimate. For radial pulsations,
+Chandrasekhar's equation with $\gamma P\to M$ gives an \emph{exact} identity for the dissipative eigenpair
+(Appendix~\ref{app:modeGR}):
+\begin{equation}
+\operatorname{Im}(\omega^2)\,K=\int_0^R e^{(\lambda+\nu)/2}\operatorname{Im}M\,|\theta|^2r^2dr. \label{eq:identity}
+\end{equation}
+Here $K=\int e^{(3\lambda-\nu)/2}(\varepsilon+P)|\xi^r|^2r^2dr$ is the redshifted kinetic integral, and $M$ is evaluated at
+the local frequency $e^{-\nu/2}\omega$. Two elementary facts then give a rigorous bound:
+\begin{itemize}
+\item $Q^{-1}=2\epsilon\le\operatorname{Im}\omega^2/\operatorname{Re}\omega^2$, with $\epsilon=\operatorname{Im}\omega/\operatorname{Re}\omega$;
+\item at complex frequency, a Debye mixture obeys $\operatorname{Im}M\le c(\epsilon)\Delta M/2$, with
+$c(\epsilon)=(\sqrt{1+\epsilon^2}-\epsilon)^{-1}$.
+\end{itemize}
+Together they give, for the radial modes of a stable star,
+\begin{equation}
+Q^{-1}\le\frac{c(\epsilon)}{2}\frac{\int e^{(\lambda+\nu)/2}\Delta M|\theta|^2r^2dr}{\operatorname{Re}(\omega^2)K}, \label{eq:modebound}
+\end{equation}
+for every relaxation time and every damping with $\epsilon<1$. What is new is the factor $c(\epsilon)$ and the
+a-posteriori character: Eq.~\eqref{eq:modebound} must be evaluated with the dissipative eigenfunction. Two weaker forms are
+useful in practice:
+\begin{itemize}
+\item an eigenfunction-free bound, $\operatorname{Im}\omega^2/\operatorname{Re}\omega^2\le q_{\max}(1+G_*/\omega^2_{R,0})$, which is
+rigorous to leading order in the damping and loosens as $1/\omega^2_{R,0}$ toward the turning point;
+\item a survey estimate: Eq.~\eqref{eq:modebound} at $\epsilon=0$, evaluated with the \emph{equilibrium} eigenfunction.
+\end{itemize}
+Here $q_{\max}=\max_r\Delta M/(2\sqrt{M_RM_U})$ is the largest local loss-angle ceiling in the star and $G_*$ the largest
+destabilising contribution of gravity per unit inertia in Chandrasekhar's variational principle
+(Appendix~\ref{app:modeGR}). For the $l=2$ f-mode we use the analogous first-order estimate with the full-GR eigenfunction
+and mode energy; it is not a theorem, because no all-order identity was derived for the polar problem. The compressional
+fraction $F_c$ is the share of the restoring energy stored in comoving compression (Appendix~\ref{app:modeGR}).
+
+\emph{Tests.} The radial solver reproduces the standard $\Gamma=2$, $K=100$ polytrope, and the full-GR f-mode solver
+(Lindblom--Detweiler interior~\cite{Lindblom:1983ps,Detweiler:1985zz}, Zerilli exterior) reproduces its f-mode
+(1.5783~kHz, 0.293~s, against 1.579~kHz and 0.298~s~\cite{Rosofsky:2018vyg}) and the $M\omega(\Lambda)$ relation of
+Ref.~\cite{Chan:2014kua} to 0.24\% on all 45 stars of the survey. Against the complex eigenproblem with
+$M(\omega)=M_R+\Delta M\sum_iw_i\,i\omega\tau_i/(1+i\omega\tau_i)$, Eq.~\eqref{eq:identity} holds to $2\times10^{-6}$;
+Eq.~\eqref{eq:modebound} holds in every case, for constant $\Delta M/M_R$ up to 1 and for realistic profiles (largest
+ratio 0.994), whereas without $c(\epsilon)$ it would be exceeded by up to 38\%; the survey estimate holds in all radial
+cases (ratio $\le0.98$), while the \emph{frozen}-eigenfunction estimate fails already at $\Delta M/M_R=0.01$; and the
+f-mode estimate holds in the complex full-GR eigenproblem (largest ratio 0.89). The eigenfunction-free bound is
+perturbative in $\epsilon$ and fails at $\Delta M/M_R=1$ in a nearly overdamped case. Root counts, residuals and the
+energy normalisation of the f-mode are given in Appendix~\ref{sec:Smodes}.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{modes_dissipative_test.pdf}
+\caption{Measured $Q^{-1}=2\operatorname{Im}\omega/\operatorname{Re}\omega$ of the radial fundamental mode from the dissipative
+eigenproblem (polytrope, $\Gamma=2$), versus $\omega\tau$, for one Debye channel (solid) and two channels with
+$\tau_2/\tau_1=30$ (dashed), for constant $\Delta M/M_R=0.05$ (blue) and $0.3$ (red). Horizontal lines, in the colour of
+the corresponding curves: survey estimate with the equilibrium eigenfunction (dotted) and eigenfunction-free bound
+(dash-dotted). $Q^{-1}$ of the mode exceeds the local ceiling $q_{\rm loc}$ (0.024 and 0.13) because the radial mode stores
+more energy in compression than its total restoring energy ($F_c>1$, Appendix~\ref{app:modeGR}): gravity partly
+cancels the compressional restoring force.}
+\label{fig:diss}
+\end{figure}
+
+\emph{Survey} (cold, non-rotating, stable branch; Fig.~\ref{fig:modes}).
+\begin{itemize}
+\item \emph{Radial F} ($1.2\,M_\odot\le M\le0.97\,M_{\max}$). The survey estimate is $Q_{\min}\approx62$--$580$ for soft
+symmetry energy (SLy4, SFHo, DD2) and 6.9--19 for $L\gtrsim110$~MeV (FSU2, NL3; the stress test $L=106$ gives 6.5--11). In the
+last 3\% in mass below $M_{\max}$ all values fall steeply, to 3.8 for FSU2. The eigenfunction-free bound is 1.3--67 times
+smaller: $Q\ge2.1$--16 in this window and $0.59$--$7.3$ within 3\% of $M_{\max}$. Unstable-branch stars are excluded by
+node counting; $\omega^2_{F,R}$ vanishes within $3\times10^{-4}$ in $n_c$ of $M_{\max}$ for all EoSs.
+\item \emph{Radial F with the crust.} The tables above set $\Delta M=0$ below the crust--core glue point. Adding the
+sub-saturation strength of the nonuniform tables there, $\Delta M=f\,M_R$ with $f=0.1003$ (the largest value found) on
+$0.02\,{\rm fm^{-3}}\le n<n_{\rm glue}$, lowers $Q_{\min}$ by $\le5.0\%$ in this mass window; even $f=0.184$ on the
+whole crust lowers it by $\le11\%$. The crust holds $\le0.62\%$ of the compressional integral there. Only stars below
+$1.2\,M_\odot$, whose crust is thick, change appreciably (by up to 39\% with $f=0.1003$). The minima near $M_{\max}$ are
+unchanged (Appendix~\ref{sec:Smodes}).
+\item \emph{$l=2$ f-mode} (full GR, equilibrium eigenfunction; a first-order estimate, not a theorem;
+$1.4\,M_\odot\le M\le0.99\,M_{\max}$). $F_c\le5.4\times10^{-3}$ and $Q_{\min}\ge2.8\times10^3$ for the physically
+consistent EoSs, including SFHo and HS(DD2) (Table~\ref{tab:fullgr}); the stress test $L=106$ gives
+$F_c\le1.04\times10^{-2}$ and $Q_{\min}\ge1.6\times10^3$. Replacing the glued SLy crust by the model's own nonuniform
+matter (SFHo, HS(DD2)) changes $F_c$ by $\le1.3\%$ and $Q_{\min}$ by $\le2.1\%$. The relativistic Cowling approximation
+overestimates $\omega^2$ by factors 1.3--1.6, $F_c$ by 4.5--30 and the ceiling by 4.8--26, so the Cowling values
+($Q_{\min}\ge4.9\times10^2$ on the same stars) are conservative. The exact dissipative full-GR eigenproblem confirms the
+estimate for the star that sets the minimum (FSU2, $1.4\,M_\odot$; measured $Q\ge3.2\times10^3$). With the hot $\Delta M$
+profile of Sec.~\ref{sec:remnant} the minimum is unchanged; even a uniform $\Delta M/M_R=0.77$, the largest total strength
+with heat exchange, gives $Q_{\min}\simeq4.9\times10^2$. For uniform rotation at remnant-like rates (relativistic Cowling
+with Coriolis and frame-dragging terms, centrifugal deformation neglected) the bound on the co-rotating f-mode damping
+grows by at most 3.0 at 1~kHz, leaving $Q_{\min}\ge9.2\times10^2$ (Appendix~\ref{app:modeGR}).
+\end{itemize}
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{modes_Qmin_vs_mass.pdf}
+\caption{Mode-level survey estimates along cold $\beta$-equilibrium sequences up to $M_{\max}$. Top: radial fundamental
+mode, survey estimate (GR, equilibrium eigenfunction; solid with markers) and eigenfunction-free bound
+$Q=[q_{\max}(1+G_*/\omega^2_{R,0})]^{-1}$ (dotted, same colour). Bottom: $l=2$ f-mode, full GR with the GR mode energy
+(open squares; diamonds for the stress test SLy4$_{L106}$; $1.4\,M_\odot\le M\le0.99\,M_{\max}$, Table~\ref{tab:fullgr}),
+and the relativistic Cowling approximation (thin lines with small dots), which is conservative. Grey lines without
+markers are the stress tests SLy4$_{L106}$ (dashed) and SLy4$_{L76}$ (dash-dotted). HS(DD2) and SFHo are the CompOSE
+tables.}\label{fig:modes}
+\end{figure}
+
+%=====================================================================
+\section{The remnant: bar versus bounce}\label{sec:remnant}
+%=====================================================================
+\emph{Bar.} In the compressible Riemann-S ellipsoids of Lai, Rasio and Shapiro~\cite{Lai:1993ve,Lai:1994hf}, the flow in
+the pattern frame is tangent to the isodensity ellipsoids and divergence free, so $\theta\equiv0$. This is built into the
+ellipsoidal ansatz. In a real remnant, compression comes from differential rotation, as fluid crosses the bar pattern at
+$2|\Omega-\Omega_p|$, from non-ellipsoidal stratification and from secular evolution. We quantify the first. To linear
+order an element is compressed only by the \emph{Lagrangian} density change,
+$\theta=-(\Omega-\Omega_p)\partial_\phi(\Delta n/n)$, not by the Eulerian contrast $\delta n/n$
+(Appendix~\ref{sec:Sbar}); the naive Eulerian estimate overstates the dissipation by factors
+40--900. We take the pattern to be the $l=m=2$ f-mode eigenfunction of the full-GR problem of Sec.~\ref{sec:modes}, which
+includes the metric perturbation in the comoving compression, on non-rotating stars, in a rotation law calibrated on
+Ref.~\cite{Hanauske:2016gia}, and compare the gravitational-wave luminosity $L_{\rm GW}$ of the pattern with the maximal
+bulk-viscous dissipation $\dot E_{\max}$ allowed by Theorem~A. The ratio is independent of the amplitude and of the
+mode normalisation.
+For the physically consistent EoSs on cold stars between $1.8\,M_\odot$ and $0.97\,M_{\max}$,
+$L_{\rm GW}/\dot E_{\max}\ge42$ (median $2.1\times10^3$), and $\ge37$ when $\Delta M=0.184\,M_R$ is imposed throughout the
+sub-saturation envelope as a stress test; restricted to $n\ge n_{\rm sat}$ it is $\ge60$. We then varied the background
+(Appendix~\ref{sec:Sbar}): 46 stars of six families (SLy4, DD2, FSU2, NL3 and the SFHo and HS(DD2) tables), cold at
+$0.99\,M_{\max}$ and hot, isentropic and neutrino transparent with entropy per baryon $s=1$ and 2 at $1.8\,M_\odot$,
+$0.97$ and $0.99\,M_{\max}$ of the hot sequence. With each table's own $\Delta M$ the ratio is $\ge37$ (FSU2, cold,
+$0.99\,M_{\max}$; $\ge41$ for the hot stars), and $\ge30$ with the envelope stress profile (FSU2, $s=2$,
+$0.99\,M_{\max}$). The corresponding damping time is $\tau_{\rm visc}\ge1.2$~s with the inertial-frame energy and
+$\ge0.10$~s with the fluid-frame one. The relativistic Cowling eigenfunction, which neglects the potential perturbation,
+overstates the compression of the outer layers by factors that grow with a hot envelope: there the ratio falls to
+$\ge1.8$ with the own $\Delta M$ and to $0.90$ with the envelope profile (SFHo, $s=2$, $0.99\,M_{\max}$; full GR: 75), so
+we do not quote it as a bound. The bar is thus radiation dominated by a margin larger than the factor $\sim10$ uncertainty
+of the model in $\dot E$.
+
+This conclusion is a model-dependent estimate, not a theorem of the kind proven in Secs.~\ref{sec:A}--\ref{sec:B}.
+\begin{itemize}
+\item \emph{Model uncertainty.} The model (f-mode eigenfunction of a non-rotating star, local-frequency approximation,
+fitted rotation law, linear amplitude) is uncertain by a factor $\sim10$ in $\dot E$; rotation and the nonlinear bar
+amplitude are not included in the background.
+\item \emph{Sub-saturation layer.} With the full-GR eigenfunction, about 30\% of the dissipation at the minimum (6--54\%
+over the grid) comes from the layer $0.08\lesssim n/{\rm fm^{-3}}<n_{\rm sat}$, where the uniform-matter model approaches
+the spinodal; restricted to $n\ge n_{\rm sat}$ the ratio is $\ge60$ (Cowling: 40\% at the minimum, ratio $\ge8.4$). For
+the stress test $L=106$ restricted to $n\ge n_{\rm sat}$, the full-GR eigenfunction raises the ratio over its Cowling value
+by only 1.4--5.0, but the minima, 62--76, are still above the full-star values. In the CompOSE tables with nuclei and
+clusters this layer has $\Delta M/M_R\le0.101$ at $T\le10$~MeV, below the envelope profile that we use as a stress test.
+\item \emph{Thermal state.} In the hot shear layers ($T\sim30$--$50$~MeV), neutrino cooling acts within a kHz period,
+so the isentropic relaxation strength is not self-consistent there.
+\end{itemize}
+
+\emph{Bounce.} The quasi-radial bounce is compressional. Its proxy, the radial fundamental mode, has $Q_{\min}$ from a few
+(stiff $L$, or any EoS near $M_{\max}$) to hundreds (soft $L$, away from $M_{\max}$), and the sub-saturation relaxation of
+the crust changes this by $\le11\%$ for $M\ge1.2\,M_\odot$. Remnants are hot, rotating and often close to collapse, so the
+relevant regime may be the one where the ceiling is loosest. Our cold-star numbers should be read as $Q_{\min}$ as a
+function of how close the star is to the turning point, not as remnant predictions.
+
+\emph{Other damping channels of the bounce.} In a non-rotating star a purely radial mode does not radiate gravitational
+waves at linear order. In the rotating remnant the quasi-radial mode acquires non-spherical components and couples to the
+$m=2$ deformation: the combination frequencies $f_2\pm f_0$ are seen in merger spectra~\cite{Stergioulas:2011gd}, and
+nonlinear radial--nonradial coupling transfers energy into polar modes that do radiate~\cite{Passamonti:2007tm}.
+Axisymmetric pulsations of rapidly rotating relativistic stars are damped near mass shedding even without
+viscosity~\cite{Dimmelmeier:2005zk}, nonlinear coupling among radial modes transfers energy between
+them~\cite{Sperhake:2001xi}, and at the amplitudes of the first bounce the low-density envelope can steepen into shocks.
+Thermal conduction and shear viscosity are unimportant on merger time scales unless neutrinos are
+trapped~\cite{Alford:2017rxf}. All these channels add to the bulk-viscous one; none of them is constrained by our
+ceiling, which bounds only the reaction-driven part.
+
+%=====================================================================
+\section{Simulations and gravitational waves}\label{sec:sims}
+%=====================================================================
+\emph{Consistency criterion.} In a Maxwell--Cattaneo/MIS code that adds $\Pi$ to the equilibrium pressure, near equilibrium
+$c_\infty^2=c_0^2+\zeta/[\tau_\Pi(\varepsilon+P)]$~\cite{Camelio:2022ljs}. Consistency with the EoS that drives the
+dynamics therefore requires
+\begin{equation}
+\zeta/\tau_\Pi=\Delta M(n,T,Y)\quad\text{and}\quad c_\infty\le1 \label{eq:admiss}
+\end{equation}
+in linear response, and the local ceiling~\eqref{eq:A} then follows. Codes that evolve the composition explicitly already
+use the frozen pressure; they satisfy Eq.~\eqref{eq:admiss} by construction and must not add $\Pi$, which would count the
+reactions twice~\cite{Hammond:2021vtv,Celora:2022nbp}. Applying the criterion to tabulated EoSs requires reliable
+derivatives at fixed composition; in the trapped regime, finite differences of interpolated tables are not yet reliable
+enough.
+
+\emph{Audit} (Table~\ref{tab:adm}; $n=2n_{\rm sat}$ with $n_{\rm sat}=0.15$~fm$^{-3}$; details in
+Appendix~\ref{sec:Slimiter}).
+\begin{itemize}
+\item \emph{Chabanov \& Rezzolla, PRL}~\cite{Chabanov:2023blf}. The quoted one-digit $\hat\zeta$ is the resonant peak at
+1~kHz, so $\Delta M=2\omega\hat\zeta=3.1$, $7.8$ and $18.8$~MeV\,fm$^{-3}$; the closed formula of the PRL for $\zeta/\tau$,
+$2k_e\rho^3(dY_e^{\rm eq}/d\rho)^2$, gives $2.87$, $7.67$ and $18.45$~MeV\,fm$^{-3}$ at the same density. For lower bounds on
+the ratios below we use the smaller of the two. These values follow from the authors' schematic composition model, an
+imposed $Y_e^{\rm eq}(\rho)$; the authors varied the viscosity parametrically on a fixed EoS to explore its effect, and the
+comparison asks only how those values relate to the relaxation strength of that EoS and of nucleonic matter generally.
+The EoS of their dynamics is TNTYST~\cite{Togashi:2017mjp} ($J=30$, $L=35$~MeV, below our softest $L$). From its
+composition-resolved CompOSE table we computed its relaxation strength directly.
+  \begin{itemize}
+  \item TNTYST's equilibrium electron fraction is nearly constant ($Y_e^{\rm eq}=0.038$--$0.040$ at $1$--$3\,n_{\rm sat}$);
+  only the muons, which appear near $n_{\rm sat}$, make $Y_p^{\rm eq}$ grow with density. With ideal electrons and muons
+  added to its hadronic part, $\Delta M(2n_{\rm sat})=0.088$~MeV\,fm$^{-3}$ ($\Delta M/M_R=1.9\times10^{-3}$,
+  $Q_{\rm loc}=1.0\times10^3$), dominated by the muon channel; the conservative bound over nine table interpolants and
+  finite-difference steps is $<0.14$~MeV\,fm$^{-3}$. The low, medium and high values exceed it by factors $\ge20$, $\ge56$
+  and $\ge134$ (about 33, 88 and 211 at the central estimate).
+  \item The dynamics itself uses the cold $\beta$-equilibrated $npe$ slice of the table, without muons. In $npe$ matter
+  TNTYST's $\Delta M(2n_{\rm sat})$ is $9.0\times10^{-4}$~MeV\,fm$^{-3}$ at the central estimate, but the interpolation
+  variants range from $-4.2\times10^{-3}$ to $2.7\times10^{-3}$, so not even its sign is resolved; against the $npe$ bound
+  (0.0138) the three values exceed it by $\ge2.0\times10^2$, $\ge5.5\times10^2$ and $\ge1.3\times10^3$. We quote the
+  $npe\mu$ comparison as the conservative and physically preferable one.
+  \item Against our eleven physically consistent EoSs, most of which have larger $L$ and steeper $Y_e^{\rm eq}(n)$, the low
+  value lies within their range, the medium value is $\ge1.12$ times above it, and the high value, which the authors label
+  unrealistic, is $\ge2.69$ times above it (at $2n_{\rm sat}$ their $\Delta M$ ranges from 0.146, SFHo, to
+  6.84~MeV\,fm$^{-3}$, NL3). Three of these EoSs (NL3,
+  NL3$\omega\rho_{0.03}$ and FSU2) have $R_{1.4}>13.5$~km and are disfavoured by GW170817 (Table~\ref{tab:eos}); without
+  them the largest value is 2.87 (NL3$\omega\rho_{0.06}$), which the low prescription matches (ratio 0.998 with the PRL
+  formula, 1.09 with $2\omega\hat\zeta$) and the medium and high ones exceed by $\ge2.66$ and $\ge6.42$.
+  \end{itemize}
+\item \emph{Chabanov \& Rezzolla, PRD}~\cite{Chabanov:2023abq}. Their Eq.~(31) caps $\zeta/\tau$ at
+$(e+p)(c_{\max}^2-c_s^2)$, i.e.\ $c_\infty=c_{\max}$, with $c_s$ the equilibrium sound speed of their hybrid EoS (we take
+the PRL value $c_{\max}=0.99$). In their merger runs ($\zeta_h=(2$--$10)\times10^{29}$~g\,cm$^{-1}$\,s$^{-1}$,
+$\tau_h\simeq2.7\times10^{-4}$~ms) the cap is active for $n\ge1.81\,n_{\rm sat}$ in every run, for every EoS we use and every
+$T\le30$~MeV; there $\zeta/\tau$ is set by causality rather than by weak interactions, and it implies
+$\Delta M/M_R\simeq1.2$--$5.7$, i.e.\ $Q_{\rm loc}\simeq0.9$--$2.5$, which includes $Q_{\rm loc}<1$. With the TNTYST cold
+slice itself, the capped value (252~MeV\,fm$^{-3}$ at $2n_{\rm sat}$) exceeds TNTYST's own $\Delta M$ by a factor
+$\ge1.8\times10^3$ at $2n_{\rm sat}$ and $\ge4.5\times10^2$ everywhere in the active region $1.81\le n/n_{\rm sat}\le3$,
+and the largest $\Delta M$ of our eleven EoSs by $\ge36$ and $\ge33$. (Their constant-$\zeta$ tests on isolated stars use
+much smaller $\zeta$, and there the cap is inactive.)
+\item \emph{Reactive-mixture evolutions}~\cite{Camelio:2022ljs,Camelio:2022fds,Most:2022yhe} satisfy Eq.~\eqref{eq:admiss}
+by construction.
+\item \emph{Most et al.~2021}~\cite{Most:2021zvc} post-processed a simulation with viscosity estimates from other EoSs.
+It is not a dynamical prescription, so it is not audited.
+\end{itemize}
+
+\begin{table*}[t]
+\caption{Relaxation strength implied by published prescriptions, compared with microphysics at $n=2n_{\rm sat}$,
+$n_{\rm sat}=0.15$~fm$^{-3}$. Second column: the PRL closed formula for $\zeta/\tau$ (the smaller of the two estimates in
+the text; $2\omega\hat\zeta$ gives 3.1, 7.8 and 18.8). Third column: ratio to $\Delta M$ of TNTYST, the EoS of the C\&R
+dynamics, computed from its composition-resolved CompOSE table with muons added ($npe\mu$; conservative bound; central
+estimates and the $npe$ comparison in the text). Fourth column: ratio to the range of $\Delta M$ of our eleven physically
+consistent EoSs (nine analytic EoSs and the CompOSE tables SFHo and HS(DD2) with muons added, all in $npe\mu$ matter,
+at $T=0$ and, for the tables, $0.2$~MeV). Lower ends
+are rounded down and upper ends up (\texttt{src/via1/eos/rev5\_table2.py}). The PRD cap is evaluated in linear response at
+$2n_{\rm sat}$, with the minimum over its active region $1.81\le n/n_{\rm sat}\le3$ in parentheses.}\label{tab:adm}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+Prescription & $\Delta M$ [MeV\,fm$^{-3}$] & $\div\,\Delta M_{\rm TNTYST}$ & $\div\,\Delta M_{\rm this\ work}$\\
+\hline
+C\&R PRL, low & 2.87 & $\ge20$ & 0.419--20\\
+C\&R PRL, medium & 7.67 & $\ge56$ & 1.12--53\\
+C\&R PRL, high & 18.45 & $\ge134$ & 2.69--127\\
+C\&R PRD cap (active in mergers) & 252 (234--313) & $\ge1.8\times10^3$ ($\ge4.5\times10^2$) & $\ge36$ ($\ge33$)\\
+Reactive mixtures & $=\Delta M$ & --- & consistent\\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\emph{Gravitational waves.} The amplitude damping time of a mode of frequency $f$ obeys $\tau_{\rm visc}\ge Q_{\min}/(\pi f)$.
+\begin{itemize}
+\item With the full-GR f-mode proxy ($Q_{\min}\ge2.8\times10^3$ for the physically consistent EoSs,
+$1.4\,M_\odot\le M\le0.99\,M_{\max}$) and a remnant $f_2=2.5$--$3.5$~kHz, $\tau_{\rm visc}\ge0.25$--$0.35$~s; the stress test
+$L=106$ gives $\ge0.15$--$0.21$~s. The Cowling estimate on the same stars, which is conservative, gives $\ge44$--$62$~ms.
+Relaxation in a hot low-density envelope, which the cold tables omit, could lower these values; it is not included.
+\item For a damped sinusoid $h=\mathcal{H}e^{-\Gamma t}\cos(2\pi ft+\phi)$ in locally white noise, the Fisher
+matrix for $(\mathcal{H},f,\Gamma,\phi)$, with a known start time and an observation window long compared with $1/\Gamma$,
+gives $\sigma_\Gamma/\Gamma=2/\rho$ (cf.\ the ringdown Fisher analysis of Ref.~\cite{Berti:2005ys}), independently of $Q$.
+Resolving the maximal viscous contribution at $1\sigma$ therefore needs $\rho\gtrsim2Q_{\min}/Q_{\rm tot}$. For
+illustration, with $f_2=3$~kHz and a total amplitude damping time of 20~ms ($Q_{\rm tot}\simeq190$), this is $\rho\approx30$
+at $1\sigma$ and $\approx89$ at $3\sigma$.
+\end{itemize}
+Signal-to-noise ratios of this order are not excluded for nearby events in third-generation detectors, so the conclusion
+does not rest on $\rho$. It rests on systematics: the non-viscous damping and the frequency drift of $f_2$ are not known to
+the precision of the viscous contribution, $Q_{\rm tot}/Q_{\min}\lesssim7\%$ of the damping rate in this example. Bulk
+viscosity at or below the ceiling is therefore unlikely to be identifiable through the direct damping of the $f_2$ peak.
+This argument bounds only the \emph{direct} viscous damping of $f_2$. It does not exclude indirect effects, such as changes
+of the remnant's structure, spin or collapse time caused by damping the quasi-radial bounce, or by viscous changes to its
+temperature and composition. Simulations in the two non-dissipative limits of instantaneous and frozen reactions, which
+correspond to $M_R$ and $M_U$, give post-merger signals that differ only slightly, yet distinguishably with the Einstein
+Telescope if the EoS is otherwise well constrained~\cite{Hammond:2022uua}. Ref.~\cite{Chabanov:2023blf} reports an upward
+$f_2$ shift of $\simeq4\%$ ($\lesssim100$~Hz), which the authors attribute to larger bar deformations and a faster-spinning
+core, alongside the damping of the collision-and-bounce oscillations. We have not estimated the size of the indirect
+shifts allowed by our ceilings.
+
+%=====================================================================
+\section{Discussion}
+%=====================================================================
+\emph{Relation to earlier work.} The single-channel local ceiling and the rate-independent minimum dissipation time are in
+Refs.~\cite{Alford:2019qtm,Harris:2025ncu}; their dependence on the symmetry energy is analysed in
+Refs.~\cite{Harris:2025ncu,Yang:2025yoo}. The saturation of suprathermal viscosity was observed by
+AMS~\cite{Alford:2010gw,Alford:2011pi}. The radial identity is an exact variant of the classical energy-integral estimates
+of viscous mode damping~\cite{Cutler:1987,Cutler:1990}. New here:
+\begin{itemize}
+\item a proof for arbitrary rate laws, its explicit modification for density-modulated prefactors, the sharp $8/\pi$
+ceiling, and the identified mechanisms that exceed the linear peak;
+\item the multichannel bound, with its exact domain and the correct multichannel $\Delta M$;
+\item the complex-modulus factor $c(\epsilon)$ that makes the radial bound rigorous a posteriori;
+\item the consistency audit of simulation prescriptions.
+\end{itemize}
+Formulations of viscous stellar perturbations in first-order and Israel--Stewart
+hydrodynamics~\cite{Redondo-Yuste:2024vdb,Keeble:2026bzo,Mendes:2025oib,Denicol:2026qqk} prescribe $\zeta$ (and $\tau_\Pi$)
+and compute the modes; for an Israel--Stewart closure, Eq.~\eqref{eq:admiss} ties $\zeta/\tau_\Pi$ to the EoS, and our
+ceilings then bound the damping they can find for any $\tau_\Pi$.
+
+\emph{Consistency with Ref.~\cite{Urbina-Gonzalez:2026fck}.} There, exceptional points of relativistic oscillations with
+causal bulk relaxation require $v_{\rm FR}\gtrsim3v_\beta$, i.e.\ $\Delta M/M_R\gtrsim8$, and a representative $npe\mu$
+Urca estimate, $\Delta M/M_R\approx0.034$, lies more than two orders of magnitude below. Over all eleven EoSs and
+$n\ge n_0$ the largest value found here, 0.177, is still 45 times smaller, and even with heat exchange the strength stays
+an order of magnitude below.
+
+\emph{Limitations.}
+\begin{itemize}
+\item Mode results use cold, non-rotating stars. For uniform rotation the f-mode bound was computed to first
+order in $\Omega$ and frame dragging, without centrifugal deformation; $O(\Omega^2)$ terms may change the eigenfunction
+part by tens of percent (Appendix~\ref{app:modeGR}). The bar model uses non-rotating backgrounds and a linear amplitude.
+\item The mode bound is rigorous only a posteriori, for radial modes.
+\item Relaxation in the hot low-density envelope is treated only through transparent $npe$ CompOSE tables at
+$T\le10$~MeV; hotter or trapped low-density matter is not covered. Exotic phases are treated only in illustrative
+zero-temperature models. The finite-$T$ shift of $\beta$ equilibrium uses Fermi-surface modified Urca, validated at
+$T=3$--5~MeV, and neglects purely leptonic $\mu\leftrightarrow e$ processes. Above $T\simeq5$~MeV, neutrino cooling within
+one kHz period makes isentropic transparent moduli unreliable.
+\item Large-amplitude chemical nonlinearity can raise the effective strength, by a worst-case factor $\le1.21$ at
+$\delta n/n=0.1$ and $\le1.71$ at $0.3$ for our EoSs; it is evaluated for the electron channel only.
+\item Neutrino reabsorption, which reduces Urca damping~\cite{Thakur:2026kmo}, acts only on the rate and cannot raise the
+ceiling.
+\end{itemize}
+
+%=====================================================================
+\section{Conclusions}
+%=====================================================================
+The energy that weak-interaction bulk viscosity can extract per cycle is controlled by the equilibrium relaxation strength.
+It is capped at the linear resonant peak for linear relaxation in the Stieltjes class and for nonlinear rates with
+time-independent prefactors; with density-modulated prefactors the cap becomes $K_2$ times the peak, with
+$K_2=0.977$--$1.061$ for separable modified-Urca rates at $A\le0.3$ (the sign of $K_2-1$ set by the finite-amplitude
+strain convention) and up to $1.19$ for direct-Urca threshold crossing; for any relaxing rate the cap is $8/\pi$ times the
+peak. For physically consistent nucleonic EoSs at $n\ge n_0$, $\Delta M/M_R\le0.18$, including the finite-$T$ $\beta$ shift
+and trapped muon flavour, and $Q_{\min,\rm loc}\ge28$ at $2n_0$ for $T\le5$~MeV ($\ge24$ at 10~MeV); including heat
+exchange the strength stays below unity. Both are far from $Q<1$. At mode level, the full-GR f-mode has
+$Q_{\min}\ge2.8\times10^3$ for $1.4\,M_\odot\le M\le0.99\,M_{\max}$, while the radial bounce can be damped appreciably only
+for stiff symmetry energy or near collapse, a conclusion that the sub-saturation relaxation of the crust changes by
+$\le11\%$ above $1.2\,M_\odot$. A model-dependent estimate with the full-GR f-mode eigenfunction puts the bulk-viscous damping of the $m=2$ bar below
+gravitational radiation by a factor $\ge30$ on 46 cold and hot backgrounds of six EoS families, larger than the factor
+$\sim10$ model uncertainty; with the relativistic Cowling eigenfunction this margin is not robust. Our gravitational-wave argument bounds only the direct damping of $f_2$,
+not indirect, bounce-mediated changes. Eq.~\eqref{eq:admiss} gives a simple consistency check for viscous prescriptions
+in simulations.
+
+\section*{Data availability}
+The code, numerical results and figures of this work are openly available at
+\url{https://doi.org/10.5281/zenodo.XXXXXXX} [DOI to be inserted by the author] and at
+\url{https://github.com/orlandoue/neutron-star-oscillation}. Every number quoted in the paper is
+produced by a versioned script, and each result file records its provenance (script, version and date). A machine-generated
+table lists every number quoted in the paper with its unrounded value, rounding direction and source file
+(\path{results/quoted_numbers.md}). The repository contains:
+\begin{itemize}
+\item the numerical checks of Theorems A and B and their extensions, including the scans over rate laws, the adversarial
+searches, and the ball-arithmetic (Arb) certification of the $K_2$ bounds with its independent interval-arithmetic cross-check;
+\item the equation-of-state calculations of $M_U$ and $M_R$, including the finite-temperature $\beta$-equilibrium shift and
+the trapped regime with muon flavour;
+\item the relativistic mode solvers (radial, relativistic Cowling and full-GR Lindblom--Detweiler), the dissipative
+eigenvalue tests and the mode surveys;
+\item the audit of simulation prescriptions, the limiter profile and the bar-compression model;
+\item an automated test suite.
+\end{itemize}
+A Makefile regenerates all results and figures (\texttt{make results figures}; many CPU hours). The CompOSE tables
+(SFHo, HS(DD2), TNTYST) are not redistributed; their sources and checksums are given in the code. The computer-assisted
+proofs require python-flint (Arb), which is listed among the pinned dependencies.
+
+\appendix
+\input{proofs/thmA}
+\FloatBarrier
+\input{proofs/thmB}
+\FloatBarrier
+\input{proofs/mode_bound_GR}
+\FloatBarrier
+
+%=====================================================================
+\section{Relaxation strength: validation and details}\label{sec:Seos}
+%=====================================================================
+\emph{Equations of state.} The saturation properties, maximum masses and radii of the 13 admissible EoSs are in
+Table~\ref{tab:eos}. For NL3 with $\omega\rho$ couplings and FSU2 we follow the parameter sets cited
+there; DD2 is our own finite-temperature implementation; SFHo, HS(DD2) and TNTYST are CompOSE tables (sources and
+checksums in \path{src/via1/eos/compose.py}). The two SLy4 stress tests add $n(1-2x)^2\Delta L\,u/3$, $u=(n-n_0)/n_0$,
+to the energy per volume, which shifts $L$ at fixed $J$; their symmetry energy becomes negative below $0.019$ and
+$0.042$~fm$^{-3}$.
+
+\emph{Estimator checks.} The Schur complement of the composition Hessian, $\mathcal A^2/|\mathcal B|$ (the
+susceptibilities $A$, $B$ of Ref.~\cite{Harris:2025ncu}, renamed to avoid confusion with the strain amplitude) and
+differentiation along the equilibrium path agree to $10^{-9}$ in cold and transparent matter. In trapped matter, after
+using exact lepton derivatives, Schur and $\bm{\mathcal A}^{\sf T}|\mathcal B|^{-1}\bm{\mathcal A}$ agree to
+$\le2\times10^{-8}$ and the path derivative to $\le4\times10^{-6}$; an earlier 1--7\% spread was finite-difference
+truncation where $Y_\nu=Y_L-Y_e\simeq0$. Finite differences of interpolated tables are unreliable in the trapped
+regime, so trapped values are quoted only for the analytic EoSs.
+
+\emph{Comparison with Harris.} With the parabolic functional of Ref.~\cite{Harris:2025ncu} we reproduce its analytic
+$\zeta_{\max}(n_0)$ to 1--3\%. At 1~kHz, $\zeta_{\max}(n_0)$ ranges over $5.9\times10^{27}$--$2.3\times10^{29}$ ($npe$)
+and $1.8\times10^{28}$--$3.4\times10^{29}$~g\,cm$^{-1}$\,s$^{-1}$ ($npe\mu$). Muons raise $\Delta M$ by factors 1.04--15
+at $n_0$--$2n_0$; the factor is small for stiff $L$.
+
+\emph{Multichannel strength.} For $npe\mu$ matter the sum of the per-channel strengths $\mathcal A_i^2/|\mathcal B_{ii}|$
+overestimates the Schur complement $\bm a^{\sf T}G^{-1}\bm a$ by factors 1.02--1.62 (nine analytic EoSs,
+$n_0$--$3n_0$, cold and transparent; \path{results/eos_map_<EoS>.csv}).
+
+\emph{Transparent steady state.} The steady state $\Gamma_{nd}=\Gamma_{ec}$ is imposed separately for electrons and
+muons, $\mu_n=\mu_p+\mu_l+\mu_\Delta^l(n,T)$, with direct Urca integrated over the full phase space with the
+finite-temperature nucleon dispersion relations of each EoS and modified Urca in the Fermi-surface approximation with
+the deviation $\xi=\delta\mu/T$~\cite{Alford:2018lhf,Alford:2021ogv}, without neutrino blocking; purely leptonic
+$e\leftrightarrow\mu$ conversion is neglected. Our $\mu_\Delta$ reproduces Fig.~4 of Ref.~\cite{Alford:2021ogv} (IUF)
+within $\lesssim1$~MeV at $T=3$ and 5~MeV over $1$--$6\,n_0$. At $T=10$~MeV the values are an extrapolation of the
+Fermi-surface treatment of modified Urca, whose reliability in the transparent regime is limited~\cite{Tambe:2025evw}.
+
+Linearising the net rate about the steady state, $n\dot Y_p=\lambda(\delta\mu-\mu_\Delta)$ with $\lambda>0$, the reaction
+is driven by $u=\delta\mu-\mu_\Delta(n,T)$. A compression at fixed $s$ and $Y_p$ changes $u$ by
+$\mathcal A_{\rm eff}\,\delta n/n$, with $\mathcal A_{\rm eff}=\mathcal A-n\,d\mu_\Delta/dn|_s$, whereas the pressure
+responds to $\delta Y_p$ through $(\partial P/\partial Y_p)_{n,s}=-n\mathcal A$ (a Maxwell relation). Eliminating
+$\delta Y_p$ gives one Debye term, $M(\omega)=M_U-\Delta M/(1+i\omega\tau)$, with $\tau^{-1}=\lambda|\mathcal B_{\rm eff}|$
+and $\Delta M=\mathcal A\,\mathcal A_{\rm eff}/|\mathcal B_{\rm eff}|$.
+\begin{itemize}
+\item In equilibrium ($\mu_\Delta=0$) the two couplings coincide and $\Delta M=\mathcal A^2/|\mathcal B|$.
+\item In the steady state, maintained by a continuous release of chemical energy into neutrinos and heat, the couplings
+differ and $\Delta M$ has no definite sign. The shift changes $\Delta M$ by factors 0.54--1.68 ($npe\mu$, nine analytic
+EoSs, $n_0$--$3n_0$, $T=1$--10~MeV; \path{results/eos_rev5_shift_npemu.csv}); the largest increases occur only where
+$\Delta M/M_R\sim10^{-3}$.
+\item Where $\mathcal A$ is small, $\mathcal A_{\rm eff}$ can have the opposite sign. In $npe$ SLy4 at $3n_0$ and
+$T=5$, 10~MeV, $\Delta M/M_R=-3.5\times10^{-5}$ and $-1.4\times10^{-4}$, so that
+$\operatorname{Im}M=\Delta M\,\omega\tau/(1+\omega^2\tau^2)<0$: the density modulation of the steady-state balance feeds
+the oscillation, by a negligible amount. The hypothesis $\Delta M\ge0$ of Theorem~A fails there, but
+$|\operatorname{Im}M|\le|\Delta M|/2$ still holds.
+\item With muons there are two balances, with $\mu_\Delta^e\ne\mu_\Delta^\mu$ (e.g.\ 15.8 and 10.3~MeV for DD2 at $2n_0$
+and $T=5$~MeV). Linearising the two net rates in the two affinities, $\bm R=K(\bm d-\bm d^*)$, the off-diagonal elements
+are 1.0--1.6\% of $\sqrt{K_{ee}K_{\mu\mu}}$, and $K_{e\mu}\ne K_{\mu e}$ by 0.1--1.0\% of $\sqrt{K_{ee}K_{\mu\mu}}$. This
+does not contradict Onsager reciprocity, which concerns fluctuations about equilibrium, where each channel's net rate
+vanishes at zero affinity for any composition and $K$ is diagonal. The kinetic matrix does not enter $M_U$ or
+$M(\omega\to0)$, so the total $\Delta M$ is unaffected; the asymmetry changes how $\Delta M$ is shared between the two
+relaxation times. Its effect on $\max\operatorname{Im}M$ is of order $k^2$, with $k\lesssim0.01$ the antisymmetric part
+relative to the diagonal, as the example of Proposition~\ref{prop:counter}(c) illustrates.
+\end{itemize}
+
+\emph{CompOSE tables with muons} (\path{src/via1/eos/rev7_compose_npemu.py}, \path{results/eos_rev7_compose_npemu_*}).
+The tables SFH(SFHo) and HS(DD2) contain nucleons, nuclei, electrons, positrons and photons, but no muons. At every table
+node $(T,n_B,Y_q)$ we subtract the ideal relativistic electron--positron gas at the tabulated $\mu_e=\mu_l-\mu_q$ and the
+photon gas, which leaves the hadronic part with $\mu_n=\mu_b$ and $\mu_p=\mu_b+\mu_q$; we then add ideal electrons and muons
+with $Y_p=Y_e+Y_\mu$ in $\beta$ equilibrium, $\mu_n-\mu_p=\mu_e=\mu_\mu$ (in the transparent steady state, with the two
+balances of the main text). The hadronic quantities are interpolated with cubic tensor B-splines in $(\ln T,\ln n_B,Y_q)$,
+and the moduli use fourth-order finite differences with relative step 0.03 (about half the grid spacing). ``Cold'' means
+$T=0.2$~MeV, the lowest temperature whose stencil stays inside the table.
+\begin{itemize}
+\item \emph{Checks.} The net electron density of the ideal gas at the tabulated $\mu_e$ equals $Y_qn_B$ to
+$6.2\times10^{-7}$ (relative); removing and restoring the electrons reproduces the table's own $npe$ moduli, $\Delta M$ to
+$1.2\%$ and $M_R$ to $10^{-4}$; halving the step changes the steady-state $\Delta M$ by $\le1.2\times10^{-4}$; and HS(DD2)
+with muons reproduces $\Delta M/M_R$ of our DD2 implementation ($npe\mu$, same nucleon model) to $0.23\%$.
+\item \emph{Results} ($n_0$--$3n_0$, $T=0.2$--10~MeV). $\Delta M/M_R\le0.0516$ (SFHo) and $\le0.0416$ (HS(DD2)), both at
+$n_0$ and cold; muons raise $\Delta M$ over $npe$ by factors 2.7--22 (SFHo) and 1.6--2.6 (HS(DD2)). The finite-$T$ shift
+changes $\Delta M$ by factors 0.86--1.18 (SFHo) and 0.77--1.35 (HS(DD2)). Over both, $Q_{\min,\rm loc}\ge39$, $2.3\times10^2$
+and $5.8\times10^2$ at $n_0$, $2n_0$ and $3n_0$.
+\end{itemize}
+
+\emph{Below $n_0$.} Three CompOSE tables that contain nuclei and light clusters (SFHo, HS(DD2), TNTYST) were evaluated in
+transparent $npe$ matter at $T=1$, 5 and 10~MeV with isentropic moduli; the slow variable is $Y_q$, with the nuclear
+composition in equilibrium at fixed $Y_q$. Over $0.02\le n\le0.16$~fm$^{-3}$ we evaluated 493 points, refined around the
+dissolution density, with two estimators (Schur complement and $\mathcal A^2/|\mathcal B|$) and several finite-difference
+steps (\path{results/eos_rev5_subsat.csv}).
+\begin{itemize}
+\item Taking the larger estimator and the worst step, $\Delta M/M_R\le0.101$ ($Q_{\rm loc}\ge20.9$); the maximum is in
+SFHo at $T=1$~MeV and $n=0.077$~fm$^{-3}$, where the two estimators differ by 14\%. The central values are $\le0.0881$.
+\item A point is flagged unreliable if the estimators differ by more than 10\% (161 points), if it lies within $d\ln n=0.2$ of
+the cluster--uniform boundary (117), or if the spread over finite-difference steps exceeds 10\%; 246 points are flagged by at least one
+criterion. Over the reliable points $\Delta M/M_R\le0.0924$ ($Q_{\rm loc}\ge22.6$).
+\item Where heavy nuclei are present $\Delta M$ is small. The maximum lies just above the density where they dissolve
+($0.04$--$0.08$~fm$^{-3}$ at $T=1$--5~MeV for SFHo and HS(DD2)), in very neutron-rich uniform matter.
+\end{itemize}
+
+\emph{Non-nucleonic matter.} We computed $\Delta M/M_R=c_{\rm fr}^2/c_{\rm eq}^2-1$ in three illustrative
+zero-temperature models.
+\begin{itemize}
+\item \emph{$\Lambda$ hyperons} (NL3 with $\Lambda$s, $x_\omega=2/3$, $U_\Lambda=-28$~MeV). The ratio peaks just above
+the $\Lambda$ onset, at $0.99$ when only strangeness equilibrates~\cite{Ghosh:2026ldg} and at $1.09$ with full
+equilibrium ($Q_{\rm loc}\simeq2.6$). The nonleptonic rates that relax it are too fast for kHz oscillations at MeV
+temperatures~\cite{Alford:2020pld}; our ceiling does not depend on them.
+\item \emph{Free $u,d,s$ quark matter}, non-leptonic channel $u+s\leftrightarrow d+u$~\cite{Madsen:1992sx}:
+$4\times10^{-4}$--$1.3\times10^{-2}$ for $m_s=100$--$150$~MeV.
+\item \emph{Gibbs quark--hadron mixed phase}~\cite{Glendenning:1992vb} (NL3 with an MIT bag). The ratio exceeds 4.83 in
+the quark-rich part of the phase, for quark fractions $\gtrsim0.5$--$0.75$ (cf.\ the two sound speeds of
+Ref.~\cite{Jaikumar:2021jbw}). This is an upper bound on the weak relaxation strength, because the frozen modulus also
+freezes phase conversion, which is not purely weak.
+\end{itemize}
+
+\emph{Large-amplitude chemical nonlinearity.} The worst-case factor of Proposition~\ref{prop:nlthermo}(c), evaluated
+for the electron channel at fixed $Y_\mu$ along a cycle harmonic in $\delta n/n$, is $1.004$--$1.21$ at $A_s=0.1$
+($\le1.14$ at $2$--$3\,n_0$) and $\le1.71$ at $A_s=0.3$ (\path{results/rev4_math_anharm_summary.json}).
+
+%=====================================================================
+\section{Mode solvers: tests and per-EoS ranges}\label{sec:Smodes}
+%=====================================================================
+\emph{Radial solver.} It reproduces the standard $\Gamma=2$, $K=100$ polytrope: $M=1.400\,M_\odot$, $R=14.15$~km, radial F
+and H1 at 1.4425 and 3.954~kHz. The complex eigenproblem with $M(\omega)=M_R+\Delta M\sum_iw_i\,i\omega\tau_i/(1+i\omega\tau_i)$
+was solved for one and two channels, $\omega\tau\in[0.02,50]$ and constant $\Delta M/M_R\in\{0.01,0.05,0.3,1\}$.
+\begin{itemize}
+\item The identity~\eqref{eq:identity} holds to $2\times10^{-6}$.
+\item The a-posteriori bound~\eqref{eq:modebound} holds in every case (largest ratio $0.994$). Without the factor
+$c(\epsilon)$ it would be exceeded by 0.7--38\%.
+\item The eigenfunction-free bound holds for $\Delta M/M_R\le0.3$. It is perturbative in $\epsilon$; at $\Delta M/M_R=1$,
+in a nearly overdamped case, it fails for $\operatorname{Im}\omega^2/\operatorname{Re}\omega^2$ by a factor 2.2.
+\item The equilibrium-eigenfunction (survey) estimate holds in all radial cases (ratio $\le0.98$); the
+\emph{frozen}-eigenfunction estimate fails already at $\Delta M/M_R=0.01$.
+\end{itemize}
+With realistic $\Delta M$ profiles we tracked 306 roots, all passing residual, overlap and node checks (SLy4, NL3 and
+FSU2 at $1.4\,M_\odot$, $0.99\,M_{\max}$ and $0.998\,M_{\max}$; F and H1). There Eq.~\eqref{eq:modebound} holds with
+largest ratio 0.994, the survey estimate with 0.98, and the eigenfunction-free bound with 0.65. The ratio of the
+eigenfunction-free bound to the a-posteriori one, $B_{\rm rig}/B_R$, is 1.4--21 over the 18 realistic radial modes. The
+boundary term at the stellar surface is $\le4\times10^{-13}$ of $\omega^2K$.
+
+\emph{Full-GR f-mode solver.} We solve the Lindblom--Detweiler interior
+equations~\cite{Lindblom:1983ps,Detweiler:1985zz} with a Zerilli exterior and the outgoing-wave condition.
+\begin{itemize}
+\item For the benchmark polytrope it gives the f-mode at 1.5783~kHz with damping time 0.293~s; linear-theory values are
+1.579~kHz and 0.298~s~\cite{Rosofsky:2018vyg}, and a time-domain fit gives 1583.7~Hz and 0.268~s~\cite{Baiotti:2008nf}.
+\item It reproduces the $M\omega(\Lambda)$ relation of Ref.~\cite{Chan:2014kua} to $\le0.24\%$ on all 45 stars of the
+survey (30 physically consistent stars with the glued crust, 10 with the tables' own nonuniform matter, 5 stress-test
+stars; \path{results/fullgr_rev4_modes.csv}).
+\item The estimate uses the GR mode-energy normaliser $N_{\rm GR}=K_{\rm fl}/R_E$, with $R_E=1.16$--$1.33$ measured
+(Appendix~\ref{app:modeGR}). $N_{\rm GR}$ is the bilinear quasi-normal-mode norm of Leung et
+al.~\cite{Leung:1997was,Ching:1998mxl}; by energy balance with the Martel--Poisson flux~\cite{Martel:2005ir} it reproduces
+the gravitational-wave damping to $10^{-4}$, and $R_E$ shows no bias ($\le6\times10^{-4}$) when viscous and
+gravitational damping are comparable.
+\item The f-mode estimate holds in the complex full-GR eigenproblem: over $\omega\tau\in[0.1,10]$ the measured damping
+never exceeds 0.89 of the estimate (FSU2 at $1.4\,M_\odot$, NL3, a polytrope and the stress test).
+\end{itemize}
+
+\emph{Radial survey per EoS} ($1.2\,M_\odot\le M\le0.97\,M_{\max}$; \path{results/modes_eos_sequences.csv}). Survey estimate
+$Q_{\min}$: SLy4 234--436, DD2 62--137, SFHo 252--581, HS(DD2) 131--250, FSU2 6.98--9.96, NL3 7.18--18.6; stress tests
+$L=106$ 6.55--10.8 and $L=76$ 21.4--31.0. The eigenfunction-free bound is 1.3--67 times smaller, $Q\ge2.17$--16.2 for the
+physically consistent EoSs (IU-FSU excluded). Above $0.97\,M_{\max}$ both fall steeply; the smallest eigenfunction-free
+values on the stable branch are 0.59 (FSU2), 0.66 (HS(DD2)), 0.68 (NL3), 0.79 (DD2), 1.33 (SFHo) and 3.78 (SLy4), and
+0.29 for the stress test $L=106$; the survey estimate there reaches 3.79 (FSU2) and 1.77 ($L=106$).
+
+\emph{Radial F with crustal relaxation} (\path{src/via1/modes/rev7_radial_crust.py},
+\path{results/modes_rev7_radial_crust.csv}). The surveys set $\Delta M=0$ below the crust--core glue point
+($n_{\rm glue}\simeq0.08$~fm$^{-3}$). We recomputed the survey estimate with $\Delta M=f\,M_R$ added there, in two
+versions: (A) only on $0.02\,{\rm fm^{-3}}\le n<n_{\rm glue}$, the range covered by the nonuniform tables of
+Appendix~\ref{sec:Seos}, and (B) on the whole crust. For $f$ we use $0.0924$ (reliable maximum), $0.1003$ (largest value
+found) and $0.184$ (the cold maximum of the $L=106$ stress test, used as an envelope).
+\begin{itemize}
+\item In the window $1.2\,M_\odot\le M\le0.97\,M_{\max}$, physically consistent EoSs: $Q_{\min}$ decreases by $\le4.7\%$
+($f=0.0924$, A), $\le5.0\%$ ($f=0.1003$, A), $\le6.1\%$ ($f=0.1003$, B) and $\le11\%$ ($f=0.184$, B). The crust holds
+$\le0.62\%$ of the compressional integral, and the smallest core value, 6.98, becomes 6.95. Stress tests: $\le4.0\%$ and
+$\le7.2\%$.
+\item Over all masses the change reaches 39\% (A, $f=0.1003$) and 75\% (B, $f=0.184$), entirely from stars below
+$1.2\,M_\odot$, whose crust holds up to 28\% of the compressional integral.
+\item The global minima near $M_{\max}$ are unchanged (FSU2: 0.471 for the most compact stable star).
+\end{itemize}
+The crustal relaxation therefore does not alter the conclusions on the bounce for $M\ge1.2\,M_\odot$.
+
+\emph{Rotation.} For uniform rotation at remnant-like rates (relativistic Cowling with Coriolis and frame-dragging terms,
+centrifugal deformation neglected) the bound on the co-rotating f-mode damping grows by at most $1.8$ at
+$\Omega/2\pi=0.5$~kHz and $3.0$ at 1~kHz, leaving $Q_{\min}\ge9.2\times10^2$; with the comoving frequency of deformed stars
+instead, $\ge3.4\times10^2$ (Appendix~\ref{app:modeGR}).
+
+\FloatBarrier
+\input{proofs/bar_riemannS}
+\FloatBarrier
+\input{proofs/limiter_audit}
+\FloatBarrier
+
+
+
+\bibliography{refs,refs_extra}
+
+\end{document}

@@ -1,0 +1,726 @@
+{
+  "provenance": {
+    "script": "src/via1/modes/rev6_rotation_eigen.py",
+    "commit": "abb9827",
+    "date": "2026-12-07T07:19:17",
+    "python": "3.11.9",
+    "params": {
+      "FROT_KHZ": [
+        0.5,
+        1.0
+      ],
+      "nP": 3,
+      "NTHETA": 48,
+      "deltas": [
+        0.002,
+        0.001
+      ],
+      "path": [
+        0.0,
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5,
+        0.55,
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.8,
+        0.85,
+        0.9,
+        0.95,
+        1.0
+      ]
+    }
+  },
+  "data": {
+    "summary": {
+      "frot_0.5_co": {
+        "n": 40,
+        "missing": [],
+        "n_inertial_band": 0,
+        "x": [
+          0.2856936635094791,
+          0.6635634560947076
+        ],
+        "Fc_factor": [
+          1.5698121470327693,
+          1.8378189334192425
+        ],
+        "freq_part": [
+          1.1893373561328615,
+          1.5307603499186417
+        ],
+        "eigen_part": [
+          1.1581639385682136,
+          1.4897857047779015
+        ],
+        "B_factor": [
+          1.3626214510418557,
+          1.8067007242493485
+        ],
+        "Bresp_factor_comoving": [
+          1.230795682843824,
+          1.5382742023200142
+        ],
+        "Bresp_factor_inertial": [
+          0.8218301138569819,
+          1.0006419063000742
+        ],
+        "factor_used": [
+          1.5698121470327693,
+          1.8378189334192425
+        ],
+        "sigma_c_ratio": [
+          0.8082512738279766,
+          0.9169538325087098
+        ],
+        "doneva_fit_ratio": [
+          0.6864292950431053,
+          0.903641717841003
+        ],
+        "K_axial_share": [
+          1.4389835263661356e-05,
+          0.00035796845554600555
+        ],
+        "E_share_l4plus": [
+          1.1986545167541607e-07,
+          2.1018415147233682e-05
+        ],
+        "eigen_part_Bresp": [
+          0.9115799520628516,
+          1.2245024343909852
+        ],
+        "factor_env_doneva": [
+          1.6625883625024116,
+          2.457980418044222
+        ],
+        "Qmin_rot_env_min": 1263.0781946465877,
+        "Qmin_rot_resp_min": 1988.3417732400544,
+        "Qmin_rot_min": 1607.8657515692785,
+        "Qmin_rot_min_rounded_down": 1600.0,
+        "at": [
+          "FSU2",
+          "glued",
+          "1.4",
+          1.7418521242085883,
+          2800.664374813186
+        ]
+      },
+      "frot_0.5_counter": {
+        "n": 40,
+        "missing": [],
+        "n_inertial_band": 0,
+        "x": [
+          0.2856936635094791,
+          0.6635634560947076
+        ],
+        "Fc_factor": [
+          0.46272716561490124,
+          0.5977060149272932
+        ],
+        "freq_part": [
+          0.6515478742273527,
+          0.8386639384096622
+        ],
+        "eigen_part": [
+          0.5727112689604821,
+          0.8062818972456011
+        ],
+        "B_factor": [
+          0.4991062961151596,
+          0.7056938590280722
+        ],
+        "Bresp_factor_comoving": [
+          0.557405566011254,
+          0.7716427555292269
+        ],
+        "Bresp_factor_inertial": [
+          0.9724346840720025,
+          1.1999205006943598
+        ],
+        "factor_used": [
+          0.557405566011254,
+          0.7716427555292269
+        ],
+        "sigma_c_ratio": [
+          1.091958203559919,
+          1.23887313087749
+        ],
+        "doneva_fit_ratio": [
+          1.0817107797668069,
+          1.0995096206009163
+        ],
+        "K_axial_share": [
+          5.664331979133358e-05,
+          0.0004049663350645706
+        ],
+        "E_share_l4plus": [
+          2.7431336097061276e-06,
+          9.127438125033915e-05
+        ],
+        "eigen_part_Bresp": [
+          0.7031925613774377,
+          1.023526011092329
+        ],
+        "factor_env_doneva": [
+          0.8271836326227017,
+          0.8546291162097578
+        ],
+        "Qmin_rot_env_min": 3354.852371343801,
+        "Qmin_rot_resp_min": 4410.152008524899,
+        "Qmin_rot_min": 4410.152008524899,
+        "Qmin_rot_min_rounded_down": 4400.0,
+        "at": [
+          "FSU2",
+          "glued",
+          "1.4",
+          0.6350493972542112,
+          2800.664374813186
+        ]
+      },
+      "frot_0.5_any": {
+        "Qmin_rot_min": 1607.8657515692785,
+        "Qmin_rot_min_rounded_down": 1600.0,
+        "at": [
+          "FSU2",
+          "glued",
+          "1.4",
+          "co"
+        ],
+        "factor_max": 1.8378189334192425,
+        "Qmin_rot_resp_min": 1988.3417732400544,
+        "Qmin_rot_env_min": 1263.0781946465877,
+        "Qmin_rot_env_min_rounded_down": 1200.0,
+        "env_at": "FSU2 1.4",
+        "factor_env_max": 2.457980418044222,
+        "Qmin_rot_resp_min_rounded_down": 1900.0
+      },
+      "frot_1.0_co": {
+        "n": 31,
+        "missing": [
+          [
+            "DD2",
+            "glued",
+            "1.4",
+            "beyond Kepler"
+          ],
+          [
+            "FSU2",
+            "glued",
+            "1.4",
+            "beyond Kepler"
+          ],
+          [
+            "FSU2",
+            "glued",
+            "1.6",
+            "beyond Kepler"
+          ],
+          [
+            "NL3",
+            "glued",
+            "1.4",
+            "beyond Kepler"
+          ],
+          [
+            "NL3",
+            "glued",
+            "1.6",
+            "beyond Kepler"
+          ],
+          [
+            "NL3",
+            "glued",
+            "1.8",
+            "beyond Kepler"
+          ],
+          [
+            "NL3",
+            "glued",
+            "2.0",
+            "beyond Kepler"
+          ],
+          [
+            "DD2_tab",
+            "glued",
+            "1.4",
+            "beyond Kepler"
+          ],
+          [
+            "DD2_tab",
+            "unified",
+            "1.4",
+            "beyond Kepler"
+          ]
+        ],
+        "n_inertial_band": 9,
+        "x": [
+          0.5713873270189582,
+          0.9985408954744606
+        ],
+        "Fc_factor": [
+          2.340925658125989,
+          3.015460573921587
+        ],
+        "freq_part": [
+          1.4096829500577357,
+          1.923396150934497
+        ],
+        "eigen_part": [
+          1.3030734972294646,
+          1.9913533197434803
+        ],
+        "B_factor": [
+          1.798310677641632,
+          2.720810000516227
+        ],
+        "Bresp_factor_comoving": [
+          1.4445278085671125,
+          2.126925935461958
+        ],
+        "Bresp_factor_inertial": [
+          0.6754635532796254,
+          0.9664846760047151
+        ],
+        "factor_used": [
+          2.340925658125989,
+          3.015460573921587
+        ],
+        "sigma_c_ratio": [
+          0.7210504109379541,
+          0.8422466193838736
+        ],
+        "doneva_fit_ratio": [
+          0.40838684622679405,
+          0.7488428932134674
+        ],
+        "K_axial_share": [
+          7.237294348235637e-05,
+          0.0011895828688478366
+        ],
+        "E_share_l4plus": [
+          3.465186248940988e-06,
+          0.0005784216404418618
+        ],
+        "eigen_part_Bresp": [
+          0.8055961083082241,
+          1.3561108811677383
+        ],
+        "factor_env_doneva": [
+          3.2701840430760707,
+          8.118414810569279
+        ],
+        "Qmin_rot_env_min": 490.2373923131696,
+        "Qmin_rot_resp_min": 1980.030609753656,
+        "Qmin_rot_min": 1384.5055689640528,
+        "Qmin_rot_min_rounded_down": 1300.0,
+        "at": [
+          "FSU2",
+          "glued",
+          "1.8",
+          2.577725033638164,
+          3568.8746643300883
+        ]
+      },
+      "frot_1.0_counter": {
+        "n": 31,
+        "missing": [
+          [
+            "DD2",
+            "glued",
+            "1.4",
+            "beyond Kepler"
+          ],
+          [
+            "FSU2",
+            "glued",
+            "1.4",
+            "beyond Kepler"
+          ],
+          [
+            "FSU2",
+            "glued",
+            "1.6",
+            "beyond Kepler"
+          ],
+          [
+            "NL3",
+            "glued",
+            "1.4",
+            "beyond Kepler"
+          ],
+          [
+            "NL3",
+            "glued",
+            "1.6",
+            "beyond Kepler"
+          ],
+          [
+            "NL3",
+            "glued",
+            "1.8",
+            "beyond Kepler"
+          ],
+          [
+            "NL3",
+            "glued",
+            "2.0",
+            "beyond Kepler"
+          ],
+          [
+            "DD2_tab",
+            "glued",
+            "1.4",
+            "beyond Kepler"
+          ],
+          [
+            "DD2_tab",
+            "unified",
+            "1.4",
+            "beyond Kepler"
+          ]
+        ],
+        "n_inertial_band": 0,
+        "x": [
+          0.5713873270189582,
+          0.9985408954744606
+        ],
+        "Fc_factor": [
+          0.18158232346898795,
+          0.32843174278544285
+        ],
+        "freq_part": [
+          0.5161046808096725,
+          0.7023260295451695
+        ],
+        "eigen_part": [
+          0.27852144415289154,
+          0.5949310171673291
+        ],
+        "B_factor": [
+          0.20714334330922873,
+          0.47512141362568644
+        ],
+        "Bresp_factor_comoving": [
+          0.2555595560361402,
+          0.5641880483128322
+        ],
+        "Bresp_factor_inertial": [
+          1.061936341718979,
+          1.4733139580936887
+        ],
+        "factor_used": [
+          0.2555595560361402,
+          0.5641880483128322
+        ],
+        "sigma_c_ratio": [
+          1.1932477324757953,
+          1.391973928407954
+        ],
+        "doneva_fit_ratio": [
+          0.9965973684871485,
+          1.097145413605606
+        ],
+        "K_axial_share": [
+          0.00024164840489390138,
+          0.0013631195835766949
+        ],
+        "E_share_l4plus": [
+          0.0002441918578666158,
+          0.00343332037852484
+        ],
+        "eigen_part_Bresp": [
+          0.40739178842874885,
+          0.9679882704881007
+        ],
+        "factor_env_doneva": [
+          0.8307524219104181,
+          1.0068401549836523
+        ],
+        "Qmin_rot_env_min": 3634.1831801946623,
+        "Qmin_rot_resp_min": 10039.18796745524,
+        "Qmin_rot_min": 10039.18796745524,
+        "Qmin_rot_min_rounded_down": 10000.0,
+        "at": [
+          "FSU2",
+          "glued",
+          "1.8",
+          0.3554943563064629,
+          3568.8746643300883
+        ]
+      },
+      "frot_1.0_any": {
+        "Qmin_rot_min": 1384.5055689640528,
+        "Qmin_rot_min_rounded_down": 1300.0,
+        "at": [
+          "FSU2",
+          "glued",
+          "1.8",
+          "co"
+        ],
+        "factor_max": 3.015460573921587,
+        "Qmin_rot_resp_min": 1980.030609753656,
+        "Qmin_rot_env_min": 490.2373923131696,
+        "Qmin_rot_env_min_rounded_down": 490.0,
+        "env_at": "FSU2 1.8",
+        "factor_env_max": 8.118414810569279,
+        "Qmin_rot_resp_min_rounded_down": 1900.0
+      },
+      "global": {
+        "Qmin_GR0_min": 2800.664374813186,
+        "factor_max_any": 3.015460573921587,
+        "Qmin_global_over_factor_max": 928.7683609707885,
+        "factor_env_max_any": 8.118414810569279,
+        "Qmin_global_over_factor_env_max": 344.97675225550563,
+        "Qmin_global_over_factor_env_max_rounded_down": 340.0,
+        "Qmin_rot_env_min_any": 490.2373923131696,
+        "Qmin_global_over_factor_max_rounded_down": 920.0,
+        "Qmin_rot_min_any": 1384.5055689640528,
+        "Qmin_rot_min_any_rounded_down": 1300.0,
+        "n_missing": 18,
+        "missing_status": [
+          "beyond Kepler"
+        ],
+        "inertial_band_rows": [
+          [
+            "DD2",
+            "glued",
+            "1.6",
+            "co",
+            1.0
+          ],
+          [
+            "DD2",
+            "glued",
+            "1.8",
+            "co",
+            1.0
+          ],
+          [
+            "FSU2",
+            "glued",
+            "1.8",
+            "co",
+            1.0
+          ],
+          [
+            "SFHo_tab",
+            "glued",
+            "1.4",
+            "co",
+            1.0
+          ],
+          [
+            "SFHo_tab",
+            "unified",
+            "1.4",
+            "co",
+            1.0
+          ],
+          [
+            "DD2_tab",
+            "glued",
+            "1.6",
+            "co",
+            1.0
+          ],
+          [
+            "DD2_tab",
+            "glued",
+            "1.8",
+            "co",
+            1.0
+          ],
+          [
+            "DD2_tab",
+            "unified",
+            "1.6",
+            "co",
+            1.0
+          ],
+          [
+            "DD2_tab",
+            "unified",
+            "1.8",
+            "co",
+            1.0
+          ]
+        ],
+        "max_sigma_imag_residual": 0.0,
+        "max_Bresp0_over_B0_dev": 0.000927686511747905
+      }
+    },
+    "missing": [
+      {
+        "model": "DD2",
+        "crust": "glued",
+        "target": "1.4",
+        "branch": "co",
+        "frot_kHz": 1.0,
+        "x": 1.0713663775802673,
+        "status": "beyond Kepler"
+      },
+      {
+        "model": "DD2",
+        "crust": "glued",
+        "target": "1.4",
+        "branch": "counter",
+        "frot_kHz": 1.0,
+        "x": 1.0713663775802673,
+        "status": "beyond Kepler"
+      },
+      {
+        "model": "FSU2",
+        "crust": "glued",
+        "target": "1.4",
+        "branch": "co",
+        "frot_kHz": 1.0,
+        "x": 1.2128500991141795,
+        "status": "beyond Kepler"
+      },
+      {
+        "model": "FSU2",
+        "crust": "glued",
+        "target": "1.4",
+        "branch": "counter",
+        "frot_kHz": 1.0,
+        "x": 1.2128500991141795,
+        "status": "beyond Kepler"
+      },
+      {
+        "model": "FSU2",
+        "crust": "glued",
+        "target": "1.6",
+        "branch": "co",
+        "frot_kHz": 1.0,
+        "x": 1.0837679183260298,
+        "status": "beyond Kepler"
+      },
+      {
+        "model": "FSU2",
+        "crust": "glued",
+        "target": "1.6",
+        "branch": "counter",
+        "frot_kHz": 1.0,
+        "x": 1.0837679183260298,
+        "status": "beyond Kepler"
+      },
+      {
+        "model": "NL3",
+        "crust": "glued",
+        "target": "1.4",
+        "branch": "co",
+        "frot_kHz": 1.0,
+        "x": 1.3271269121894151,
+        "status": "beyond Kepler"
+      },
+      {
+        "model": "NL3",
+        "crust": "glued",
+        "target": "1.4",
+        "branch": "counter",
+        "frot_kHz": 1.0,
+        "x": 1.3271269121894151,
+        "status": "beyond Kepler"
+      },
+      {
+        "model": "NL3",
+        "crust": "glued",
+        "target": "1.6",
+        "branch": "co",
+        "frot_kHz": 1.0,
+        "x": 1.2196938923548934,
+        "status": "beyond Kepler"
+      },
+      {
+        "model": "NL3",
+        "crust": "glued",
+        "target": "1.6",
+        "branch": "counter",
+        "frot_kHz": 1.0,
+        "x": 1.2196938923548934,
+        "status": "beyond Kepler"
+      },
+      {
+        "model": "NL3",
+        "crust": "glued",
+        "target": "1.8",
+        "branch": "co",
+        "frot_kHz": 1.0,
+        "x": 1.1320065498559255,
+        "status": "beyond Kepler"
+      },
+      {
+        "model": "NL3",
+        "crust": "glued",
+        "target": "1.8",
+        "branch": "counter",
+        "frot_kHz": 1.0,
+        "x": 1.1320065498559255,
+        "status": "beyond Kepler"
+      },
+      {
+        "model": "NL3",
+        "crust": "glued",
+        "target": "2.0",
+        "branch": "co",
+        "frot_kHz": 1.0,
+        "x": 1.0566779478620156,
+        "status": "beyond Kepler"
+      },
+      {
+        "model": "NL3",
+        "crust": "glued",
+        "target": "2.0",
+        "branch": "counter",
+        "frot_kHz": 1.0,
+        "x": 1.0566779478620156,
+        "status": "beyond Kepler"
+      },
+      {
+        "model": "DD2_tab",
+        "crust": "glued",
+        "target": "1.4",
+        "branch": "co",
+        "frot_kHz": 1.0,
+        "x": 1.078943887485344,
+        "status": "beyond Kepler"
+      },
+      {
+        "model": "DD2_tab",
+        "crust": "glued",
+        "target": "1.4",
+        "branch": "counter",
+        "frot_kHz": 1.0,
+        "x": 1.078943887485344,
+        "status": "beyond Kepler"
+      },
+      {
+        "model": "DD2_tab",
+        "crust": "unified",
+        "target": "1.4",
+        "branch": "co",
+        "frot_kHz": 1.0,
+        "x": 1.074368849565847,
+        "status": "beyond Kepler"
+      },
+      {
+        "model": "DD2_tab",
+        "crust": "unified",
+        "target": "1.4",
+        "branch": "counter",
+        "frot_kHz": 1.0,
+        "x": 1.074368849565847,
+        "status": "beyond Kepler"
+      }
+    ]
+  }
+}

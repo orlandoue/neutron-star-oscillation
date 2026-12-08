@@ -1,0 +1,22 @@
+{
+  "provenance": {
+    "script": "src/via1/eos/run_phase3.py",
+    "commit": "b1cb9a5",
+    "date": "2026-12-07T15:48:13",
+    "python": "3.11.9",
+    "params": {
+      "model": "SFHo_tab"
+    }
+  },
+  "data": {
+    "model": "SFHo_tab",
+    "Mmax": 2.057975439545173,
+    "nc_Mmax": 1.1317794421646319,
+    "Mmax_at_table_edge": false,
+    "R14": 12.01387837124712,
+    "n_acausal_U": 1.4977883879257685,
+    "causal_up_to_Mmax": true,
+    "glue_n": 0.04543455787630055,
+    "glue_eps_jump": -0.16391626168707063
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "provenance": {
+    "script": "src/via1/bounds/run_rev3_bdnk.py",
+    "commit": "a05f8f4",
+    "date": "2026-12-07T02:56:59",
+    "python": "3.11.9",
+    "params": {
+      "sources": [
+        "Kovtun arXiv:1907.08191 Eqs. (2.4a,b), footnote 8",
+        "Bemfica-Disconzi-Noronha arXiv:2009.11388 Eqs. (10a)-(10e), (12a)-(12b)"
+      ]
+    }
+  },
+  "data": {
+    "kovtun_M_closed_form": "-(epsilon1*p**2*pi2*v_s2 - epsilon2*p**2*pi1*v_s2 - epsilon2*p*v_s2*w - p*pi1*v_s2*w + p*pi2*w - v_s2*w**2)/(epsilon1*p*v_s2 + w)",
+    "kovtun_M0_equals_vs2_w": true,
+    "kovtun_dM_dp_at_0_equals_zeta": true,
+    "kovtun_partial_fractions_exact": true,
+    "kovtun_tau1": "epsilon1*v_s2/w",
+    "kovtun_zeta_inf": "-pi2 + epsilon2*pi1/epsilon1",
+    "kovtun_C_debye_strength": "w*(epsilon1*v_s2*(-epsilon1*v_s2 + epsilon2 + pi1) - epsilon2*pi1)/(epsilon1**2*v_s2)",
+    "kovtun_zeta_minus_zinf_factorised": true,
+    "bdn_in_kovtun_zeta_matches": true,
+    "bdn_in_kovtun_tau1_equals_tau_eps": true,
+    "bdn_in_kovtun_M_is_navier_stokes": true,
+    "bdn_charged_D_forced_solution": "[0]",
+    "bdn_charged_M": "P_eps*w + P_n*n + p*zeta",
+    "bdn_charged_M_is_adiabatic_plus_zeta_p": true,
+    "ImNS_over_ImDebye": "omega**2*tau**2 + 1",
+    "ImNS_over_ImDebye_is_1_plus_w2tau2": true,
+    "NS_Taylor_matches_Debye_to_O_omega": true,
+    "NS_below_ceiling_iff": "omega*zeta <= DeltaM/2  <=>  omega*tau <= 1/2"
+  }
+}
