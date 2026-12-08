@@ -1,7 +1,7 @@
 # How much can Urca bulk viscosity damp a neutron-star oscillation?
 
 Code, numerical results and figures for the article *How much can Urca bulk viscosity damp a neutron-star
-oscillation? Rate-independent ceilings and their limits* (O. Urbina-González). Every number quoted in the paper is
+oscillation? Rate-independent ceilings, their limits, and a consistency test for merger simulations* (O. Urbina-González). Every number quoted in the paper is
 produced by a script in this repository; the full list, with unrounded values, rounding direction and source file, is
 in [`results/quoted_numbers.md`](results/quoted_numbers.md).
 

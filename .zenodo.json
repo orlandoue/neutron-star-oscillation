@@ -1,5 +1,5 @@
 {
-  "title": "Code and data for: How much can Urca bulk viscosity damp a neutron-star oscillation? Rate-independent ceilings and their limits",
+  "title": "Code and data for: How much can Urca bulk viscosity damp a neutron-star oscillation? Rate-independent ceilings, their limits, and a consistency test for merger simulations",
   "upload_type": "software",
   "description": "Code, numerical results (with provenance) and figures reproducing every number of the manuscript: numerical checks and interval-arithmetic certification of the rate-independent dissipation bounds; equation-of-state calculations of frozen and equilibrium bulk moduli (cold, neutrino-transparent with the finite-temperature beta-equilibrium shift, and neutrino-trapped with muon flavour); relativistic mode solvers (radial, relativistic Cowling and full-GR Lindblom-Detweiler) with dissipative eigenvalue tests; the audit of bulk-viscosity prescriptions in merger simulations; and an automated test suite. 'make all' regenerates results and figures.",
   "creators": [
