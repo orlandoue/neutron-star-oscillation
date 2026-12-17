@@ -1,0 +1,5 @@
+12 three-frequency LPs, max absolute grid discrepancy 3.0226347424999744e-07
+Direct quadrature K2(1.44) 1.0277903484145237 max derivative discrepancy 1.355967421678983e-12
+Direct kinetic solves 3000 range in units of bound 8.718083094713869e-08 0.9835585018939268
+8 scalar mode optimisations, max saturation error 5.240252676230739e-14
+Thermal peaks 324 max absolute discrepancy 1.1870504579292174e-12

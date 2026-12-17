@@ -16,12 +16,14 @@ import numpy as np
 PI2, PI4 = np.pi ** 2, np.pi ** 4
 
 # suprathermal Urca polynomials in xi = dmu/T (net rate ~ T^p * dmu * poly(xi))
-MURCA_C = (189.0 / (367.0 * PI2), 21.0 / (367.0 * PI4))
+MURCA_C = (189.0 / (367.0 * PI2), 21.0 / (367.0 * PI4), 3.0 / (1835.0 * np.pi**6))
 DURCA_C = (10.0 / (17.0 * PI2), 1.0 / (17.0 * PI4))
 
 
 def murca(x):
-    return x * (1 + MURCA_C[0] * x ** 2 + MURCA_C[1] * x ** 4)
+    z = x*x
+    a,b,c = MURCA_C
+    return x * (1 + z*(a + z*(b + z*c)))
 
 
 def durca(x):

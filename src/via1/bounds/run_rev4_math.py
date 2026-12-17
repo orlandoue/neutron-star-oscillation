@@ -64,7 +64,7 @@ def part_k2():
     # independent cross-checks
     iv_box = json.loads((RESULTS / "bounds_audit_K2_certified.json").read_text())["data"]
     pts = []
-    for q, A in [("1.6", "0.01"), ("1.6", "0.3"), ("2.8", "0.3"), ("3.2", "0.15"), ("4.8", "0.05"), ("4.8", "0.3")]:
+    for q, A in [("1.6", "0.05"), ("1.6", "0.01"), ("1.6", "0.3"), ("2.8", "0.3"), ("3.2", "0.15"), ("4.8", "0.05"), ("4.8", "0.3")]:
         e = ka.K2_point_arb(q, A)
         import mpmath as mp
         with mp.workdps(40):
@@ -186,12 +186,12 @@ def part_scan():
     out = []
     for r in rows:
         kind = r["rate"]; A = float(r["A_phys"]); tT = float(r["tT"])
-        p, q, (c1, c2) = (6.0, 2.0 / 3.0, MURCA_C) if kind == "mUrca" else (4.0, 1.0 / 3.0, DURCA_C)
+        p, q, (c1, c2, c3) = (6.0, 2.0 / 3.0, MURCA_C) if kind == "mUrca" else (4.0, 1.0 / 3.0, (*DURCA_C, 0.0))
         lam = float(r["lam_at_max"]); G = float(r["gamma0_at_max"])
 
         def R(u, th, lam=lam, G=G):
             ss = A * np.sin(th); T = np.exp(tT * ss); xi = lam * u / T
-            return G * np.exp(q * ss) * T ** p * u * (1 + c1 * xi ** 2 + c2 * xi ** 4)
+            return G * np.exp(q * ss) * T ** p * u * (1 + xi*xi*(c1 + xi*xi*(c2 + c3*xi*xi)))
         res = periodic_orbit_colloc(R, s, sd, N=1000)
         th = np.arange(1000) * 2 * np.pi / 1000
         xi = np.abs(lam * res["u"] / np.exp(tT * A * np.sin(th)))
@@ -201,7 +201,7 @@ def part_scan():
     lams = np.logspace(-1, 2.3, 12)
     data = dict(source="results/bounds_stategamma_B.csv (script src/via1/bounds/run_stategamma.py, part B)",
                 source_provenance=prov,
-                model="R = gamma0 n^q T^p u (1 + c1 xi^2 + c2 xi^4), xi = lam u/T, n = e^s, T = e^{tT s}, s = A sin(theta)",
+                model="R = gamma0 n^q T^p u (1 + c1 xi^2 + c2 xi^4 + c3 xi^6), xi = lam u/T, n = e^s, T = e^{tT s}, s = A sin(theta)",
                 rates={"mUrca": dict(q=2 / 3, p=6), "dUrca": dict(q=1 / 3, p=4)},
                 A_phys=sorted({float(r["A_phys"]) for r in rows}), tT=sorted({float(r["tT"]) for r in rows}),
                 lam=dict(min=float(lams[0]), max=float(lams[-1]), n=12, spacing="log"),

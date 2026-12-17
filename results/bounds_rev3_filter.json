@@ -1,27 +1,27 @@
 {
   "provenance": {
     "script": "src/via1/bounds/run_rev3_filter.py",
-    "commit": "a05f8f4",
-    "date": "2026-12-07T02:57:00",
-    "python": "3.11.9",
+    "commit": "1a6dc96-dirty",
+    "date": "2026-12-17T12:06:42",
+    "python": "3.12.14",
     "params": {
       "formula": "eta = r/(3-4r), r = dM/M_U"
     }
   },
   "data": {
     "cold_transparent_max": {
-      "dM_over_MR": 0.184,
-      "dM_over_MU": 0.1554054054054054,
-      "eta_resonant_band": 0.06534090909090909,
-      "H_bound": 1.002678548671074,
-      "H_minus_1_bound": 0.002678548671074088
+      "dM_over_MR": 0.1843,
+      "dM_over_MU": 0.15561935320442455,
+      "eta_resonant_band": 0.0654544163085556,
+      "H_bound": 1.0026878984272332,
+      "H_minus_1_bound": 0.0026878984272331596
     },
     "trapped_max": {
-      "dM_over_MR": 0.066,
-      "dM_over_MU": 0.06191369606003752,
-      "eta_resonant_band": 0.02249488752556237,
-      "H_bound": 1.0003164045776565,
-      "H_minus_1_bound": 0.00031640457765647056
+      "dM_over_MR": 0.067,
+      "dM_over_MU": 0.06279287722586692,
+      "eta_resonant_band": 0.022843504943743608,
+      "H_bound": 1.0003262921914915,
+      "H_minus_1_bound": 0.00032629219149149513
     },
     "heat_exchange_trapped": {
       "dM_over_MR": 0.77,

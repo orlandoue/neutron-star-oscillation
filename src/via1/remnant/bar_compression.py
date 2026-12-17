@@ -20,7 +20,7 @@ Model (stated dependence):
   * dissipation ceiling per unit volume: (sigma/4) Delta M |Delta n/n|^2 (max over relaxation rates of the
     linear Debye response; = rate-independent local bound of Sec. II).
   * damping time of the amplitude: tau = 2E / Edot_max with 2E = int sigma^2 (eps+P)|xi|^2 dV ("fluid-frame"
-    energy, conservative) or with sigma -> 2 Omega_p ("inertial" energy).
+    energy proxy) or with sigma -> 2 Omega_p ("inertial" energy).
   * GW comparison: L_GW = (32/5) Omega_p^6 (I_xx - I_yy)^2 for the same pattern (quadrupole formula), so
     L_GW / Edot_max is independent of the amplitude and of the energy normalisation.
 Outputs: results/remnant_audit_bar.csv, results/remnant_audit_bar_summary.json, figures/remnant_audit_bar.pdf
@@ -87,13 +87,14 @@ def fmode(st):
 
 def angular_weights(r, sig):
     """sig(varpi) callable; returns per-radius integrals over the sphere of sigma*Y^2, sigma^2*Y^2,
-    sigma^2*|grad Y|^2 (Y = sin^2 th cos 2phi, phi-averaged analytically)."""
+    sigma^2*|grad Y|^2 with Y = sin^2(th) exp(2i phi) and Y^2 denoting |Y|^2.
+    These are peak amplitudes. The cycle average is included in the power law."""
     x, wq = np.polynomial.legendre.leggauss(NTH)          # x = cos th
     s2 = 1 - x**2
     S = sig(np.sqrt(s2)[None, :] * r[:, None])
-    A1 = 2 * np.pi * np.sum(wq * S * s2**2 / 2, axis=1)
-    A2 = 2 * np.pi * np.sum(wq * S**2 * s2**2 / 2, axis=1)
-    A3 = 2 * np.pi * np.sum(wq * S**2 * 2 * s2 * (1 + x**2), axis=1)
+    A1 = 2 * np.pi * np.sum(wq * S * s2**2, axis=1)
+    A2 = 2 * np.pi * np.sum(wq * S**2 * s2**2, axis=1)
+    A3 = 2 * np.pi * np.sum(wq * S**2 * 4 * s2 * (1 + x**2), axis=1)
     return A1, A2, A3
 
 
@@ -105,9 +106,11 @@ def damping(fm, sig, Op, dM, use="lag"):
     wK = fm["h"] * np.exp((fm["lam"] - fm["nu"]) / 2) * r**2
     Edot = np.trapezoid(wD * dM * A**2 * A1, r) / 4                                  # km^-1 [xi]^2 ... per km
     twoE_sig = np.trapezoid(wK * (np.exp(fm["lam"]) * fm["xr"]**2 * A2 + fm["V"]**2 / r**2 * A3), r)
-    c16 = 16 * np.pi / 15
-    twoE_in = (2 * Op) ** 2 * c16 * np.trapezoid(wK * (np.exp(fm["lam"]) * fm["xr"]**2 + 6 * fm["V"]**2 / r**2), r)
-    dI = c16 * np.trapezoid(fm["deps"] * r**4, r)
+    # Integral of |Y|^2 for the travelling wave. The instantaneous
+    # quadrupole projects Re(Y) onto Re(Y), giving half this weight.
+    norm = 32 * np.pi / 15
+    twoE_in = (2 * Op) ** 2 * norm * np.trapezoid(wK * (np.exp(fm["lam"]) * fm["xr"]**2 + 6 * fm["V"]**2 / r**2), r)
+    dI = (norm / 2) * np.trapezoid(fm["deps"] * r**4, r)
     LGW = 32 / 5 * Op**6 * dI**2
     km2s = 1 / C_KM_S
     return dict(tau_sig_ms=1e3 * twoE_sig / Edot * km2s, tau_in_ms=1e3 * twoE_in / Edot * km2s,
@@ -217,7 +220,7 @@ def figure(rows):
     # (b) damping times
     rs = [r for r in rows if r["amplitude"] == "Eulerian(naive),core" and r["model"] not in stress]
     axs[1].scatter([r["f2_kHz"] for r in rs], [r["tau_in_ms"] for r in rs], s=3, marker="x", color="0.6", lw=0.4,
-                   label="Eulerian (naive), Cowling")
+                   label="Eulerian (Cowling)")
     for dmk, c in cols:
         g = [r for r in gr if r["amplitude"] == "Lagrangian" and r["dM_profile"] == dmk and r["set"] == "physical"]
         axs[1].scatter([f(r, "f2_kHz") for r in g], [f(r, "tau_in_ms_Cow") for r in g], s=2, marker="o", color=c,
@@ -230,7 +233,7 @@ def figure(rows):
     axs[1].scatter([], [], s=5, marker="o", facecolors="none", edgecolors="k", lw=0.5, label="full GR")
     axs[1].scatter([], [], s=2, marker="o", color="k", alpha=0.35, lw=0, label="rel. Cowling")
     axs[1].set_yscale("log"); axs[1].set_xlabel(r"$f_2=\Omega_p/\pi$ [kHz]"); axs[1].set_ylabel(r"$\tau_{\rm visc}$, $\tau_{\rm GW}$ [ms]")
-    axs[1].legend(fontsize=5, frameon=False, ncol=2, loc="upper center")
+    axs[1].legend(fontsize=5, frameon=False, ncol=2, loc="upper center", columnspacing=0.7, handlelength=1, handletextpad=0.4)
     axs[1].set_ylim(top=3e7)
     # (c) L_GW / Edot_max
     for dmk, c in cols:

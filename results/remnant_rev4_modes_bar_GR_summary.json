@@ -1,53 +1,63 @@
 {
   "provenance": {
-    "script": "src/via1/remnant/bar_fullgr.py",
-    "commit": "abb9827",
-    "date": "2026-12-07T07:26:41",
-    "python": "3.11.9",
+    "script": "tools/renormalize_bar.py",
+    "commit": "1a6dc96-dirty",
+    "date": "2026-12-16T14:45:22",
+    "python": "3.12.14",
     "params": {
-      "eos": [
-        "SLy4",
-        "SLy4_L106",
-        "DD2",
-        "FSU2",
-        "NL3"
-      ],
-      "masses": [
-        1.8,
-        "0.97Mmax"
-      ],
-      "laws": [
-        [
-          "LS220-M132-like",
-          0.3333333333333333,
-          5.0,
-          8.0
-        ],
-        [
-          "ALF2-M125-like",
-          0.4065040650406504,
-          6.5,
-          8.5
-        ],
-        [
-          "ALF2-M135-like",
-          0.7633587786259541,
-          3.0,
-          7.5
-        ]
-      ],
-      "Omax_kHz": [
-        1.02,
-        1.31,
-        1.63
-      ],
-      "Op_over_Omax": [
-        0.9,
-        1.0,
-        1.1
-      ],
-      "modulus": "U (frozen)",
-      "eigenfunction": "Lindblom-Detweiler full GR vs relativistic Cowling"
+      "source": "1a6dc9602cbbafcf80f688c2d9a0afb3dd0f336c",
+      "original": {
+        "script": "src/via1/remnant/bar_fullgr.py",
+        "commit": "abb9827",
+        "date": "2026-12-07T07:26:41",
+        "python": "3.11.9",
+        "params": {
+          "eos": [
+            "SLy4",
+            "SLy4_L106",
+            "DD2",
+            "FSU2",
+            "NL3"
+          ],
+          "masses": [
+            1.8,
+            "0.97Mmax"
+          ],
+          "laws": [
+            [
+              "LS220-M132-like",
+              0.3333333333333333,
+              5.0,
+              8.0
+            ],
+            [
+              "ALF2-M125-like",
+              0.4065040650406504,
+              6.5,
+              8.5
+            ],
+            [
+              "ALF2-M135-like",
+              0.7633587786259541,
+              3.0,
+              7.5
+            ]
+          ],
+          "Omax_kHz": [
+            1.02,
+            1.31,
+            1.63
+          ],
+          "Op_over_Omax": [
+            0.9,
+            1.0,
+            1.1
+          ],
+          "modulus": "U (frozen)",
+          "eigenfunction": "Lindblom-Detweiler full GR vs relativistic Cowling"
+        }
+      },
+      "angular_norm": "32 pi / 15"
     }
   },
   "data": {
@@ -204,10 +214,10 @@
       }
     ],
     "Lagrangian|cold|physical": {
-      "LGW_over_Edot_GR_min": 42.708057348231414,
-      "LGW_over_Edot_GR_median": 2149.610927672982,
-      "LGW_over_Edot_Cow_min": 5.122555472000062,
-      "LGW_over_Edot_Cow_median": 111.0391434883903,
+      "LGW_over_Edot_GR_min": 21.354028674115707,
+      "LGW_over_Edot_GR_median": 1074.805463836491,
+      "LGW_over_Edot_Cow_min": 2.561277736000031,
+      "LGW_over_Edot_Cow_median": 55.51957174419515,
       "ratio_GR_over_Cow_min": 7.870568137769551,
       "ratio_GR_over_Cow_median": 17.211278705586935,
       "ratio_GR_over_Cow_max": 34.19802029720251,
@@ -217,10 +227,10 @@
       "tau_sig_ms_Cow_min": 28.403191061770066
     },
     "Lagrangian|cold|stress": {
-      "LGW_over_Edot_GR_min": 49.35872817822163,
-      "LGW_over_Edot_GR_median": 261.03307061685047,
-      "LGW_over_Edot_Cow_min": 2.0070489614612606,
-      "LGW_over_Edot_Cow_median": 14.082098148804063,
+      "LGW_over_Edot_GR_min": 24.679364089110816,
+      "LGW_over_Edot_GR_median": 130.51653530842523,
+      "LGW_over_Edot_Cow_min": 1.0035244807306303,
+      "LGW_over_Edot_Cow_median": 7.041049074402031,
       "ratio_GR_over_Cow_min": 12.324406195712385,
       "ratio_GR_over_Cow_median": 17.90308321249026,
       "ratio_GR_over_Cow_max": 26.467847951691184,
@@ -230,10 +240,10 @@
       "tau_sig_ms_Cow_min": 5.404299831699348
     },
     "Lagrangian|hot|physical": {
-      "LGW_over_Edot_GR_min": 42.69149224246355,
-      "LGW_over_Edot_GR_median": 1430.8519227127206,
-      "LGW_over_Edot_Cow_min": 5.120640146807714,
-      "LGW_over_Edot_Cow_median": 84.65740456913048,
+      "LGW_over_Edot_GR_min": 21.345746121231777,
+      "LGW_over_Edot_GR_median": 715.4259613563603,
+      "LGW_over_Edot_Cow_min": 2.560320073403857,
+      "LGW_over_Edot_Cow_median": 42.32870228456524,
       "ratio_GR_over_Cow_min": 7.87057051500623,
       "ratio_GR_over_Cow_median": 15.676398065792227,
       "ratio_GR_over_Cow_max": 34.19036721971115,
@@ -243,10 +253,10 @@
       "tau_sig_ms_Cow_min": 28.392571099198445
     },
     "Lagrangian|hot|stress": {
-      "LGW_over_Edot_GR_min": 43.55637068413304,
-      "LGW_over_Edot_GR_median": 230.89350112569423,
-      "LGW_over_Edot_Cow_min": 1.9365825367407714,
-      "LGW_over_Edot_Cow_median": 13.672907187936065,
+      "LGW_over_Edot_GR_min": 21.77818534206652,
+      "LGW_over_Edot_GR_median": 115.44675056284711,
+      "LGW_over_Edot_Cow_min": 0.9682912683703857,
+      "LGW_over_Edot_Cow_median": 6.836453593968033,
       "ratio_GR_over_Cow_min": 11.16744026550848,
       "ratio_GR_over_Cow_median": 16.35012030984556,
       "ratio_GR_over_Cow_max": 24.112329823130068,
@@ -256,10 +266,10 @@
       "tau_sig_ms_Cow_min": 5.214557730450292
     },
     "Lagrangian|envelope|physical": {
-      "LGW_over_Edot_GR_min": 37.238996352066884,
-      "LGW_over_Edot_GR_median": 997.603217440995,
-      "LGW_over_Edot_Cow_min": 4.042019508124461,
-      "LGW_over_Edot_Cow_median": 58.103296907508415,
+      "LGW_over_Edot_GR_min": 18.619498176033442,
+      "LGW_over_Edot_GR_median": 498.8016087204975,
+      "LGW_over_Edot_Cow_min": 2.0210097540622307,
+      "LGW_over_Edot_Cow_median": 29.051648453754208,
       "ratio_GR_over_Cow_min": 8.64606132441478,
       "ratio_GR_over_Cow_median": 18.64033502393923,
       "ratio_GR_over_Cow_max": 40.04468111652624,
@@ -269,10 +279,10 @@
       "tau_sig_ms_Cow_min": 22.411910030490255
     },
     "Lagrangian|envelope|stress": {
-      "LGW_over_Edot_GR_min": 33.27166893116959,
-      "LGW_over_Edot_GR_median": 187.24715604862334,
-      "LGW_over_Edot_Cow_min": 0.9744526204468501,
-      "LGW_over_Edot_Cow_median": 6.861938830011919,
+      "LGW_over_Edot_GR_min": 16.635834465584797,
+      "LGW_over_Edot_GR_median": 93.62357802431167,
+      "LGW_over_Edot_Cow_min": 0.48722631022342505,
+      "LGW_over_Edot_Cow_median": 3.4309694150059595,
       "ratio_GR_over_Cow_min": 18.79768950636904,
       "ratio_GR_over_Cow_median": 26.943732716306805,
       "ratio_GR_over_Cow_max": 38.95687536420507,
@@ -282,10 +292,10 @@
       "tau_sig_ms_Cow_min": 2.623869289589101
     },
     "Lagrangian,core|cold|physical": {
-      "LGW_over_Edot_GR_min": 60.73467096873691,
-      "LGW_over_Edot_GR_median": 3197.1562385484895,
-      "LGW_over_Edot_Cow_min": 8.488443759276363,
-      "LGW_over_Edot_Cow_median": 206.81947878427943,
+      "LGW_over_Edot_GR_min": 30.367335484368454,
+      "LGW_over_Edot_GR_median": 1598.5781192742447,
+      "LGW_over_Edot_Cow_min": 4.244221879638181,
+      "LGW_over_Edot_Cow_median": 103.40973939213971,
       "ratio_GR_over_Cow_min": 6.760899608551028,
       "ratio_GR_over_Cow_median": 13.524727492273568,
       "ratio_GR_over_Cow_max": 28.71958044399172,
@@ -295,10 +305,10 @@
       "tau_sig_ms_Cow_min": 47.06613549226848
     },
     "Lagrangian,core|cold|stress": {
-      "LGW_over_Edot_GR_min": 75.09949644897029,
-      "LGW_over_Edot_GR_median": 368.97675972437554,
-      "LGW_over_Edot_Cow_min": 16.378401226616088,
-      "LGW_over_Edot_Cow_median": 144.15241468104531,
+      "LGW_over_Edot_GR_min": 37.54974822448514,
+      "LGW_over_Edot_GR_median": 184.48837986218777,
+      "LGW_over_Edot_Cow_min": 8.189200613308044,
+      "LGW_over_Edot_Cow_median": 72.07620734052266,
       "ratio_GR_over_Cow_min": 1.4180256456278602,
       "ratio_GR_over_Cow_median": 2.482850245670358,
       "ratio_GR_over_Cow_max": 4.585276389915774,
@@ -308,10 +318,10 @@
       "tau_sig_ms_Cow_min": 44.101460747655096
     },
     "Lagrangian,core|hot|physical": {
-      "LGW_over_Edot_GR_min": 60.70117621029653,
-      "LGW_over_Edot_GR_median": 2003.5456152725742,
-      "LGW_over_Edot_Cow_min": 8.483185782690304,
-      "LGW_over_Edot_Cow_median": 148.4789618633036,
+      "LGW_over_Edot_GR_min": 30.350588105148265,
+      "LGW_over_Edot_GR_median": 1001.7728076362871,
+      "LGW_over_Edot_Cow_min": 4.241592891345152,
+      "LGW_over_Edot_Cow_median": 74.2394809316518,
       "ratio_GR_over_Cow_min": 6.761432331670697,
       "ratio_GR_over_Cow_median": 13.425451649365023,
       "ratio_GR_over_Cow_max": 28.71820433149166,
@@ -321,10 +331,10 @@
       "tau_sig_ms_Cow_min": 47.036981427585644
     },
     "Lagrangian,core|hot|stress": {
-      "LGW_over_Edot_GR_min": 62.86737072837442,
-      "LGW_over_Edot_GR_median": 315.5220798120532,
-      "LGW_over_Edot_Cow_min": 12.628555225560993,
-      "LGW_over_Edot_Cow_median": 110.65465153828433,
+      "LGW_over_Edot_GR_min": 31.43368536418721,
+      "LGW_over_Edot_GR_median": 157.7610399060266,
+      "LGW_over_Edot_Cow_min": 6.314277612780496,
+      "LGW_over_Edot_Cow_median": 55.32732576914216,
       "ratio_GR_over_Cow_min": 1.5410478555418254,
       "ratio_GR_over_Cow_median": 2.7465214013082884,
       "ratio_GR_over_Cow_max": 4.978191852154781,

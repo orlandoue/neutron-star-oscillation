@@ -35,7 +35,7 @@ def main():
         note=("R = Theorem-B' ceiling / [(pi/2) DeltaM A_1^2], A_1 = first harmonic of the strain variable used in (B1). "
               "Same physical cycle, the two conventions differ by O(A^2) (up to 6% at Q=4.8, A=0.3), the same order as "
               "K_2-1 = -Q A^2/8 + ... and as the neglected chemical anharmonicity (factors 1.004-1.21 at A_s=0.1, <=1.71 at 0.3)."))
-    save_json("rev5_math_k2_convention_summary.json", summary, SCRIPT, dict(K=24, prec=256, ncell=144))
+    save_json("rev5_math_k2_convention_summary.json", summary, SCRIPT, dict(prec=256, method="monotonicity"))
     print(json.dumps(dict(cert03=cert03, cert01=cert01, points=pts), indent=1, default=float))
 
 

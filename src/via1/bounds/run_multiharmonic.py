@@ -17,7 +17,7 @@ from scipy.optimize import minimize
 
 from via1.provenance import save_csv
 from via1.bounds.scan import scan, factorised
-from via1.bounds.rate_laws import LAWS
+from via1.bounds.rate_laws import LAWS, MURCA_C
 from via1.bounds.theory import (multiharmonic_linear_ceiling, multiharmonic_sphere, multiharmonic_wirtinger,
                                 area_bound)
 
@@ -57,8 +57,9 @@ def task(args):
     kw = dict(s=s, sdot=sd, smin=smin, smax=smax, norm=norm, N=800)
     lin = scan(factorised(lambda x: x), np.array([1.0]), lg_range=(-3, 3), n0=31, **kw)
     best_lib, best_name = -1.0, ""
-    for name in ["x+x^3", "mUrca suprathermal", "exp(x)-1", "1-exp(-x)", "tanh", "|x|^3 sgn x", "sinh"]:
-        o = scan(factorised(LAWS[name][0]), np.logspace(-1, 1.5, 6), lg_range=(-3, 4), n0=29, **kw)
+    for name in ["x+x^3", "quintic", "exp(x)-1", "1-exp(-x)", "tanh", "|x|^3 sgn x", "sinh"]:
+        F = (lambda x: x*(1+MURCA_C[0]*x**2+MURCA_C[1]*x**4)) if name == "quintic" else LAWS[name][0]
+        o = scan(factorised(F), np.logspace(-1, 1.5, 6), lg_range=(-3, 4), n0=29, **kw)
         if o["ratio"].max() > best_lib:
             best_lib, best_name = float(o["ratio"].max()), name
     rng = np.random.default_rng(SEED + int(10 * A2) + k2 + int(ph))

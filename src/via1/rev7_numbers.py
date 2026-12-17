@@ -1,4 +1,4 @@
-"""Every number quoted in the paper, regenerated from the stored results with the rounding direction made
+"""Key numerical results, regenerated from the stored results with the rounding direction made
 explicit (lower bounds DOWN, upper bounds UP).
 
     PYTHONPATH=src python -m via1.rev7_numbers
@@ -267,6 +267,9 @@ def bar_backgrounds():
                               ("tau_sig_ms_GR", "tau_sig_GR_ms", 2), ("LGW_over_Edot_GR", "GR_min", 2)):
             w = min(R, key=lambda r: f(r, col))
             ext[f"{prof}_{key}"] = dict(lower(f(w, col), rnd), argmin=[w["model"], w["background"], w["target"]])
+        band = [r for r in R if 2.5 <= float(r["f2_kHz"]) <= 3.5]
+        for method in ("GR", "Cow"):
+            ext[f"{prof}_band_{method}"] = nearest(min(f(r, "LGW_over_Edot_" + method) for r in band), 3)
         hot = [r for r in R if r["background"].startswith("hot")]
         w = min(hot, key=lambda r: f(r, "LGW_over_Edot_GR"))
         ext[f"{prof}_hot_GR_min"] = dict(lower(f(w, "LGW_over_Edot_GR"), 2),
@@ -435,13 +438,34 @@ def k2_corner():
                 src="k2_arb.K2_point_arb, k2_power.K2_mp")
 
 
+def revised_checks():
+    peaks = _csv("eos_kinetic_peaks.csv")
+    disk = _csv("eos_kinetic_disk.csv")
+    closures = _csv("eos_closures.csv")
+    radial = _csv("modes_variational.csv")
+    box = _json("rev4_math_k2_arb.json")["box"]
+    return dict(
+        anomalous=nearest(100*(max(float(r["ratio"]) for r in closures)-1),3),
+        weight=nearest(min(float(r["weight"]) for r in closures),4),
+        radial_poly=upper(max(float(r["fraction"]) for r in radial if r["model"]=="polytrope"),3),
+        radial_nucl=upper(max(float(r["fraction"]) for r in radial if r["model"]!="polytrope"),3),
+        k2=upper(box["K2_upper_max_A_ge_Amin"], 5),
+        eta=nearest(max(float(r["sector_K"]) for r in peaks), 4),
+        change=upper(max(abs(float(r["change"])) for r in peaks), 2),
+        Q=lower(min(float(r["Q_direct"]) for r in peaks), 4),
+        Q_disk=lower(min(float(r["Q_disk"]) for r in disk), 3),
+        peak=upper(max(float(r["peak_over_half"]) for r in peaks), 3),
+        gap=lower(min(float(r["pole_gap2"]) for r in peaks), 3),
+        residue=lower(min(float(r["residue_test"]) for r in peaks), 3))
+
+
 def build():
     out = dict(
         R5_2=r52_roundings(), tau_visc=tau_visc(), chan=chan_count(), radial_ratio=radial_ratios(),
         channel_sum=channel_sum(), subsat=subsat(), bar_subsat=bar_subsat_fraction(),
         bar_core_stress=bar_GR_over_Cow_core_stress(), bar_backgrounds=bar_backgrounds(), cr=cr_ratios(),
         fisher=fisher_rho(), cap_Qloc=cap_Qloc(), radial_crust=radial_crust(), compose_npemu=compose_npemu(),
-        separate_stress=local_Q_T(), k2_corner=k2_corner())
+        separate_stress=local_Q_T(), k2_corner=k2_corner(), revised=revised_checks())
     save_json("rev7_numbers.json", out, __file__, dict(rounding="lower bounds down, upper bounds up"))
     return out
 
@@ -479,6 +503,16 @@ def tex_rows(out):
             s = par.get("src", "") if isinstance(par, dict) else ""
         rows.append((label, d["text"] + unit, f"{d['value']:.6g}", _DIR.get(d["direction"], d["direction"]), s))
 
+    add("Zero perturbed input, peak excess [%]", ("revised","anomalous"), "eos_closures.csv")
+    add("Zero perturbed input, negative weight", ("revised","weight"), "eos_closures.csv")
+    add("Variational test, polytrope", ("revised","radial_poly"), "modes_variational.csv")
+    add("Variational test, realistic", ("revised","radial_nucl"), "modes_variational.csv")
+    add(r"$K_2$ upper bound, $A\ge0.05$", ("revised","k2"), "rev4_math_k2_arb.json")
+    add(r"Sector disk $Q$ lower bound", ("revised","Q_disk"), "eos_kinetic_disk.csv")
+    for name, label in [("eta",r"maximum $\eta(K)$"),("change","maximum absolute relative peak change"),
+                        ("Q",r"minimum $Q$"),("peak",r"maximum $2\,{\rm Im} M/\Delta M$"),
+                        ("gap",r"minimum $t^2-4$"),("residue",r"minimum $b_1(t-b_1)-1$")]:
+        add("108 states, " + label, ("revised",name), "eos_kinetic_peaks.csv")
     R = ("R5_2",)
     add(r"$\max\Delta M/M_R$, cold/transparent, physical", R + ("phys_dMMR_cold",))
     add(r"same, with finite-$T$ shift", R + ("phys_dMMR_shift",))
@@ -534,6 +568,8 @@ def tex_rows(out):
     E = ("bar_backgrounds", "ext")
     bsrc = "remnant_rev5_bar_backgrounds.csv"
     for prof in ("own", "envelope"):
+        for method in ("GR", "Cow"):
+            add(f"Bar minimum, 2.5--3.5 kHz, {prof}, {method}", E + (f"{prof}_band_{method}",), bsrc)
         add(rf"bar backgrounds, {prof}: full GR, hot stars", E + (f"{prof}_hot_GR_min",), bsrc)
         add(rf"bar backgrounds, {prof}: Cowling", E + (f"{prof}_Cow_min",), bsrc)
         add(rf"bar backgrounds, {prof}: full GR at the Cowling minimum", E + (f"{prof}_GR_at_Cow_min",), bsrc)
@@ -591,14 +627,14 @@ def _md(s):
 
 
 def write_md(out, md_path=None, csv_path=None):
-    """Table of every number quoted in the paper: results/quoted_numbers.md (rendered on GitHub) and .csv."""
+    """Table of selected numbers quoted in the paper: results/quoted_numbers.md (rendered on GitHub) and .csv."""
     from pathlib import Path
     from .provenance import meta, save_csv
     md_path = Path(md_path) if md_path else RESULTS / "quoted_numbers.md"
     rows = tex_rows(out)
     m = meta(__file__)
     lines = ["# Quoted numbers and their sources", "",
-             "Every number quoted in the paper, as printed, with its unrounded value, the rounding direction "
+             "Key numerical results with their values before rounding, the rounding direction "
              "(lower bounds down, upper bounds up, central values to nearest) and the result file in `results/` "
              "(or script) it comes from. Generated by `src/via1/rev7_numbers.py` -- do not edit by hand.", "",
              f"Provenance: commit `{m['commit']}`, {m['date']}. Machine-readable: `results/rev7_numbers.json`, "

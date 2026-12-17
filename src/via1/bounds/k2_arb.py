@@ -204,7 +204,7 @@ def certify_box_arb(qlo="1.6", qhi="4.8", Amax="0.3", nq0=320, nz=60, K=30, rho=
     the union covers [qlo, qhi]) and are bisected on failure; z is split into nz cells.
     Reports: number of boxes, min lower bound of P1, rigorous K2 lower bound, kappa = min P1_lo/g0_hi (so that
     K2^2 <= 1 - kappa A^2 on the whole domain) and the max of the rigorous K2 upper bound
-    (K2^2 <= 1 - z0 P1_lo/g0_hi) over boxes with z0 >= Amin_report^2."""
+    (K2^2 <= 1 - z0 P1_lo/g0_hi) on the intersection with z >= Amin_report^2."""
     a0, b0 = arb(qlo), arb(qhi)
     Am = arb(Amax); zmax = Am ** 2; zrep = arb(Amin_report) ** 2
     ends = [a0 + (b0 - a0) * i / nq0 for i in range(nq0)] + [b0]
@@ -242,7 +242,8 @@ def certify_box_arb(qlo="1.6", qhi="4.8", Amax="0.3", nq0=320, nz=60, K=30, rho=
             k2sq_lo = (1 - z1.upper() * Phi / glo).lower()          # K2^2 >= this
             kl = k2sq_lo.sqrt().lower() if k2sq_lo > 0 else arb(0)
             K2lo = kl if K2lo is None else arb.min(K2lo, kl)
-            if z0 >= zrep:
+            if not z1 < zrep:
+                z0 = arb.max(z0, zrep)
                 ku = (1 - z0.lower() * Plo / ghi).upper().sqrt().upper()
                 K2up_rep = ku if K2up_rep is None else arb.max(K2up_rep, ku)
     return dict(ok=not fails, q_cells=qcells, boxes=boxes, failures=fails,

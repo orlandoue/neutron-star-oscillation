@@ -1,0 +1,71 @@
+
+\paragraph*{A joint constraint at two frequencies.}
+Consider one element in the same thermodynamic state, with the same linear relaxation spectrum in both measurements.
+This restriction matters when fitting several oscillations with a single closure.
+Bounds based on positive spectral measures have a long history in viscoelasticity
+(see, e.g., Ref.~\cite{MatteiMilton}). Iyer~\cite{IyerMaxwell} optimises a pointwise
+loss tangent with prescribed support and moment information. Here only the total strength
+is fixed, and we maximise the minimum loss modulus across several frequencies.
+
+\begin{proposition}\label{prop:twofreq}
+Assume (H1) and $\Delta M>0$. Write $\ell_j=2\,{\rm Im}\,M(\omega_j)/\Delta M$,
+$r=\omega_2/\omega_1\ge1$ and $h=(\ln r)/2$. Then
+\begin{equation}
+ \min(\ell_1,\ell_2)\le\frac{\ell_1+\ell_2}{2}\le
+ \begin{cases}
+  1/\cosh h,&r\le3+2\sqrt2,\\
+  \tfrac12\coth h,&r>3+2\sqrt2 .
+ \end{cases}
+ \label{eq:jointloss}
+\end{equation}
+Both inequalities can be saturated simultaneously.
+\end{proposition}
+\begin{proof}
+By linearity in $dm/\Delta M$, the mean is bounded by its largest value for a single relaxation time.
+Put $x=\ln(\tau\sqrt{\omega_1\omega_2})$ and $v=\cosh x$. A single time gives
+\[
+ \frac12\sum_{\pm}\frac{1}{\cosh(x\pm h)}
+ =\frac{v\cosh h}{v^2+\sinh^2 h}.
+\]
+The derivative in $v$ has the sign of $\sinh^2 h-v^2$. Thus the maximiser is
+$v=\max(1,\sinh h)$. For $v=1$ the geometric-mean resonant time gives equal losses.
+Otherwise place equal weights at $x=\pm\operatorname{arcosh}v$. Reflection exchanges the two
+losses and leaves their mean unchanged.
+\end{proof}
+At $r=10$ the sharp common fraction is $11/18$, whereas one relaxation time can reach only
+$2\sqrt{10}/11$ in the smaller of the two losses. A violation would rule out a common positive
+Debye spectrum with the assumed endpoints. This diagnostic requires local material losses.
+Distinct spatial weights in two stellar modes prevent its direct application to their observed quality factors.
+
+\paragraph*{Three logarithmically spaced probes.}
+With the same hypotheses, use frequencies $(\omega/r,\omega,r\omega)$, $r\ge1$.
+Put $c=\cosh(\ln r)$ and $s_0=c^2-1$.
+\begin{proposition}\label{prop:threefreq}
+The sharp upper bound on the smallest of the three normalised losses, over all positive spectra with fixed strength, is
+\begin{equation}
+ B(c)=\begin{cases}
+ 1/c,&1\le c\le\sqrt2,\\
+ c/(2\sqrt{s_0}),&\sqrt2<c\le2,\\
+ 1/\sqrt{c+1},&2<c\le3,\\
+ (c+1)/(3c-1),&c>3 .
+ \end{cases}
+\end{equation}
+In particular $B=121/283$ at $r=10$.
+\end{proposition}
+\begin{proof}
+For $v=\cosh(\ln(\omega\tau))\ge1$, the middle loss is $1/v$ and the mean of the outer losses is
+$f(v)=cv/(v^2+s_0)$. Reflecting and averaging the spectrum in log time leaves the middle loss
+unchanged and equalises the outer losses. At any chosen $v$ this amounts to splitting its mass equally
+between the two signs of $\ln(\omega\tau)$. For $c\le2$ maximise $f$ as in Proposition~\ref{prop:twofreq}
+at $v=\max(1,\sqrt{s_0})$. The middle loss is then at least as large.
+
+For $c>2$ a weighted average $D=w/v+(1-w)f(v)$ bounds the attainable minimum from above
+after integration. For $2<c\le3$, put $d=\sqrt{c+1}$, $w=(c-2)/[2(c-1)]$ and $e=(c-2)d/2$.
+For $c>3$, put $d=c-1$, $w=(c-1)/(3c-1)$ and $e=1$. In both cases expansion gives
+\[
+ B-D=\frac{B(v-d)^2(v-e)}{v(v^2+s_0)}\ge0,
+\]
+since $e\le1$. In the first case the reflected pair at $v=d$ attains $B$ at all probes.
+In the second, place a fraction $(Bd-1)/(d-1)\in[0,1]$ at $v=1$ and the rest at $v=d$,
+again reflected. The middle loss is $B$ and $D=B$ on the support, so both outer losses are $B$ as well.
+\end{proof}

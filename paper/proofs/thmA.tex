@@ -93,8 +93,8 @@ The converse statements are direct substitutions.
 (the MIS $\tau_\Pi$, see below). In Zener's notation ($\tau_\sigma=\tau$, $\tau_\varepsilon=\tau M_U/M_R$)
 the $Q^{-1}$ maximum sits at $\omega\sqrt{\tau_\sigma\tau_\varepsilon}=1$, the classical
 standard-linear-solid result. (2) $\Delta M$ is the \emph{total} relaxation strength
-$M_U-M_R$; it equals $\sum_i\Delta M_i$ of individual channels only when the
-channels are thermodynamically decoupled (see Proposition~\ref{prop:mixture}).
+$M_U-M_R$; the identity with the sum of isolated channel strengths holds for all
+coupling vectors precisely when the channels are thermodynamically decoupled (see Proposition~\ref{prop:mixture}).
 (3) The bound is local and frequency-independent; it does not use the value of any rate.
 
 \subsection{Relation to MIS, Zener, and reactive mixtures}
@@ -107,7 +107,7 @@ a single Debye term with $\Delta M=\zeta/\tau_\Pi$ (Mandelstam--Leontovich), ide
 Zener (standard linear solid) law $\sigma+\tau_\sigma\dot\sigma=M_R(\varepsilon+\tau_\varepsilon\dot\varepsilon)$ with
 $\tau_\sigma=\tau_\Pi$, $M_U=M_R\tau_\varepsilon/\tau_\sigma$. A sum of $N$ MIS fields $\Pi_i$ with
 $(\zeta_i,\tau_i)$ is the discrete Debye spectrum $m=\sum_i(\zeta_i/\tau_i)\delta_{\tau_i}$.
-Hence every linearised MIS model with $\zeta/\tau_\Pi>0$, including state-dependent $\zeta(n,T)$, $\tau_\Pi(n,T)$
+Hence every linearised MIS model with $M_R,\zeta,\tau_\Pi>0$, including state-dependent $\zeta(n,T)$, $\tau_\Pi(n,T)$
 evaluated on the background, satisfies Theorem~A pointwise with $\Delta M=\zeta/\tau_\Pi$.
 \end{proposition}
 \begin{proof} Fourier transform; one line of algebra.\end{proof}
@@ -117,6 +117,7 @@ Let $y\in\mathbb R^n$ be composition variables with free energy
 $f(s,y)=\frac12M_Us^2-s\,a^{\mathsf T}y+\frac12 y^{\mathsf T}Gy$, $G$ symmetric positive definite, so that
 $\delta\mu=\partial_yf=G(y-bs)$, $b=G^{-1}a$, $p=\partial_sf=M_Us-a^{\mathsf T}y$, and linear kinetics
 $\dot y=-L\,\delta\mu$ with $L$ \emph{symmetric} positive semidefinite (Onsager reciprocity).
+Assume $M_R\equiv M_U-a^{\mathsf T}G^{-1}a>0$ (positive Schur complement).
 Then $M(\omega)=M_R+i\omega\, b^{\mathsf T}G(i\omega+LG)^{-1}b$ with $M_R=M_U-a^{\mathsf T}G^{-1}a$, and
 \[
  \begin{gathered}
@@ -124,9 +125,14 @@ Then $M(\omega)=M_R+i\omega\, b^{\mathsf T}G(i\omega+LG)^{-1}b$ with $M_R=M_U-a^
  \lambda_k=\mathrm{eig}_k(G^{1/2}LG^{1/2})\ge0,\quad m_k=(q_k^{\mathsf T}G^{1/2}b)^2\ge0,
  \end{gathered}
 \]
-$\sum_km_k=b^{\mathsf T}Gb=a^{\mathsf T}b=\Delta M$ ($q_k$ orthonormal eigenvectors). Hence (H1) holds
-(modes with $\lambda_k=0$ are permanently frozen and simply lower the effective $\Delta M$), and Theorem~A applies
-with $\Delta M=a^{\mathsf T}G^{-1}a$.
+$\sum_km_k=b^{\mathsf T}Gb=a^{\mathsf T}b=\Delta M$ ($q_k$ orthonormal eigenvectors). A zero eigenvalue contributes a constant $m_k$ at all $\omega>0$. Hence (H1) and Theorem~\ref{thm:A}
+apply with the accessible moduli
+\[
+ M_{R,\mathrm{eff}}=M_R+\sum_{\lambda_k=0}m_k,\qquad
+ \Delta M_{\mathrm{eff}}=\sum_{\lambda_k>0}m_k .
+\]
+The full thermodynamic strength $a^{\mathsf T}G^{-1}a$ gives a valid, possibly looser ceiling.
+It is attained as a modulus difference if $G^{1/2}b$ is orthogonal to the kernel of $G^{1/2}LG^{1/2}$.
 \end{proposition}
 \begin{proof}
 With $u=y-bs$: $\dot u=-LGu-b\dot s$, $p=M_Rs-a^{\mathsf T}u$, so $\hat u=-i\omega(i\omega+LG)^{-1}b\,\hat s$
@@ -181,7 +187,9 @@ and $\alpha=1.2,\gamma=1$ gives $1.376$.
 \emph{Membership in the Debye class is sufficient, not necessary, for the bound; passivity alone is not sufficient.}
 
 \begin{proposition}[Kramers--Kronig sum rule]\label{prop:kk}
-If $M$ is causal and passive with $M(\omega)-M_U=O(\omega^{-\epsilon})$ as $\omega\to\infty$ and $M(\omega)\to M_R$
+Suppose $M$ is causal and passive, analytic in the open lower half-plane and continuous up to the real axis,
+with $M(-\omega)=\overline{M(\omega)}$ for real $\omega$. Assume $M(\omega)-M_U=O(|\omega|^{-\epsilon})$
+uniformly in the closed lower half-plane at infinity for some $\epsilon>0$, and $M(\omega)\to M_R$
 as $\omega\to0$ (with $\mathrm{Im}\,M=O(\omega^\epsilon)$), then
 \[
   \frac{2}{\pi}\int_0^\infty\frac{\mathrm{Im}\,M(\omega)}{\omega}\,d\omega=M_U-M_R=\Delta M .
@@ -192,7 +200,7 @@ $f(\omega)=M(\omega)-M_U$ is analytic in the lower half plane and decays at infi
 $\mathrm{Re}f(0)=-\frac{2}{\pi}\int_0^\infty \mathrm{Im} f(\omega')\,d\omega'/\omega'$ (using $f(-\omega)=\overline{f(\omega)}$),
 gives the claim with $\mathrm{Re}f(0)=M_R-M_U$.
 \end{proof}
-Thus every passive response distributes the \emph{same} total loss $\int\mathrm{Im}\,M\,d\ln\omega=\frac{\pi}{2}\Delta M$
+Thus every response under these hypotheses distributes the \emph{same} total loss $\int\mathrm{Im}\,M\,d\ln\omega=\frac{\pi}{2}\Delta M$
 over $\ln\omega$; the Debye structure additionally forbids concentrating it. Precisely, under (H1) the sum rule holds directly
 (Tonelli: $\int_0^\infty\frac{\omega\tau}{1+\omega^2\tau^2}\frac{d\omega}{\omega}=\frac\pi2$ for every $\tau$), and combined with
 $\max_\omega\mathrm{Im}\,M\le\Delta M/2$ it gives for the \emph{equivalent width} in $\ln\omega$
@@ -204,6 +212,37 @@ with equality iff $m$ is a single Dirac mass (Theorem~\ref{thm:A}(iii)); $\pi$ i
 may concentrate the same area in an arbitrarily narrow, high peak.
 Numerically the sum rule holds to $\le 10^{-8}$ relative for cases (a)--(c) (finite integration window; slower convergence,
 $5\%$, for Cole--Cole $\beta=0.2$ owing to its $\omega^{\pm\beta}$ tails).
+
+\paragraph*{A sharp penalty for broken reciprocity.}
+We apply inverse inequalities for matrices with numerical range in a sector
+(see, e.g., Ref.~\cite{LinSector2016}) to the frequency-dependent loss.
+Keep the free energy and pressure above, but allow a real $L$ with strictly positive
+symmetric part. Write $X=G^{1/2}LG^{1/2}/\omega$, $S=\mathrm{sym}\,X=(X+X^{\mathsf T})/2$,
+$J=S^{-1/2}(X-S)S^{-1/2}$ and $k=\|J\|_2$. This dimensionless measure of the
+skew part is independent of frequency and of a common rescaling of the rates.
+Then in any finite dimension
+\begin{equation}\label{eq:skewloss}
+ 0\le\mathrm{Im}\,M\le\tfrac12\Delta M\sqrt{1+k^2}.
+\end{equation}
+Indeed, with $h=G^{1/2}b$, the loss is the imaginary part of
+$h^{\mathsf T}i(X+iI)^{-1}h$, hence equals
+$h^{\mathsf T}(X+X^{-1})^{-1}h$. Since $J$ is skew,
+\[
+ \mathrm{sym}(X^{-1})=S^{-1/2}(I-J^2)^{-1}S^{-1/2}.
+\]
+This lies between $S^{-1}/(1+k^2)$ and $S^{-1}$ in quadratic-form order.
+Thus for $Y=X+X^{-1}$,
+\[
+ \mathrm{sym}\,Y\succeq S+\frac{S^{-1}}{1+k^2}
+ \succeq\frac{2I}{\sqrt{1+k^2}},
+\]
+by applying the scalar arithmetic--geometric mean inequality to each eigenvalue of $S$.
+Applying the same inverse identity to $Y$ gives
+$0\prec\mathrm{sym}(Y^{-1})\preceq(\mathrm{sym}\,Y)^{-1}$.
+Now $\|h\|^2=\Delta M$ proves Eq.~\eqref{eq:skewloss}.
+Proposition~\ref{prop:counter}(c) attains equality for every $k\ge0$.
+The common free-energy coupling is essential to this proof. An open system
+with distinct pressure and chemical couplings requires a separate check.
 
 \subsection{First-order (BDNK) hydrodynamics}\label{app:bdnk}
 
@@ -273,7 +312,7 @@ $\zeta-\zeta_\infty$, and the BDN substitution were verified symbolically.
 
 \noindent\emph{Consequences and scope.}
 (1) In the BDN frame $(M(p)-M_0)/p=\zeta$ is a (constant) Stieltjes function, so $M$ is a complete Bernstein function, but
-$M(\omega)\to\infty$ as $\omega\to\infty$: there is no finite frozen modulus, (H1) fails, and $\mathrm{Im}\,M=\omega\zeta$ is unbounded in
+for $\zeta>0$, $|M(\omega)|\to\infty$ as $\omega\to\infty$: there is no finite frozen modulus, (H1) fails, and $\mathrm{Im}\,M=\omega\zeta$ is unbounded in
 $\omega$. Formally the Navier--Stokes response is the limit $\tau\to0$ at fixed $\zeta=\Delta M\tau$ of a Debye term, i.e.\ $\Delta M\to\infty$;
 the ceiling of Theorem~A is then vacuous.
 (2) In BDNK, $\zeta$ is a free transport coefficient. The theory contains one equation of state, so $M_0$ is the equilibrium modulus
@@ -296,11 +335,11 @@ $\omega\zeta\lesssim\Delta M$ where the first-order description is valid.}
 
 \paragraph*{Which simulation-type structures are (not) Debye.}
 Linearised single- or multi-field MIS (Proposition~\ref{prop:mis}) and multi-component reacting fluids with
-Onsager-symmetric linear kinetics (Proposition~\ref{prop:mixture}) are Debye: Theorem~A holds with $\Delta M=\zeta/\tau_\Pi$
-(resp.\ $a^{\mathsf T}G^{-1}a$). Not Debye: relaxation equations of second (or higher) order in time for $\Pi$
-(inertial terms $\propto\ddot\Pi$, case (a)); kinetics violating Onsager reciprocity (case (c));
-fractional/stretched phenomenologies with $\beta>1$ (case (b)); and first-order (BDNK) hydrodynamics, whose homogeneous bulk response is
-Navier--Stokes-like with no finite $M_U$ (Proposition~\ref{prop:bdnk}).
+Onsager-symmetric linear kinetics (Proposition~\ref{prop:mixture}) obey (H1) with the sum of the active strengths.
+Examples outside (H1) include the inertial, fractional and non-reciprocal responses of
+Proposition~\ref{prop:counter} and the BDN frame with $\zeta>0$ in Proposition~\ref{prop:bdnk}.
+The examples show that dropping reciprocity can invalidate the bound. They do not exclude a Debye response for
+special non-reciprocal systems, for instance if the antisymmetric couplings act only on a decoupled sector.
 
 \subsection{Numerical evidence (Theorem A)}
 Computer-assisted checks (fixed random seed; see Data availability):

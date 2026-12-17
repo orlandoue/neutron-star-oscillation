@@ -16,7 +16,7 @@ def H_bound(eta):
 
 def main():
     out = {}
-    for name, dM_over_MR in [("cold_transparent_max", 0.184), ("trapped_max", 0.066), ("heat_exchange_trapped", 0.77),
+    for name, dM_over_MR in [("cold_transparent_max", 0.1843), ("trapped_max", 0.067), ("heat_exchange_trapped", 0.77),
                              ("unity", 1.0)]:
         r = dM_over_MR / (1 + dM_over_MR)            # dM/M_U
         eta = r / (3 - 4 * r)

@@ -3,8 +3,8 @@
 Part A  factorised  R = gamma0 exp(kappa s/A) F(lam u)/lam   (s/A = sin theta)
         compared with the proven sphere factor K2(kappa) (paper/proofs/thmB.tex, Thm B').
 Part B  non-factorised suprathermal Urca with density and temperature modulation:
-        R = gamma0 n^{q} T^{p} u (1 + c1 xi^2 + c2 xi^4),  xi = lam u / T,
-        n = e^{s}, T = e^{tT s} (adiabatic), s = A_phys sin theta  (A_phys = delta n / n).
+        R = gamma0 n^{q} T^{p} u (1 + c1 xi^2 + c2 xi^4 + c3 xi^6),  xi = lam u / T,
+        n = e^{s}, T = e^{tT s} (adiabatic), s = A_phys sin theta  (A_phys = amplitude of log density).
         mUrca: p = 6, q = 2/3 ; dUrca: p = 4, q = 1/3   [ASSUMED exponents: Fermi-liquid scaling
         of the net rate prefactor lambda ~ n^q T^p; to be confirmed by the microphysics phase].
         tT = (d ln T / d ln n)_S in {1/3, 2/3}  [ASSUMED range for degenerate npe matter].
@@ -51,14 +51,14 @@ def task_A(args):
 
 def task_B(args):
     kind, A, tT = args
-    p, q, (c1, c2) = (6.0, 2.0 / 3.0, MURCA_C) if kind == "mUrca" else (4.0, 1.0 / 3.0, DURCA_C)
+    p, q, (c1, c2, c3) = (6.0, 2.0 / 3.0, MURCA_C) if kind == "mUrca" else (4.0, 1.0 / 3.0, (*DURCA_C, 0.0))
 
     def make_R(G, P):
         def R(u, th):
             s = A * np.sin(th)
             T = np.exp(tT * s)
             xi = P * u / T
-            return G * np.exp(q * s) * T ** p * u * (1 + c1 * xi ** 2 + c2 * xi ** 4)
+            return G * np.exp(q * s) * T ** p * u * (1 + xi*xi*(c1 + xi*xi*(c2 + c3*xi*xi)))
         return R
     lams = np.logspace(-1, 2.3, 12)
     out = scan(make_R, lams, N=N, lg_range=(-5, 5), n0=31, refine=3)
@@ -87,7 +87,7 @@ def main():
     tasksC = [0.5, 1.0, 2.0, 3.0, 4.0, 6.0, 8.0]
     import sys
     only_A = "--only-A" in sys.argv
-    with Pool(11) as pool:
+    with Pool(2) as pool:
         if only_A:
             rA = pool.map(task_A, tasksA)
             save_csv("bounds_stategamma_A.csv", rA, __file__, {"N": N, "lams": LAMS.tolist(), "kappas": KAPPAS})

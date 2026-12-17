@@ -79,6 +79,13 @@ audit-eos:
 	$(RUN) via1.eos.rev4_subsat
 	$(RUN) via1.eos.rev4_eos_table
 	$(RUN) via1.eos.rev5_shift
+	$(RUN) via1.eos.kinetic_grid
+	$(RUN) via1.eos.kinetic_response
+	$(RUN) via1.eos.kinetic_refine
+	$(RUN) via1.eos.kinetic_response --refine
+	$(RUN) via1.eos.closure_check
+	$(RUN) via1.eos.closure_refine
+	$(RUN) via1.eos.closure_stencil
 	$(RUN) via1.eos.rev6_shift_compose
 	$(RUN) via1.eos.rev7_compose_npemu
 	$(RUN) via1.eos.rev5_subsat
@@ -88,6 +95,7 @@ audit-modes:
 	$(RUN) via1.modes.run_audit_sequences
 	$(RUN) via1.modes.run_boundary_term
 	$(RUN) via1.modes.run_dissipative_realistic
+	$(RUN) via1.modes.radial_variational
 	$(RUN) via1.modes.run_fmode_equilibrium
 	$(RUN) via1.modes.cowling_vs_fit
 	$(RUN) via1.modes.check_complex_correction

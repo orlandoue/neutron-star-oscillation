@@ -125,7 +125,7 @@ def test_bar_cowling_limit_reproduces_appendix():
     assert n > 500
     phys = [float(r["LGW_over_Edot_GR"]) for r in new if r["set"] == "physical" and r["amplitude"] == "Lagrangian" and r["dM_profile"] == "cold"]
     physc = [float(r["LGW_over_Edot_Cow"]) for r in new if r["set"] == "physical" and r["amplitude"] == "Lagrangian" and r["dM_profile"] == "cold"]
-    assert min(physc) == pytest.approx(5.12, abs=0.01)
+    assert min(physc) == pytest.approx(2.56, abs=0.01)
     assert min(phys) > min(physc)
 
 

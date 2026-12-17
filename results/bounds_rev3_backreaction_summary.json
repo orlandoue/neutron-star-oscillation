@@ -78,9 +78,9 @@
     ],
     "driven_nonok_by_law": {
       "linear:1.0:1.0": 0,
-      "murca:3.0:1.0": 0,
-      "murca:30.0:1.0": 0,
-      "murca:100.0:1.0": 0,
+      "quintic:3.0:1.0": 0,
+      "quintic:30.0:1.0": 0,
+      "quintic:100.0:1.0": 0,
       "exp:2.0:1.0": 0,
       "exp:8.0:1.0": 9,
       "pow:1.0:3.0": 20,
@@ -424,7 +424,7 @@
       "n": 27,
       "max_ratio_lin1": 1.092009378925089,
       "argmax": {
-        "law": "murca",
+        "law": "quintic",
         "lam": 3.0,
         "k": 1.0,
         "gamma": 0.3,
@@ -476,7 +476,7 @@
     },
     "ring_nonlinear_cycles_n": 579,
     "ring_nonlinear_max_ratio_lin1": {
-      "law": "murca",
+      "law": "quintic",
       "lam": 30.0,
       "dM_over_MU": 0.9,
       "gamma": 0.03,

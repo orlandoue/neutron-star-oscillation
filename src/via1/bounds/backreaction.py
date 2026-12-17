@@ -25,17 +25,21 @@ import numpy as np
 from scipy.integrate import solve_ivp
 
 PI2, PI4 = np.pi ** 2, np.pi ** 4
-MURCA_C = (189.0 / (367.0 * PI2), 21.0 / (367.0 * PI4))
+from .rate_laws import MURCA_C, murca
 XCAP = 60.0          # cap on lam*u inside exp (never reached in the scans; guards overflow)
 
 
 # ----------------------------------------------------------------------------- rate laws
 def law(name: str, k: float = 3.0):
     """Return (F, dF, G) with G(x) = int_0^x F (used for the window bound)."""
-    c1, c2 = MURCA_C
+    c1, c2, c3 = MURCA_C
     if name == "linear":
         return (lambda x: x, lambda x: np.ones_like(np.asarray(x, float)), lambda x: 0.5 * x * x)
     if name == "murca":
+        return (murca,
+                lambda x: 1 + 3*c1*x**2 + 5*c2*x**4 + 7*c3*x**6,
+                lambda x: x**2/2 + c1*x**4/4 + c2*x**6/6 + c3*x**8/8)
+    if name == "quintic":
         return (lambda x: x * (1 + c1 * x ** 2 + c2 * x ** 4),
                 lambda x: 1 + 3 * c1 * x ** 2 + 5 * c2 * x ** 4,
                 lambda x: 0.5 * x ** 2 + 0.25 * c1 * x ** 4 + c2 * x ** 6 / 6.0)

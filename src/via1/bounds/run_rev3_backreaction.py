@@ -24,7 +24,7 @@ import numpy as np
 from via1.provenance import save_csv, save_json, RESULTS
 from via1.bounds.backreaction import Model, periodic_orbit, fourier_diag, eta_bound, ringdown
 
-LAWS = [("linear", 1.0, 1.0), ("murca", 3.0, 1.0), ("murca", 30.0, 1.0), ("murca", 100.0, 1.0),
+LAWS = [("linear", 1.0, 1.0), ("quintic", 3.0, 1.0), ("quintic", 30.0, 1.0), ("quintic", 100.0, 1.0),
         ("exp", 2.0, 1.0), ("exp", 8.0, 1.0), ("pow", 1.0, 3.0), ("pow", 1.0, 0.5)]
 DMS = [0.01, 0.15, 0.5, 0.9]                       # Delta M / M_U (0.9 <=> Delta M / M_R = 9)
 GAMMAS = [0.03, 0.3, 1.0, 3.0, 30.0]               # gamma / omega_U: off-resonance (slow, fast) and resonance

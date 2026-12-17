@@ -44,5 +44,5 @@ def test_series_coefficients_nonnegative_and_leading():
 def test_arb_certificate_exponential():
     import flint  # noqa: F401  (required: python-flint, see requirements.lock)
     from via1.bounds.rev5_k2_convention import certify_exp
-    r = certify_exp(kmax="1.44", ncell=48)
+    r = certify_exp(kmax="1.44")
     assert r["K2_gt1_all"] and 1.0277 < r["K2_upper"] < 1.0285

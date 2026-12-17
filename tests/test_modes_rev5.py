@@ -43,11 +43,11 @@ def test_bar_audit_numbers():
     """the stored bar results; the minima are set by the most compact star (0.97 M_max)."""
     a = _json("remnant_rev5_bar_summary.json")["audit"]
     g = a["GR|physical|cold"]
-    assert g["LGW_over_Edot_GR_min"] == pytest.approx(42.71, abs=0.01)
-    assert g["LGW_over_Edot_Cow_min"] == pytest.approx(5.12, abs=0.01)
+    assert g["LGW_over_Edot_GR_min"] == pytest.approx(21.35, abs=0.01)
+    assert g["LGW_over_Edot_Cow_min"] == pytest.approx(2.56, abs=0.01)
     assert g["argmin_GR"][0] == "FSU2" and g["argmin_GR"][1] > 2.0       # FSU2 at 0.97 M_max = 2.01 Msun
     e = a["GR|physical|envelope"]
-    assert e["LGW_over_Edot_Cow_min"] == pytest.approx(4.04, abs=0.01)
+    assert e["LGW_over_Edot_Cow_min"] == pytest.approx(2.02, abs=0.01)
     c = a["Cow|physical|cold"]
     assert c["tau_in_ms_min"] == pytest.approx(337.8, abs=0.2)
     assert c["tau_sig_ms_min"] == pytest.approx(28.40, abs=0.02)

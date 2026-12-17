@@ -1,0 +1,131 @@
+\emph{Two-channel response away from equilibrium.}
+Let $\bm g=\bm d-\bm d^*(n,T)$, $\bm Y=(Y_e,Y_\mu)^{\sf T}$,
+$\bm a=-\partial_{\bm Y}P$, $\bm b=n\partial_n\bm g$ and
+$G=-\partial_{\bm Y}\bm g$, all derivatives at fixed entropy per baryon
+and with $n$ or $\bm Y$ held fixed as appropriate. The temperature dependence
+of both shifts enters these derivatives. For the rate Jacobian $K$ defined
+at fixed $n,T$, the equation $n\dot{\bm Y}=K\bm g$ gives
+\begin{equation}
+ M=M_U-\bm a^{\sf T}(G+i n\omega K^{-1})^{-1}\bm b .
+\end{equation}
+Generally $\bm a$ and $\bm b$ are not parallel. For example, in scaled units take
+$G=I$, $\bm a=(1,0)^{\sf T}$, $\bm b=(1,1)^{\sf T}$,
+$K_{11}=1$, $K_{22}=2$, $K_{12}=-K_{21}=-k$.
+Then $\Delta M=1$ but at $n\omega=1$,
+$\operatorname{Im}M=1/2+k/10+O(k^2)$. Thus even a small asymmetry can
+produce a first-order change.
+
+A substitute for Theorem~A follows in two dimensions. Write
+$X_s=(X+X^{\sf T})/2$, $X_a=X-X_s$,
+$\eta(X)=|(X_a)_{12}|/\sqrt{\det X_s}$. Assume $S=G_s$ and $K_s$
+positive definite and $\gamma=\max\{\eta(G),\eta(K)\}<1$.
+Set $\bm p=S^{-1/2}\bm a$, $\bm q=S^{-1/2}\bm b$. Then
+\begin{align}
+ |M-c|&\le r,\qquad c=M_U-\bm p^{\sf T}\bm q/2,\nonumber\\
+ r&=\|\bm p\|\,\|\bm q\|\left(\frac12+\frac{\gamma}{1-\gamma}\right).
+ \label{eq:kineticdisk}
+\end{align}
+For $c>r$ a tangent from the origin gives $Q_{\rm loc}\ge
+\sqrt{(c/r)^2-1}$ wherever the loss is positive.
+
+To prove this, put $B=(K^{-1})_s$, $u=n\omega$. Inversion preserves
+$\eta$ in two dimensions and $B$ is positive definite. By congruence
+with $S^{-1/2}$ followed by an orthogonal rotation, transform $S$ to $I$
+and $B$ to $\mathrm{diag}(d_1,d_2)$. Denote the transformed skew parts
+of $G,K^{-1}$ by $A,C$. Then $|A_{12}|\le\gamma$,
+$|C_{12}|\le\gamma\sqrt{d_1d_2}$ by invariance of $\eta$ under congruence.
+For $Z=\mathrm{diag}[(1+iud_j)^{-1/2}]$, the inverse in these coordinates
+is $Z(I+E)^{-1}Z$, with $E=Z(A+iuC)Z$. In spectral norm,
+\begin{equation}
+ \|E\|^2\le\gamma^2\frac{1+u^2d_1d_2}
+ {\sqrt{(1+u^2d_1^2)(1+u^2d_2^2)}}\le\gamma^2 .
+\end{equation}
+Since $\|Z\|\le1$ and $\|Z^2-I/2\|=1/2$, the Neumann series gives
+Eq.~\eqref{eq:kineticdisk}. The disk alone does not imply passivity.
+
+\paragraph*{Testing the scalar response.}
+A nonsymmetric kinetic matrix need not destroy the Debye representation of the measured scalar modulus.
+For $\Delta M=\bm a^{\sf T}G^{-1}\bm b>0$ and $D=\sqrt{\det(KG)}>0$, set
+$z=in\omega/D$, $t=\mathrm{tr}(KG)/D$ and $b_1=\bm a^{\sf T}K\bm b/(D\Delta M)$.
+Direct inversion gives
+\begin{equation}
+ \frac{M_U-M}{\Delta M}=\frac{1+b_1z}{1+tz+z^2}.
+\end{equation}
+For $t>2$ let $d_\pm=(t\pm\sqrt{t^2-4})/2$. The right side is a positive mixture
+of $(1+d_-z)^{-1}$ and $(1+d_+z)^{-1}$ precisely when
+\begin{equation}
+ b_1(t-b_1)-1=(b_1-d_-)(d_+-b_1)\ge0 .
+ \label{eq:positiveres}
+\end{equation}
+Indeed the first weight is $(b_1-d_-)/(d_+-d_-)$ and the second its complement.
+Thus the physical relaxation times are $n d_\pm/D$. For $t=2$, $b_1=1$ cancels one pole.
+There is a converse for this two-pole response with $t>2$.
+If one weight is $-\alpha<0$, evaluate at the resonance of the positive component.
+The negative component is off resonance and the normalised loss is
+\[
+ (1+\alpha)-\alpha\frac{2d_+d_-}{d_+^2+d_-^2}
+ =1+\alpha\frac{(d_+-d_-)^2}{d_+^2+d_-^2}>1.
+\]
+Thus nonnegative weights are necessary and sufficient for the peak bound
+in this distinct-real-pole case. The test concerns the chosen input and output pair
+and does not establish microscopic reciprocity.
+
+\paragraph*{Numerical test.}
+We reconstructed $K$ with centered affinity differences of step $0.05T$ at all 108 shifted
+$npe\mu$ states of the nine analytic models ($n/n_0=1,2,3$, $T=1,3,5,10$~MeV).
+All had $K_s,S$ positive definite, $t>2$, $t^2-4>0.143$ and
+$b_1(t-b_1)-1>0.0104$. Thus the numerical response satisfies (H1) in each case.
+Solving for the positive stationary points of the loss and loss angle as polynomials in
+$(n\omega/D)^2$ gives $\max_\omega 2\,{\rm Im}\,M/\Delta M$ between 0.550 and 0.996.
+The smallest $Q_{\rm loc}$ is 15.55 (FSU2 at $n_0$, 5~MeV). Replacing $K_s$ by $K$
+changes the peak loss by up to $0.30\%$ in magnitude.
+Halving the step at the six states setting the smallest pole separation squared, smallest
+residue test value, smallest $Q$, largest $\eta(K)$, largest normalised loss and largest
+relative increase preserves both positive weights. The normalised peak and $Q$ each
+change by less than $0.16\%$ in those checks. This tests the derivative step alone;
+the underlying rate integrals and the steady-state approximation carry separate uncertainties.
+
+The disk in Eq.~\eqref{eq:kineticdisk} also covers unmeasured variations of the rate matrix.
+We find $\eta(G)<0.014$ and a maximum $\eta(K)\simeq0.02470$ (NL3, $n_0$, 1~MeV).
+Five states exceed 0.02. Taking 0.03 as a sensitivity allowance after inspecting the grid
+gives $Q_{\rm loc}\ge12.5$ on these thermodynamic states for \emph{any} positive-definite
+$K_s$ with $\eta(K)\le0.03$, wherever the loss is positive. This allowance is not a
+confidence interval. For SLy4 at $n_0$, 5~MeV, writing
+$F(x)=\max_\omega\operatorname{Im}M(K_s+xK_a)$, the centered estimate
+$[F(x)-F(-x)]/[2xF(0)]$ is $7.18\times10^{-5}$ at both $x=0.1$ and
+$0.01$ for step $0.05T$ (\path{src/via1/eos/kinetic_response.py}).
+
+\paragraph*{Sensitivity to the energy equation.}
+The transparent steady state is open. To examine the role of the energy source, write
+$de_b=T\,ds+P\,dn/n^2-\bm d^{\sf T}d\bm Y$ for energy per baryon.
+About a stationary background with cooling balanced by external heating, suppressing the
+Lagrangian perturbation of the net heat input per baryon gives
+$T\Delta s=(\bm d^*)^{\sf T}\Delta\bm Y$ to linear order, since $\dot{\bm Y}_0=0$.
+This is a limiting closure. A prescribed isentrope instead assumes cancellation of the
+first-order chemical source. Neither description evolves neutrino transport.
+
+We recomputed the pressure and both affinities with each constraint imposed on the \emph{same}
+Jacobian before eliminating temperature. In the 108 isothermal checks all weights stayed positive.
+With zero perturbed net input one state failed Eq.~\eqref{eq:positiveres}, SLy4 at $3n_0$ and
+10~MeV. The normalised weights were $-0.01849$ and $1.01849$, with
+$\Delta M=0.07663$~MeV\,fm$^{-3}$ for this closure. Both polynomial optimisation and direct
+matrix inversion give
+\[
+ \max_{\omega>0}2\,{\rm Im}\,M/\Delta M=1.003729
+\]
+to the precision shown for the original step. The corresponding maximum is 0.98961
+on the isentrope, using its own $\Delta M$. In the exceptional case $0<b_1<t$, so the loss
+remains positive: its sign is the sign of $t-b_1+b_1(n\omega/D)^2$. A negative weight
+therefore invalidates the positive-spectrum argument without implying amplification.
+
+Halving the affinity step from $0.05T$ to $0.025T$ and the thermodynamic Jacobian
+step from 0.002 to 0.001 gives 1.00372849. Here the fractional step for the
+balance shifts is still 0.04. Re-solving the balance equations at four neighbouring states
+with step 0.02 gives a weight of $-0.01860$ and a peak ratio of 1.00374929
+(\path{results/eos_stencil_check.csv}). The sign survives both refinements.
+The spread is a diagnostic of discretisation sensitivity, not a physical uncertainty estimate.
+Interpolating $T\Delta s=f(\bm d^*)^{\sf T}\Delta\bm Y$ puts a sign change of the smaller
+weight between $f=0.85$ and $0.90$ (\path{results/eos_closure_refine.csv}).
+This is a counterexample to extrapolating the isentropic result across closures.
+The transparent approximation at 10~MeV is uncertain, and this exercise gives no evidence
+for an excess in an actual remnant.

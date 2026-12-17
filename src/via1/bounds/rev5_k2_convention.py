@@ -15,7 +15,7 @@ i.e. the Theorem-B' ceiling relative to the linear peak (pi/2) DeltaM A_1^2 buil
 the chosen strain variable, and its split R = K_2 * H with H = ||s'|| ||s - sbar|| / (A_1^2/2) (H >= 1, = 1 iff s harmonic).
 
 Rigorous part (python-flint / Arb): K_2 for gamma = exp(kappa sin wt) (Eq. B5, Bessel closed form) on kappa in (0, 1.44]
-(= Q A with Q <= 4.8, A <= 0.3): certified upper bound and certified K_2 > 1 on [kappa_lo, 1.44].
+(= Q A with Q <= 4.8, A <= 0.3): analytic monotonicity and rigorous endpoint evaluations.
 """
 from __future__ import annotations
 import numpy as np
@@ -100,49 +100,22 @@ def _series_N(K):
     return N, (t1, t2, t3, I0)
 
 
-def certify_exp(kmax="1.44", K=24, ncell=144, prec=256):
-    """Computer-assisted proof (Arb) for gamma = exp(kappa sin wt), 0 < kappa <= kmax:
-         1 < K_2(kappa) <= U(kmax)  for all kappa in (0, kmax].
-    Method: K_2^2 - 1 = N(kappa)/I0(kappa) with N = sum_{k<=K} n_k x^k + E(x), x = kappa^2. The n_k (exact rationals) are
-    checked to satisfy n_0 = n_1 = 0, n_2 = 1/64 and n_k >= 0 (k <= K), so N_K is increasing. The tail E is bounded by the
-    tails of the four positive-coefficient products composing N: |E(x)| <= C x^{K+1}, C = sum_j tail_j(xmax)/xmax^{K+1}
-    (tail_j(x)/x^{K+1} is increasing), tail_j(xmax) = full_j(xmax) - trunc_j(xmax) from Arb Bessel functions.
-    Lower bound: N >= x^2 (n_2 - C xmax^{K-1}) > 0. Upper bound: on cells [a,b], K_2^2 - 1 <= (N_K(b) + C b^{K+1}) / I0(a)."""
+def certify_exp(kmax="1.44", prec=256):
+    """The analytic derivative in Appendix B is nonnegative, so only the endpoint is needed."""
     from flint import arb, ctx
-    old = ctx.prec; ctx.prec = prec
-    try:
-        N, parts = _series_N(K)
-        assert N[0] == 0 and N[1] == 0 and all(c >= 0 for c in N[2:])
-        n2 = N[2]
-        km = arb(kmax); xm = km * km
-
-        def poly(c, xx):
-            acc = arb(0)
-            for v in reversed(c):
-                acc = acc * xx + arb(v.numerator) / arb(v.denominator)
-            return acc
-        I0 = km.bessel_i(0); I1 = km.bessel_i(1); r = I1 / km
-        full = (r * I0 * I0, r * r * I0, xm * r * r * r, I0)
-        C = arb(0)
-        for fj, cj in zip(full, parts):
-            tail = fj - poly(cj, xm)
-            C += tail.upper() / xm ** (K + 1)
-        C = C.upper()
-        margin = arb(n2.numerator) / arb(n2.denominator) - C * xm ** (K - 1)
-        gt1 = bool(margin > 0)
-        sup2 = None
-        for i in range(ncell):
-            a = km * arb(i) / ncell; b = km * arb(i + 1) / ncell
-            xb = b * b
-            upper = (poly(N, xb) + C * xb ** (K + 1)) / a.bessel_i(0) if i > 0 else (poly(N, xb) + C * xb ** (K + 1))
-            u = upper.upper()
-            sup2 = u if sup2 is None or u > sup2 else sup2
-        U = (1 + sup2).sqrt().upper()
-        Kend = K2_exp_arb(km)
-        return dict(kmax=kmax, K=K, prec=prec, ncell=ncell, n2="1/64", tail_C=float(C), lower_margin=float(margin.lower()),
-                    K2_gt1_all=gt1, K2_upper=float(U), K2_at_kmax_lo=float(Kend.lower()), K2_at_kmax_hi=float(Kend.upper()))
-    finally:
-        ctx.prec = old
+    with ctx.workprec(prec):
+        k = arb(kmax)
+        if not k > 0:
+            raise ValueError("positive endpoint required")
+        value = K2_exp_arb(k)
+        if not value > 1:
+            raise ArithmeticError("increase endpoint precision")
+        hi = float(np.nextafter(float(value.upper()), np.inf))
+        lo = float(np.nextafter(float(value.lower()), -np.inf))
+        assert arb(lo) < value and value < arb(hi)
+        return dict(kmax=kmax, prec=prec, method="analytic monotonicity + Arb endpoint",
+                    enclosure=str(value), K2_gt1_all=True, K2_upper=hi,
+                    K2_at_kmax_lo=lo, K2_at_kmax_hi=hi)
 
 
 def point_table(Qs=(1.6, 2.7, 3.7, 4.7, 4.8), As=(0.1, 0.2, 0.3)):

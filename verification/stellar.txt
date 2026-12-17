@@ -1,0 +1,29 @@
+N 198 198 turning points 9 9
+archive keep 133 unstable 65
+rerun keep 133 unstable 65
+different model 0
+different branch 0
+different keep 0
+different nodes0_R 0
+different nodes0_U 0
+different nodes1_R 0
+different nodes1_U 0
+max abs nc_fm3 fixed_nc 0.0
+max abs nc_fm3 kept 0.0003510951731453549
+max abs M fixed_nc 2.3810324334405664e-07
+max abs M kept 5.235523115931784e-05
+max abs R_km fixed_nc 8.39529682572504e-06
+max abs R_km kept 0.0008388828515801805
+max abs fF_R fixed_nc 9.034855352751947e-07
+max abs fF_R kept 0.005200564638146832
+max abs fF_U fixed_nc 9.020692450789625e-07
+max abs fF_U kept 0.004617181810704418
+max abs BF_R fixed_nc 7.473798045720681e-08
+max abs BF_R kept 0.0342950954484329
+max abs q_max fixed_nc 1.1021832233351625e-07
+max abs q_max kept 1.4395702322787113e-05
+archive rel_dnc (0.00030135532740442904, 'SLy4_L106')
+rerun rel_dnc (0.0004051993745911019, 'SFHo_tab')
+archive rel_dM (3.611224960140101e-08, 'SLy4')
+rerun rel_dM (4.0477616664367225e-08, 'SFHo_tab')
+max relative difference of Mmax 6.326924228972075e-08
